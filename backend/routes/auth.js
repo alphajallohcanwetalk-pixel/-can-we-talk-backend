@@ -2,6 +2,7 @@ import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { sendWelcomeEmail } from '../lib/email.js';
 import { requireAuth } from '../middleware/auth.js';
+import { stripe } from '../lib/stripe.js';
 import { libraryFor } from '../lib/entitlements.js';
 import { isLang } from '../lib/i18n.js';
 
@@ -15,8 +16,19 @@ router.post('/welcome', async (req, res) => {
   if (!/^\S+@\S+\.\S+$/.test(email || '') || typeof full_name !== 'string' || full_name.trim().length < 2 || full_name.length > 120) {
     return res.status(400).json({ error: 'Valid email and name required' });
   }
+  // Only for an account created in the last 30 minutes, and with the name the
+  // account was made with: otherwise anyone could make the site email any
+  // address with any text in it.
+  const { data: profile } = await supabaseAdmin
+    .from('profiles')
+    .select('full_name, created_at')
+    .eq('email', email.trim().toLowerCase())
+    .maybeSingle();
+  if (!profile || Date.now() - new Date(profile.created_at).getTime() > 30 * 60 * 1000) {
+    return res.json({ sent: false });
+  }
   try {
-    await sendWelcomeEmail(email, full_name, isLang(language) ? language : 'en');
+    await sendWelcomeEmail(email, profile.full_name || full_name, isLang(language) ? language : 'en');
     res.json({ sent: true });
   } catch (err) {
     console.error('Welcome email failed:', err);
@@ -108,6 +120,25 @@ router.delete('/account', requireAuth, async (req, res) => {
         return res.status(409).json({
           error: 'This is the only author account, so it cannot be deleted. Grant author access to another account first.'
         });
+      }
+    }
+
+    // 0. Stop Book Club billing first. Deleting the account used to leave the
+    //    Stripe subscription running, so a former member kept being charged.
+    //    If Stripe cannot be reached, nothing is deleted and the reader can retry.
+    const { data: subs } = await supabaseAdmin
+      .from('book_club_subscriptions')
+      .select('stripe_subscription_id, status')
+      .eq('user_id', userId);
+    for (const sub of subs || []) {
+      if (!sub.stripe_subscription_id || sub.status === 'cancelled') continue;
+      try {
+        await stripe.subscriptions.cancel(sub.stripe_subscription_id);
+      } catch (stripeError) {
+        if (stripeError?.code !== 'resource_missing') {
+          console.error(JSON.stringify({ type: 'error', scope: 'account_delete_cancel_subscription', user_id: userId, message: stripeError.message }));
+          return res.status(502).json({ error: 'Could not cancel your Book Club membership. Please try again or contact us.' });
+        }
       }
     }
 

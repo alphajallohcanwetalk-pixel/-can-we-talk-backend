@@ -108,7 +108,7 @@ router.post('/checkout', requireAuth, async (req, res) => {
   } catch (error) {
     await supabaseAdmin.from('orders').delete().eq('id', order.id).eq('status', 'pending');
     console.error('Book checkout failed:', JSON.stringify({ type: error.type, code: error.code, message: error.message }));
-    res.status(502).json({ error: 'Payment service unavailable', detail: error.message });
+    res.status(502).json({ error: 'Payment service unavailable' });
   }
 });
 
