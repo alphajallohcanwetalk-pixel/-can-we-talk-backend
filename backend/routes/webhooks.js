@@ -2,6 +2,7 @@ import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { isLang } from '../lib/i18n.js';
 import { stripe } from '../lib/stripe.js';
+import { shouldFulfilCheckout } from '../lib/checkout.js';
 import { sendOrderConfirmationEmail, sendBookClubWelcomeEmail } from '../lib/email.js';
 
 const router = express.Router();
@@ -18,7 +19,9 @@ router.post('/stripe', async (req, res) => {
     return res.status(400).send(`Webhook Error: ${err.message}`);
   }
 
-  if (event.type === 'checkout.session.completed') {
+  // Fulfil only once the money is in (see lib/checkout.js): delayed payment methods
+  // complete Checkout before paying, and arrive later as async_payment_succeeded.
+  if (shouldFulfilCheckout(event)) {
     const session = event.data.object;
 
     // ---- Book purchase ----
