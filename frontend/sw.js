@@ -47,7 +47,14 @@ self.addEventListener('install', (event) => {
       // individually and let the rest through.
       .then((cache) => Promise.all(
         SHELL_ASSETS.map((url) => cache.add(url).catch(() => null))
-      ))
+      )
+        // The page's own scripts too (app-<hash>.js changes name at every deploy, so read it from the
+        // page). Without them, going offline after one visit opened a page where nothing worked.
+        .then(() => cache.match('/index.html'))
+        .then((page) => (page ? page.text() : ''))
+        .then((html) => Promise.all(
+          [...html.matchAll(/<script[^>]* src="\/?([^":]+\.js)"/g)].map((m) => cache.add('/' + m[1]).catch(() => null))
+        )))
       .then(() => self.skipWaiting())
   );
 });

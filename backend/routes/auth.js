@@ -13,7 +13,7 @@ const router = express.Router();
 // to trigger our own welcome email as a side effect right after signup.
 router.post('/welcome', async (req, res) => {
   const { email, full_name, language } = req.body;
-  if (!/^\S+@\S+\.\S+$/.test(email || '') || typeof full_name !== 'string' || full_name.trim().length < 2 || full_name.length > 120) {
+  if (typeof email !== 'string' || !/^\S+@\S+\.\S+$/.test(email) || typeof full_name !== 'string' || full_name.trim().length < 2 || full_name.length > 120) {
     return res.status(400).json({ error: 'Valid email and name required' });
   }
   // Only for an account created in the last 30 minutes, and with the name the
@@ -105,7 +105,7 @@ router.delete('/account', requireAuth, async (req, res) => {
   try {
     const { data: profile } = await supabaseAdmin
       .from('profiles')
-      .select('is_author')
+      .select('is_author, book_club_active')
       .eq('id', userId)
       .single();
 
@@ -126,11 +126,18 @@ router.delete('/account', requireAuth, async (req, res) => {
     // 0. Stop Book Club billing first. Deleting the account used to leave the
     //    Stripe subscription running, so a former member kept being charged.
     //    If Stripe cannot be reached, nothing is deleted and the reader can retry.
-    const { data: subs } = await supabaseAdmin
+    const { data: subs, error: subsError } = await supabaseAdmin
       .from('book_club_subscriptions')
       .select('stripe_subscription_id, status')
       .eq('user_id', userId);
-    for (const sub of subs || []) {
+    if (subsError) return res.status(500).json({ error: 'Could not check your Book Club membership. Please try again.' });
+    // Members who joined before the December 2026 fix may have no subscription row (see webhooks.js),
+    // so there is nothing here to cancel with. Stop, rather than delete the account and leave Stripe charging.
+    if (profile?.book_club_active && !subs.length) {
+      console.error(JSON.stringify({ type: 'error', scope: 'account_delete_no_subscription_row', user_id: userId }));
+      return res.status(409).json({ error: 'Please email books@canwetalkvoice.com to end your Book Club membership first, so you are not charged again.' });
+    }
+    for (const sub of subs) {
       if (!sub.stripe_subscription_id || sub.status === 'cancelled') continue;
       try {
         await stripe.subscriptions.cancel(sub.stripe_subscription_id);

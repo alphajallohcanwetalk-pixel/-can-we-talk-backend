@@ -27,7 +27,7 @@ router.post('/subscribe', async (req, res) => {
   const { data: existing, error: lookupError } = await supabaseAdmin
     .from('newsletter_subscribers')
     .select('id, token, confirmed_at, unsubscribed_at')
-    .ilike('email', email)
+    .ilike('email', email.replace(/[\\%_]/g, '\\$&')) // an underscore would match any letter
     .maybeSingle();
 
   if (lookupError && notMigrated(lookupError)) {

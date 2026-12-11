@@ -3,6 +3,16 @@
 What was done, newest first. Every session adds one dated entry at the top: what changed, why, and where it stopped.
 Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 
+## 11 December 2026 (error check of the whole project)
+- **One bad request could stop the API.** Express 4 does not catch errors in async routes, so Node stopped. backend/lib/asyncRoutes.js now sends them to the error handler (answer 500, logged). Reproduced locally with an /api/auth/welcome request whose email was a list; that route also checks its input now.
+- **Book Club subscriptions were not saved.** The webhook used an upsert on stripe_subscription_id, whose unique index is partial (migration 001); Postgres refuses ON CONFLICT on it and the error was ignored. Without the row, cancelling never ends a membership and deleting an account cannot stop the billing. Now a plain insert; any failure answers 500 so Stripe sends the event again. Found by reading the code and the migrations; the live table was not checked.
+- Deleting an account stops, with a message, when the membership cannot be checked or an active member has no saved subscription.
+- Postage rates could not be saved in the dashboard (same cause: the index is on upper(country_code)). Now update, then insert.
+- **Emails.** The Resend library reads replyTo, not reply_to, so every reply went to info@ (also Alpha's replies to contact messages). The new essay email put all members in one "to" line, showing their addresses to each other; now one email each, 100 per batch. Refused emails are now errors instead of passing silently, and cannot fail the publishing of an essay.
+- A payment event that arrives again after an order is shipped no longer sets it back to paid. Newsletter sign up no longer mixes up addresses that differ only where one has an underscore.
+- Site: no more sideways scroll on computers (the loading nib ran past the scrollbar, on every page). The service worker also saves the page's scripts, so the site opens offline after one visit.
+- Tests: backend/lib/routes.test.js runs the real routes against a fake Supabase, Stripe and Resend.
+
 ## 1 November 2026
 - Google Search Console verified for https://canwetalkvoice.com (URL prefix property, HTML tag in frontend/app.html: keep it, removing it loses verification). The Domain property needs a TXT record at Serv instead; not used.
 - sitemap.xml and robots.txt are written at every publish (scripts/build-sitemap.mjs, step in deploy-pages.yml): home, privacy and account deletion pages.

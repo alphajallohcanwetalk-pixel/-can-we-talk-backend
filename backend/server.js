@@ -6,6 +6,7 @@ import rateLimit from 'express-rate-limit';
 import crypto from 'node:crypto';
 import * as Sentry from '@sentry/node';
 
+import './lib/asyncRoutes.js';
 import authRoutes from './routes/auth.js';
 import bookRoutes from './routes/books.js';
 import essayRoutes from './routes/essays.js';
@@ -130,6 +131,7 @@ app.use((err, req, res, next) => {
 	// access to the hosting provider's logs. Never awaited: logging must not
 	// delay or fail the response.
 	logAppError({ error: err, req, status: 500 });
+	if (res.headersSent) return next(err);
 	res.status(500).json({ error: 'Internal server error', request_id: req.requestId });
 });
 

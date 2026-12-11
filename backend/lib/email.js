@@ -7,6 +7,13 @@ let resend = null;
 const mail = () => (resend ||= new Resend(process.env.RESEND_API_KEY));
 const FROM = fromAddress();
 
+// Resend reports a refused email in its answer instead of throwing. Throw, so callers notice.
+async function send(message) {
+  const result = Array.isArray(message) ? await mail().batch.send(message) : await mail().emails.send(message);
+  if (result.error) throw new Error(result.error.message);
+  return result;
+}
+
 // Names, book titles and essay text are interpolated into HTML below. Escape
 // them so a stray angle bracket cannot break the layout or inject markup.
 const esc = (value) => String(value ?? '')
@@ -112,24 +119,28 @@ export function newsletterConfirmEmail(lang, name, token) {
 }
 
 export async function sendWelcomeEmail(toEmail, name, lang = 'en') {
-  return mail().emails.send({ from: FROM, reply_to: MAILBOX.general, to: toEmail, ...welcomeEmail(lang, name) });
+  return send({ from: FROM, replyTo: MAILBOX.general, to: toEmail, ...welcomeEmail(lang, name) });
 }
 
 export async function sendOrderConfirmationEmail(toEmail, order, lang = 'en') {
-  return mail().emails.send({ from: FROM, reply_to: MAILBOX.books, to: toEmail, ...orderEmail(lang, order) });
+  return send({ from: FROM, replyTo: MAILBOX.books, to: toEmail, ...orderEmail(lang, order) });
 }
 
-// One email per language group (Resend batch sending; for large lists, chunk into batches of ~100).
+// One email per person: a shared "to" list shows every member's address to all the others (and
+// Resend refuses more than 50). Resend takes 100 emails per batch.
 export async function sendNewEssayAlert(toEmails, essay, lang = 'en') {
-  return mail().emails.send({ from: FROM, reply_to: MAILBOX.general, to: toEmails, ...newEssayEmail(lang, essay) });
+  const email = { from: FROM, replyTo: MAILBOX.general, ...newEssayEmail(lang, essay) };
+  for (let i = 0; i < toEmails.length; i += 100) {
+    await send(toEmails.slice(i, i + 100).map((to) => ({ ...email, to })));
+  }
 }
 
 export async function sendBookClubWelcomeEmail(toEmail, name, plan, lang = 'en') {
-  return mail().emails.send({ from: FROM, reply_to: MAILBOX.books, to: toEmail, ...bookClubWelcomeEmail(lang, name, plan) });
+  return send({ from: FROM, replyTo: MAILBOX.books, to: toEmail, ...bookClubWelcomeEmail(lang, name, plan) });
 }
 
 export async function sendNewsletterConfirmation(toEmail, name, token, lang = 'en') {
-  return mail().emails.send({ from: FROM, reply_to: MAILBOX.general, to: toEmail, ...newsletterConfirmEmail(lang, name, token) });
+  return send({ from: FROM, replyTo: MAILBOX.general, to: toEmail, ...newsletterConfirmEmail(lang, name, token) });
 }
 
 // A message from the Contact page, to Alpha. Replying in the email app goes straight to the sender.
@@ -141,10 +152,10 @@ export async function sendContactToAuthor(toEmail, msg) {
     <p style="color:#777; font-size:13px; line-height:1.6;">From: ${esc(msg.name)} &lt;${esc(msg.email)}&gt;<br>
     Press Reply to answer them directly, or open the dashboard (Messages) to reply and mark it done.</p>
   `);
-  return mail().emails.send({
+  return send({
     from: FROM,
     to: toEmail,
-    reply_to: msg.email,
+    replyTo: msg.email,
     subject: `${msg.reason || 'Message'}: ${String(msg.name).slice(0, 60)}`,
     html
   });
@@ -158,10 +169,10 @@ export async function sendContactReply(toEmail, name, reply, original, replyTo) 
     <p style="color:#444; line-height:1.6;">Alpha Amadu Jalloh</p>
     <div style="margin-top:22px; padding-top:14px; border-top:1px solid #eee; color:#888; font-size:13px; white-space:pre-wrap;">Your message:\n${esc(original)}</div>
   `);
-  return mail().emails.send({
+  return send({
     from: FROM,
     to: toEmail,
-    reply_to: replyTo || undefined,
+    replyTo: replyTo || undefined,
     subject: 'Reply from Alpha Amadu Jalloh (Can We Talk?)',
     html
   });

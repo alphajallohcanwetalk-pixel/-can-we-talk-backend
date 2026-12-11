@@ -100,11 +100,11 @@ router.put('/:code', requireAuth, requireAuthor, async (req, res) => {
     sort_order: Number.isInteger(Number(req.body?.sort_order)) ? Number(req.body.sort_order) : 50
   };
 
-  const { data, error } = await supabaseAdmin
-    .from('shipping_rates')
-    .upsert(payload, { onConflict: 'country_code' })
-    .select()
-    .single();
+  // Not an upsert: the unique index is on upper(country_code), which ON CONFLICT (country_code)
+  // cannot use, so every save failed.
+  const rates = () => supabaseAdmin.from('shipping_rates');
+  let { data, error } = await rates().update(payload).eq('country_code', code).select().maybeSingle();
+  if (!data && !error) ({ data, error } = await rates().insert(payload).select().single());
 
   if (error) {
     if (notMigrated(error)) return res.status(503).json({ error: error.message, hint: 'Run migration 011.' });

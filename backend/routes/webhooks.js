@@ -33,7 +33,7 @@ router.post('/stripe', async (req, res) => {
         .eq('id', orderId)
         .single();
       if (orderLookupError || !currentOrder) return res.status(400).json({ error: 'Order not found' });
-      if (currentOrder.status === 'paid') return res.json({ received: true });
+      if (currentOrder.status !== 'pending') return res.json({ received: true });
       const { error: orderUpdateError } = await supabaseAdmin.from('orders').update({ status: 'paid', stripe_session_id: session.id }).eq('id', orderId);
       if (orderUpdateError) return res.status(500).json({ error: 'Could not fulfill order' });
 
@@ -77,24 +77,38 @@ router.post('/stripe', async (req, res) => {
     if (session.metadata?.book_club_user_id) {
       const userId = session.metadata.book_club_user_id;
       const plan = session.metadata.plan;
-      const { data: existingSubscription } = await supabaseAdmin
+      // Any failure answers 500, so Stripe sends the event again: the member has paid.
+      const { data: existingSubscription, error: lookupError } = await supabaseAdmin
         .from('book_club_subscriptions')
         .select('id')
         .eq('stripe_subscription_id', session.subscription)
         .maybeSingle();
-      await supabaseAdmin
+      if (lookupError) return res.status(500).json({ error: 'Could not check membership' });
+      if (existingSubscription) return res.json({ received: true });
+
+      const { error: profileError } = await supabaseAdmin
         .from('profiles')
         .update({ book_club_active: true, book_club_plan: plan })
         .eq('id', userId);
-      await supabaseAdmin.from('book_club_subscriptions').upsert({
+      if (profileError) return res.status(500).json({ error: 'Could not activate membership' });
+
+      // A plain insert, not an upsert: the unique index on stripe_subscription_id is partial
+      // (migration 001) and Postgres refuses ON CONFLICT on it, so the row was never saved and
+      // cancelling never ended a membership. 23505: the same event arrived twice at once.
+      const { error: insertError } = await supabaseAdmin.from('book_club_subscriptions').insert({
         user_id: userId,
         plan,
         stripe_subscription_id: session.subscription,
         status: 'active'
-      }, { onConflict: 'stripe_subscription_id', ignoreDuplicates: true });
+      });
+      if (insertError?.code === '23505') return res.json({ received: true });
+      if (insertError) {
+        console.error(JSON.stringify({ type: 'error', scope: 'bookclub_subscription_save', user_id: userId, message: insertError.message }));
+        return res.status(500).json({ error: 'Could not save membership' });
+      }
 
       const { data: profile } = await supabaseAdmin.from('profiles').select('email, full_name, language').eq('id', userId).single();
-      if (profile && !existingSubscription) {
+      if (profile) {
         try {
           await sendBookClubWelcomeEmail(profile.email, profile.full_name, plan, isLang(profile.language) ? profile.language : 'en');
         } catch (emailError) {

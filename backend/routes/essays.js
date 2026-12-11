@@ -75,8 +75,13 @@ router.post('/', requireAuth, requireAuthor, async (req, res) => {
       byLang.get(l).push(s.email);
     }
     for (const [l, emails] of byLang) {
-      const [inLang] = await translateRows('essay', [essay], ['title', 'excerpt'], l);
-      await sendNewEssayAlert(emails, inLang, l);
+      // The essay is already published: a mail problem must not look like a failed publish.
+      try {
+        const [inLang] = await translateRows('essay', [essay], ['title', 'excerpt'], l);
+        await sendNewEssayAlert(emails, inLang, l);
+      } catch (mailError) {
+        console.error(JSON.stringify({ type: 'error', scope: 'new_essay_email', essay_id: essay.id, message: mailError.message }));
+      }
     }
   }
 

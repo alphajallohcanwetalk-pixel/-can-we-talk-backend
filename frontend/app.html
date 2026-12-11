@@ -332,7 +332,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
      A thin bar under the header while anything is being fetched, a pill when it takes long or the
      device is offline, and a ring in the flag colours on media that is buffering. */
   /* While anything loads, a fine ink line writes itself under the header, led by a small gold nib. */
-  .net-bar{position:absolute; left:0; right:0; bottom:-2px; height:2px; overflow:visible; opacity:0; pointer-events:none; transition:opacity .4s ease; z-index:1;}
+  .net-bar{position:absolute; left:0; right:0; bottom:-2px; height:2px; overflow-x:clip; /* the nib runs to 100vw, past a scrollbar */ opacity:0; pointer-events:none; transition:opacity .4s ease; z-index:1;}
   .net-bar.on{opacity:1;}
   .net-bar::before{content:''; position:absolute; inset:0; border-radius:2px; background:var(--sl-green-deep); opacity:.55; transform-origin:left center; transform:scaleX(0); animation:netInk 1.9s cubic-bezier(.45,.05,.35,.95) infinite;}
   .net-bar::after{content:''; position:absolute; left:-3px; top:-3px; width:7px; height:7px; border-radius:0 50% 50% 50%; background:#c9a24a; box-shadow:0 0 0 1px rgba(255,255,255,0.7); animation:netNib 1.9s cubic-bezier(.45,.05,.35,.95) infinite;}
