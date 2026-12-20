@@ -3,6 +3,12 @@
 What was done, newest first. Every session adds one dated entry at the top: what changed, why, and where it stopped.
 Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 
+## 21 December 2026 (Play Store readiness)
+- Pushed the six commits from 11 December (API crash fix and the rest) after the backend tests (27) and the translation tests (27) passed. The Pages deploy succeeded; site and API health answer.
+- Play readiness checked: the signed bundle in Desktop/can-we-talk-android targets API 36 and is signed with the key whose fingerprint is live in assetlinks.json; the Play build hides eBook, audiobook and Book Club purchases; privacy and account deletion pages load. Checklist updated (docs/google-play/06-release-checklist.md).
+- The Android project is now on GitHub too (private: bandadevelopers2026-sys/can-we-talk-android), without its signing key.
+- Stopped at: waiting on the Play Console account holder (create app, closed test, then add the Play app signing fingerprint here).
+
 ## 11 December 2026 (error check of the whole project)
 - **One bad request could stop the API.** Express 4 does not catch errors in async routes, so Node stopped. backend/lib/asyncRoutes.js now sends them to the error handler (answer 500, logged). Reproduced locally with an /api/auth/welcome request whose email was a list; that route also checks its input now.
 - **Book Club subscriptions were not saved.** The webhook used an upsert on stripe_subscription_id, whose unique index is partial (migration 001); Postgres refuses ON CONFLICT on it and the error was ignored. Without the row, cancelling never ends a membership and deleting an account cannot stop the billing. Now a plain insert; any failure answers 500 so Stripe sends the event again. Found by reading the code and the migrations; the live table was not checked.

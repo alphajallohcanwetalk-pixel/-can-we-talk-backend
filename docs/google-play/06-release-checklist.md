@@ -1,5 +1,7 @@
 # Release checklist
 
+Status 21 December 2026: ticked items were checked again (code, live site and the signed
+bundle); unticked ones need a person, a phone or the Play Console account.
 Status 11 October 2026: everything up to "Play Console" is done. Option A
 (printed books only in the Play app) is built in. The signed bundle, store
 graphics and a step by step guide are in `Desktop/can-we-talk-android/`
@@ -9,22 +11,24 @@ Work top to bottom. Anything marked BLOCKER will fail review or break the app.
 
 ## Before building
 
-- [ ] **BLOCKER** Decide on the Play Billing approach (`00-READ-THIS-FIRST.md`)
-- [ ] **BLOCKER** If Option A, hide digital purchases in the app build (`05-policy-compliance.md`)
+- [x] **BLOCKER** Decide on the Play Billing approach (`00-READ-THIS-FIRST.md`)
+- [x] **BLOCKER** If Option A, hide digital purchases in the app build (`05-policy-compliance.md`)
 - [ ] **BLOCKER** Have the privacy policy reviewed by a lawyer
-- [ ] Add comment reporting and moderation (`05-policy-compliance.md`, item 7)
+- [ ] Add comment reporting and moderation (`05-policy-compliance.md`, item 7). Reporting is built (`POST /api/comments/:id/report`); moderation not rechecked
 - [ ] Replace or remove the placeholder endorsements on the book pages
 - [ ] Choose the final app icon (`07-app-icon.md`)
-- [ ] Confirm `https://canwetalkvoice.com/privacy.html` loads
-- [ ] Confirm `https://canwetalkvoice.com/account-deletion.html` loads
+- [x] Confirm `https://canwetalkvoice.com/privacy.html` loads
+- [x] Confirm `https://canwetalkvoice.com/account-deletion.html` loads
 
 ## Build
 
 - [ ] Create the signing key and **back it up off the build machine**
-- [ ] `bubblewrap init` then `bubblewrap build`
-- [ ] Put the real SHA256 fingerprint in `frontend/.well-known/assetlinks.json`
-- [ ] Push, then confirm `https://canwetalkvoice.com/.well-known/assetlinks.json` serves
+- [x] `bubblewrap init` then `bubblewrap build`
+- [x] Put the real SHA256 fingerprint in `frontend/.well-known/assetlinks.json`
+- [x] Push, then confirm `https://canwetalkvoice.com/.well-known/assetlinks.json` serves
 - [ ] Install the APK on a real phone
+
+- [ ] After the first Play upload: add the Play **App signing key** SHA-256 (Play Console, App integrity) to `frontend/.well-known/assetlinks.json` next to the upload key. Without it the Play version shows an address bar.
 
 ## Test on the device
 
