@@ -5201,9 +5201,9 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 
   async function verifyOrderConfirmation(){
     if(!orderConfirmId || window.__orderChecked) return;
-    if(!currentSession){ openAuthAt('signin'); showAdminToast('Payment received. Sign in to see your order.'); return; }
+    if(!currentSession){ openAuthAt('signin'); showAdminToast('Sign in to see your order.'); return; }
     window.__orderChecked = true;
-    showAdminToast('Payment received. Confirming your order…');
+    showAdminToast('Checking your order…');
     for(let attempt = 0; attempt < 20; attempt++){
       try {
         const res = await fetch(`${API_URL}/api/orders/confirmation/${orderConfirmId}`, { headers: authHeaders() });
@@ -5222,7 +5222,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       } catch(e){}
       await pause(3000);
     }
-    alert('Your payment went through, but the confirmation is taking longer than usual. It will appear in your account shortly.');
+    alert('We could not confirm the payment yet. If you paid, your order will appear in your account shortly.');
   }
 
   async function completeChapterPurchase(){
@@ -5739,7 +5739,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     if(!authModal.classList.contains('open')) return;
     authModal.classList.remove('open'); document.body.classList.remove('auth-open');
     // Closed before giving the code: the password alone is not a finished sign in.
-    if(document.getElementById('panel-mfa').classList.contains('active')) document.getElementById('mfaCancel').click();
+    if(pendingUser && document.getElementById('panel-mfa').classList.contains('active')) document.getElementById('mfaCancel').click();
     if(authOpener?.isConnected) authOpener.focus({ preventScroll: true });
   }
   authModal.addEventListener('keydown', (e) => {
@@ -5954,7 +5954,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     currentSession = session;
   });
   // Signed out in another tab, or this page came back with the Back button after a sign out: start clean.
-  const leaveIfSignedOut = () => { if(currentUser && !localStorage.getItem(sb.auth.storageKey)){ unsaved.clear(); location.replace('/'); } };
+  const leaveIfSignedOut = () => { if(currentUser && !localStorage.getItem(sb.auth.storageKey)){ unsaved.clear(); document.getElementById('admin-dashboard')?.remove(); location.replace('/'); } };
   window.addEventListener('storage', leaveIfSignedOut);
   window.addEventListener('pageshow', (e) => { if(e.persisted) leaveIfSignedOut(); });
 
@@ -11578,7 +11578,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     if(currentViewName === 'checkout') renderCheckout();
   }
 
-  function addToCartFromBuyBox(buyBox){
+  function addToCartFromBuyBox(buyBox, buyNow = false){
     const key = buyBox.dataset.bookId;
     const book = books.find(b => b.id === (key === 'mrp' ? mrpBookId : key === 'mono' ? monoBookId : key));
     const chosen = buyBox.querySelector('.format-opt.selected');
@@ -11589,7 +11589,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     const price = formatsFor(book).find(f => f.format_name === format).price_cents / 100;
     const item = { key: book.id + '::' + format + (signed ? '::signed' : ''), bookId: book.id, title: book.title, format, signed, price, qty };
     const existing = cart.find(c => c.key === item.key);
-    if(existing) existing.qty = Math.min(MOST_COPIES, existing.qty + qty);
+    if(existing) existing.qty = buyNow ? Math.max(existing.qty, qty) : Math.min(MOST_COPIES, existing.qty + qty);   // Buy Now never counts the same copies twice
     else cart.push(item);
     updateCartBadge();
     return item;
@@ -11600,7 +11600,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     const btn = e.target.closest('[data-cart-action]');
     if(!btn) return;
     e.preventDefault();
-    if(!addToCartFromBuyBox(btn.closest('.buy-box'))) return;
+    if(!addToCartFromBuyBox(btn.closest('.buy-box'), btn.dataset.cartAction === 'buynow')) return;
     if(btn.dataset.cartAction === 'buynow'){ showView('checkout'); return; }
     btn.textContent = 'Added ✓';
     clearTimeout(btn._back);
