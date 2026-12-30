@@ -30,7 +30,7 @@ Order for today, with no downtime:
 7. Mail (incoming stops when Serv's server goes, sending through Resend keeps working): turn on Cloudflare Email
    Routing and forward info@, books@ and alpha.jalloh@ to inboxes Alpha reads (it replaces the apex MX and SPF records),
    or set up Zoho Mail. Do not touch the `send` and `resend._domainkey` records.
-8. Once Serv is gone, delete in Cloudflare: mail, webmail, autodiscover, autoconfig, cpanel, webdisk, whm, cpcalendars,
+8. Once Serv is gone, delete in Cloudflare: mail, webmail, autodiscover, autoconfig, cpanel, webdisk, whm, cpcalendars, foundation,
    `_autodiscover._tcp` and `default._domainkey`.
 
 ## Why

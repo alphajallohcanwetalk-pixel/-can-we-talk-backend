@@ -11,6 +11,7 @@ Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 - **Scroll motion:** sections no longer slide in from alternating sides and hide again. Only the book covers and gallery photos rise, once. This also fixed cards reacting up to half a second late to the mouse, and buttons staying lifted after a tap on phones.
 - **Menu:** wraps to two rows for longer languages; larger arrows for easier tapping.
 - **Short address:** foundation.canwetalkvoice.com (cPanel subdomain, A record 27.50.84.57, valid certificate) forwards to canwetalkvoice.com. Decision: the Foundation stays the main site; a second site would split visitors, search results and work.
+- **Measured live after the last deploy:** phone 92 to 97, computer 100; accessibility, best practices and search 100 on both. Five main pages at 390 and 1440: no errors, no sideways scroll.
 - **Not done:** no real event registration or email was sent, and the live dashboard was not opened (needs Alpha's sign in).
 - **Stopped at:** finished and live. What is left is at the top of ROADMAP.
 
