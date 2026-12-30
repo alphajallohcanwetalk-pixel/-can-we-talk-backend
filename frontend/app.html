@@ -2315,9 +2315,9 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 
   /* ---------- Sections row, with dropdowns ---------- */
   .mainnav{position:sticky; top:var(--hdr-h); z-index:190; background:var(--forest); color:var(--ivory); border-top:1px solid rgba(215,177,109,0.35);}
-  .mainnav > ul{list-style:none; display:flex; justify-content:space-between; max-width:1320px; margin:0 auto; padding:0 20px;}
+  .mainnav > ul{list-style:none; display:flex; flex-wrap:wrap; justify-content:center; column-gap:clamp(8px, 0.9vw, 13px); max-width:1400px; margin:0 auto; padding:0 20px;}
   .mainnav li{position:relative; display:flex; align-items:center;}
-  .mainnav > ul > li > a{padding:13px 0 12px; font-size:0.89rem; font-weight:500; white-space:nowrap; border-bottom:3px solid transparent;}
+  .mainnav > ul > li > a{padding:13px 0 12px; font-size:clamp(0.76rem, 0.96vw, 0.89rem); font-weight:500; white-space:nowrap; border-bottom:3px solid transparent;}
   .mainnav > ul > li > a:hover{color:var(--gold);}
   .mainnav > ul > li.active > a{color:var(--gold); border-color:var(--gold);}
   .mainnav .dd-btn{background:none; border:0; color:inherit; width:20px; height:32px; margin-left:1px; cursor:pointer; display:grid; place-items:center;}
@@ -2328,10 +2328,10 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .mainnav .dd li{display:block;}
   .mainnav .dd a{display:block; padding:9px 12px; font-size:0.92rem; border-radius:5px;}
   .mainnav .dd a:hover, .mainnav .dd a:focus-visible{background:#ece4d3;}
-  html[dir="rtl"] .mainnav .dd{left:auto; right:-18px;}
+  html[dir="rtl"] .mainnav .dd{left:auto; right:-18px;} html[dir="rtl"] .mainnav li:nth-last-child(-n+4) .dd{right:auto; left:-10px;} html[dir="rtl"] header.site-nav .nav-right{margin-left:0; margin-right:auto;}
   @media(max-width:1199px){
     .mainnav{display:none;}
-    header.site-nav .menu-btn{display:grid;}
+    header.site-nav .menu-btn{display:grid; place-items:center;}
   }
   @media(min-width:1200px){ header.site-nav .menu-btn, header.site-nav .mobile-menu{display:none !important;} }
   body.in-reader .mainnav, body.in-reader .band.top{display:none;}
@@ -3178,7 +3178,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       <h2>Our story</h2>
       <div class="prose">
         <p>The Foundation grew out of canwetalkvoice.com, where Alpha Amadu Jalloh publishes The Misfit Voice: essays and commentary built on one conviction, that questioning power is part of citizenship.</p>
-        <p>Two books carried that conversation further. <em>Monopoly of Happiness</em> asks who gets to enjoy opportunity and who is left outside it. <em>Mr. President, Can We Talk?</em> was launched in Nairobi in August 2026, with Professor P. L. O. Lumumba officiating.</p>
+        <p>Two books carried that conversation further. Monopoly of Happiness asks who gets to enjoy opportunity and who is left outside it. Mr. President, Can We Talk? was launched in Nairobi in August 2026, with Professor P. L. O. Lumumba officiating.</p>
         <p>The questions turned out to belong to readers everywhere. The Misfit Voice Foundation gives them a wider home: advocacy, peacebuilding, culture and international events, beginning with New York in May 2027.</p>
       </div>
   </div></section>
@@ -12327,7 +12327,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
         card.querySelector('.ne-day').textContent = d ? d.getDate() : '';
         card.querySelector('.ne-mon').replaceChildren(d ? localDate(d, { month: 'long', year: 'numeric' }) : tx('Date to be announced'), el('br'), e.city || '');
         card.querySelector('h3').textContent = e.title;
-        if(e.id && e.summary) card.querySelector('.ne-body p').textContent = e.summary.length > 170 ? e.summary.slice(0, 170).replace(/\s\S*$/, '') + '…' : e.summary;
+        if(e.id && e.summary) card.querySelector('.ne-body p').textContent = e.summary.length > 220 ? e.summary.slice(0, 220).replace(/\s\S*$/, '') + '…' : e.summary;
       }
     }
     return all.filter(isPast).reverse();
