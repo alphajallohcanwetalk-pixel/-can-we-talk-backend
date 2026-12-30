@@ -3,6 +3,10 @@
 Written for: whoever does the move (the site owner or B&A Developers). About 30 minutes, plus up to a day
 for the change to spread.
 
+## Status on 30 December 2026: no longer urgent
+The plan is active in the Registry Australia dashboard and renews by itself on 3 March 2027. Only follow this page if the
+plan is ever cancelled, and first export the zone again: five records were added on 30 December (see LOG).
+
 ## Status on 3 December 2026: NOT MOVED, do it today
 The plan was due to end on 1 December 2026, but the nameservers are still ns1/ns2/ns3.serv.com.au (checked at the
 .com registry and on ns1.serv.com.au; zone serial 2026110303) and Serv still answers, so the site and webmail are up

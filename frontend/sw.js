@@ -9,7 +9,7 @@
  *    with the cached shell as the offline fallback.
  */
 
-const VERSION = 'cwt-v5';
+const VERSION = 'cwt-v6';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 // Photos are kept across versions (their URLs never change), up to IMAGE_LIMIT files.
@@ -25,10 +25,11 @@ const SHELL_ASSETS = [
   '/index.html',
   '/manifest.webmanifest',
   '/vendor/supabase-js-2.118.0.js',
-  '/icons/icon-192-v2.png',
-  '/icons/icon-512-v2.png',
-  '/icons/icon-maskable-512-v2.png',
-  '/icons/apple-touch-icon-v2.png'
+  '/icons/icon-192-v3.png',
+  '/icons/icon-512-v3.png',
+  '/icons/icon-maskable-512-v3.png',
+  '/icons/apple-touch-icon-v3.png',
+  '/art/logo-v1.svg'
 ];
 
 // Hosts whose responses must never be cached.
@@ -158,8 +159,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'Can We Talk?';
   const options = {
     body: data.body || 'Something new has been published.',
-    icon: '/icons/icon-192-v2.png',
-    badge: '/icons/icon-192-v2.png',
+    icon: '/icons/icon-192-v3.png',
+    badge: '/icons/icon-192-v3.png',
     data: { url: data.url || '/' },
     tag: data.url || 'cwt-release',
     renotify: true

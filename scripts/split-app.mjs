@@ -28,6 +28,9 @@ if (!lib) throw new Error('Sign in library tag not found');
 html = html.replace(lib[0], '');
 html = html.replace('</head>', `<script defer src="/${lib[1]}"></script>\n<script defer src="/${name}"></script>\n</head>`);
 
+// 404.html is served at any depth (/book/x), where a relative picture or font would not be found.
+html = html.replace(/(url\('|(?:src|href)=")(art|fonts|icons)\//g, '$1/$2/');
+
 writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 // GitHub Pages answers unknown paths with 404.html; the app routes by hash, so it gets the same shell.
 writeFileSync(path.join(outDir, '404.html'), html, 'utf8');

@@ -3,6 +3,17 @@
 What was done, newest first. Every session adds one dated entry at the top: what changed, why, and where it stopped.
 Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 
+## 30 December 2026 (The Misfit Voice Foundation: new design, on a branch, not live)
+- **Why:** people read the site as a Sierra Leone site. Alpha's brief makes it worldwide and puts The Misfit Voice Foundation at the head of it. His brief also says: nothing goes live before he approves the home page and the dashboard.
+- **Where:** branch `redesign/foundation`. `main` and the live site are unchanged. Tag `pre-foundation-2026-12-30` marks the state before; a full copy of the code history is in Desktop/can-we-talk-backup-2026-12-30.
+- **Site:** Foundation banner (Alpha's picture, lettering redone as real text), his palette (forest, gold, ivory, terracotta, midnight), Alegreya headings, eleven sections with menus, new pages Human Rights, Peacebuilding, Arts and Culture, Media Centre, Support Us (donations stated as not open), a rebuilt About, International Events with registration, sections inside The Misfit Voice. Flag colours and the "from Freetown" wording are gone; book subtitles and one line on Alpha's profile still name Sierra Leone. Every old address (#essays, #book-..., /book/, /essay/) still works.
+- **Dashboard:** grouped menu, visits chart, events and registrations, programmes and press, newsletter list, team roles (editor, events, communications), activity list, content backup, drafts and scheduled articles.
+- **API:** migration 018_foundation.sql (**not applied yet**), routes posts, events, staff, `lib/scheduler.js`, `can(permission)` in middleware/auth.js. Without the migration the site falls back to the built in New York event.
+- **Checked:** 27 script tests, 37 API tests; 18 pages at 320 and 390 wide and the main ones at 1440, no sideways scroll; dashboard, scheduling, roles and registration driven in a browser with sample data. Not yet run against a real database with 018 applied.
+- **Known gap found:** migrations 004 and 005 use public.media_coverage, which no file in the repo creates, so the repo alone cannot rebuild the database.
+- **Domain and mail (Registry Australia, cPanel):** the hosting plan did not end. It is active, renews by itself, next on 3 March 2027; the domain on 3 September 2027. Three mailboxes, 97 MB of 10 GB used, Email Deliverability valid, certificates cover every name. Added to DNS so phones can find the mail server: A records `imap` and `pop`, SRV `_imaps._tcp` (993), `_submissions._tcp` (465), `_submission._tcp` (587). `smtp.` was added and removed again: the server has no certificate for that name when sending. Phone steps: [EMAIL_ON_PHONES.md](EMAIL_ON_PHONES.md).
+- **Stopped at:** waiting for Alpha's approval. Go live steps are at the top of ROADMAP.
+
 ## 21 December 2026 (Play Store readiness)
 - Pushed the six commits from 11 December (API crash fix and the rest) after the backend tests (27) and the translation tests (27) passed. The Pages deploy succeeded; site and API health answer.
 - Play readiness checked: the signed bundle in Desktop/can-we-talk-android targets API 36 and is signed with the key whose fingerprint is live in assetlinks.json; the Play build hides eBook, audiobook and Book Club purchases; privacy and account deletion pages load. Checklist updated (docs/google-play/06-release-checklist.md).

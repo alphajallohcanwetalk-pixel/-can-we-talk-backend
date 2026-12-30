@@ -3,6 +3,15 @@
 What is next, what is waiting on someone, and ideas for later. Tick items off (or remove them) as they are done, and add new ones. Detail lives in the linked notes.
 Back to the [BRAIN](BRAIN.md) · [LOG](LOG.md)
 
+## Going live with the Foundation design (branch redesign/foundation)
+- [ ] Alpha approves the home page, the dashboard and the wording (review sheet: Desktop/can-we-talk-review).
+- [ ] Alpha confirms: which email is shown first on Contact, the New York programme details, and the text about his story on About Us.
+- [ ] Translate the 390 new English phrases into the 27 other languages (`node scripts/i18n-coverage.mjs`). Until then those phrases show in English.
+- [ ] Back up the database, then apply backend/migrations/018_foundation.sql, then merge into main (merging publishes the site and the API).
+- [ ] After: open the site, publish a draft, register for the event with a test address, check the email arrives, watch the PageSpeed run.
+- [ ] A private preview address needs Vercel: its account owner must turn on two step sign in first.
+- [ ] Android app: new icon and name in a later release.
+
 ## Now and next (from the B&A owner area, 16 October 2026)
 - [x] Languages (22 October 2026): the whole site, Alpha's content and the emails in 28 languages, floating translator button. See LOG.
 - [ ] Owner: Alpha creates the Google Cloud Translation key (steps in CLAUDE_HANDOFF.md) and sends it to B&A privately; B&A adds GOOGLE_TRANSLATE_KEY on Render.
@@ -13,7 +22,7 @@ Back to the [BRAIN](BRAIN.md) · [LOG](LOG.md)
 - [ ] **Book Club members from before 11 December 2026:** compare the active subscriptions in Stripe with the table book_club_subscriptions. Add the missing rows (user_id, plan, stripe_subscription_id, status), and set book_club_active to false for anyone who already cancelled. See LOG.
 - [ ] Step 2: member chat (WhatsApp style: members, who is online, sharing thoughts). Brainstorm and design first, in all 28 languages.
 - [x] Database reachable from this laptop (18 October 2026) through the session pooler aws-1-eu-west-1.pooler.supabase.com, user postgres.ppojnjgzrolzjmtblgwf; DATABASE_URL is in backend/.env (git-ignored). Migrations can now be applied directly. The owner plans to rotate the database password: update backend/.env after.
-- [ ] Before the Serv plan ends in December: the three mailboxes (info@, books@, alpha.jalloh@) live on that plan. Move them (for example Zoho Mail free, or Cloudflare Email Routing to existing inboxes) together with the DNS move in docs/DNS_MOVE.md, or mail to the site stops arriving.
+- [x] The Serv plan did not end (checked 30 December 2026): active, renews by itself on 3 March 2027. Mailboxes and DNS stay there.
 - [ ] Optional on Render: set EMAIL_FROM to "Can We Talk? <info@canwetalkvoice.com>" (the code already swaps the old questions@).
 - [x] Notifications switched on (18 October 2026): the VAPID keys are read from the private Storage file server-config/server.json (service role only) because Render had none. Owner, when rotating keys: make a new pair (npx web-push generate-vapid-keys), set all three on Render (Render always wins over the file), then delete server-config/server.json. Note: new keys mean devices must turn notifications on again.
 - [x] Sign in emails (confirmations, password resets) go through Resend from info@canwetalkvoice.com (owner set SMTP in Supabase on 18 October 2026; a test reset showed delivered). Optional: sender name currently "can we talk voice", could read "Can We Talk?". The Supabase access token is still useful for the dashboard settings card.
@@ -22,9 +31,9 @@ Back to the [BRAIN](BRAIN.md) · [LOG](LOG.md)
 - [x] PageSpeed passes on phone and desktop (17 October 2026). Watch the `Speed check` run in GitHub Actions after each deploy; phone Performance should stay at 90 or above.
 - [ ] Optional: a B&A site checker (crawler) for every client site, with reports in the owner area. Not started; waiting for the owner's go ahead.
 - [x] **Run migration 015** (done by the owner, 17 October 2026) (backend/migrations/015_messages_and_gallery_v2.sql) in the Supabase SQL editor: keeps contact messages for the dashboard and turns on the new gallery fields (documents, book and essay links, optional titles, slideshow choice). Then change the uploaded newspaper to 'Newspaper or letter' in the dashboard gallery list.
-- [ ] Confirm which inbox Alpha reads: contact messages go to ADMIN_EMAIL (alpha.jalloh@canwetalkvoice.com), a mailbox on the Serv plan that ends in December.
+- [ ] Confirm which inbox Alpha reads: contact messages go to ADMIN_EMAIL (alpha.jalloh@canwetalkvoice.com), a mailbox on the Serv plan (renews 3 March 2027).
 - Decided 16 Oct 2026: the website stays on GitHub Pages, so the repository stays public (GitHub Pages on a free account needs it). The Serv cPanel plan (cpanel.canwetalkvoice.com) is not used for the website.
-- [ ] **Before the Serv hosting plan ends in December 2026:** move the domain's DNS to Cloudflare (free) so the website stays online without the plan. Ready to do: [DNS_MOVE.md](DNS_MOVE.md) and the import file [dns/canwetalkvoice.com.zone](dns/canwetalkvoice.com.zone). Needs the Serv client area login (to change nameservers) and a Cloudflare account. Also move the mailboxes (for example Zoho Mail) or they stop with the plan. Domain paid until 3 September 2027.
+- [ ] Optional, only if the plan is ever cancelled: move the domain's DNS to Cloudflare (free) so the website stays online without the plan. Ready to do: [DNS_MOVE.md](DNS_MOVE.md) and the import file [dns/canwetalkvoice.com.zone](dns/canwetalkvoice.com.zone). Needs the Serv client area login (to change nameservers) and a Cloudflare account. Also move the mailboxes (for example Zoho Mail) or they stop with the plan. Domain paid until 3 September 2027.
 - [x] Speed (16 Oct 2026): stopped the constant repainting on phones (install pulse, flag filter, first view fade). See LOG.
 - [ ] Speed, next step: split the dashboard and reader code out of the 500 KB page so the startup script stops blocking about half a second on slow phones. Re-check PageSpeed (mobile) after the deploy.
 - [ ] Tidy the first visit privacy notice (very tall on phones, its I agree button looks like plain text).

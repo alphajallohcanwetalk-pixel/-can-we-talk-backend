@@ -3,7 +3,7 @@
 The starting point for people and AI assistants working on this project. Read it first, then follow the links.
 
 ## What this is
-Author website and reading app for Alpha Amadu Jalloh (canwetalkvoice.com) with its API on Render.
+Website and reading app of The Misfit Voice Foundation and its founder, Alpha Amadu Jalloh (canwetalkvoice.com) with its API on Render.
 
 ## Where it lives
 - Live: https://canwetalkvoice.com
@@ -26,6 +26,7 @@ Author website and reading app for Alpha Amadu Jalloh (canwetalkvoice.com) with 
 | [OPERATIONS.md](../OPERATIONS.md) | Running it |
 | [README.md](../README.md) | Overview |
 | [README.md](README.md) | Docs index |
+| [EMAIL_ON_PHONES.md](EMAIL_ON_PHONES.md) | Settings and steps for the mailboxes on a phone |
 | [DNS_MOVE.md](DNS_MOVE.md) | Keep the domain online without the Serv hosting plan (DNS to Cloudflare) |
 
 ## How every session works

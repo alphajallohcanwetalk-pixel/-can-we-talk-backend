@@ -30,7 +30,7 @@ const trim = (v, n) => {
 function page(book) {
   const title = `${book.title}${book.subtitle ? `: ${book.subtitle}` : ''} | Alpha Amadu Jalloh`;
   const description = trim(book.description || 'A book by Alpha Amadu Jalloh, The Misfit Voice.', 300);
-  const image = book.cover_image_url || `${SITE}/icons/icon-512-v2.png`;
+  const image = book.cover_image_url || `${SITE}/icons/icon-512-v3.png`;
   const target = `${SITE}/#book-${book.id}`;
 
   return `<!DOCTYPE html>
@@ -47,7 +47,7 @@ function page(book) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(image)}">
 <meta property="og:url" content="${esc(target)}">
-<meta property="og:site_name" content="Can We Talk? (The Misfit Voice)">
+<meta property="og:site_name" content="The Misfit Voice Foundation">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
@@ -75,10 +75,10 @@ ${JSON.stringify({
 <meta http-equiv="refresh" content="0; url=${esc(target)}">
 <script>location.replace(${JSON.stringify(target)});</script>
 <style>
-  body{margin:0;background:#faf8f2;color:#12190f;
+  body{margin:0;background:#F8F4EB;color:#17221d;
     font:16px/1.7 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px;}
-  a{color:#0c3d22;}
+  a{color:#142923;}
 </style>
 </head>
 <body>
@@ -94,7 +94,7 @@ ${JSON.stringify({
 function essayPage(essay) {
   const title = `${essay.title} | Alpha Amadu Jalloh`;
   const description = trim(essay.excerpt || 'An essay by Alpha Amadu Jalloh, The Misfit Voice.', 300);
-  const image = essay.cover_image_url || `${SITE}/icons/icon-512-v2.png`;
+  const image = essay.cover_image_url || `${SITE}/icons/icon-512-v3.png`;
   const target = `${SITE}/#essay-${essay.id}`;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -110,7 +110,7 @@ function essayPage(essay) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(image)}">
 <meta property="og:url" content="${esc(`${SITE}/essay/${essay.id}.html`)}">
-<meta property="og:site_name" content="Can We Talk? (The Misfit Voice)">
+<meta property="og:site_name" content="The Misfit Voice Foundation">
 <meta property="article:author" content="Alpha Amadu Jalloh">
 
 <meta name="twitter:card" content="summary_large_image">
@@ -134,10 +134,10 @@ ${JSON.stringify({
 <meta http-equiv="refresh" content="0; url=${esc(target)}">
 <script>location.replace(${JSON.stringify(target)});</script>
 <style>
-  body{margin:0;background:#faf8f2;color:#12190f;
+  body{margin:0;background:#F8F4EB;color:#17221d;
     font:16px/1.7 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px;}
-  a{color:#0c3d22;}
+  a{color:#142923;}
 </style>
 </head>
 <body>
