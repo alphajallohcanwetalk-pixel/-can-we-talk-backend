@@ -25,7 +25,15 @@ const { stripe } = await import('./stripe.js');
 const { default: webhooks } = await import('../routes/webhooks.js');
 const { default: auth } = await import('../routes/auth.js');
 const { default: shipping } = await import('../routes/shipping.js');
-const { sendNewEssayAlert, sendContactToAuthor } = await import('./email.js');
+const { default: orders } = await import('../routes/orders.js');
+const { default: books } = await import('../routes/books.js');
+const { default: newsletter } = await import('../routes/newsletter.js');
+const { default: push } = await import('../routes/push.js');
+const { default: comments } = await import('../routes/comments.js');
+const { limit } = await import('./limit.js');
+const { plainErrors, finalError } = await import('./errors.js');
+const { sendNewEssayAlert, sendContactToAuthor, welcomeEmail, newEssayEmail, orderEmail } = await import('./email.js');
+const { webAddress } = await import('./validate.js');
 
 const app = express();
 app.use('/webhooks', express.raw({ type: 'application/json' }), webhooks);
@@ -33,7 +41,13 @@ app.use(express.json());
 app.get('/boom', async () => { throw new Error('boom'); });
 app.use('/auth', auth);
 app.use('/shipping', shipping);
-app.use((err, req, res, next) => res.status(500).json({ error: err.message }));
+app.use('/orders', orders);
+app.use('/newsletter', newsletter);
+app.use('/push', push);
+app.use('/comments', comments);
+app.use('/books', plainErrors, books);
+app.get('/limited', limit(1, 2), (req, res) => res.json({ ok: true }));
+app.use((err, req, res, next) => (/boom/.test(err.message) ? res.status(500).json({ error: err.message }) : finalError(err, req, res, next)));
 const server = app.listen(0, '127.0.0.1');
 await new Promise((ok) => server.once('listening', ok));
 after(() => server.close());
@@ -116,4 +130,179 @@ test('Reply on a contact message goes to the sender, and a refused email is an e
   assert.equal(calls[0].body.reply_to, 'ada@x.co');
   answer = () => [422, { name: 'validation_error', message: 'refused' }];
   await assert.rejects(sendContactToAuthor('info@x.co', msg), /refused/);
+});
+
+// ---------- Orders and payments ----------
+const A = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+const address = { shipping_address: '1 Test Road, Nairobi', customer_name: 'Ada Test', customer_phone: '0700000000', country_code: 'KE' };
+// A shop with one book. `format` changes what is on sale, `text` whether the eBook can be read.
+const shop = ({ format = {}, text = 0, rates = [200, [{ country_code: 'KE', country_name: 'Kenya', price_cents: 800, free_over_cents: null }]] } = {}) => (c) => {
+  if (asUser(c)) return asUser(c);
+  if (c.path === 'books' && c.method === 'HEAD') return [200, []];
+  if (c.path === 'books') return [200, { id: A, title: 'Test Book', is_active: true }];
+  if (c.path === 'book_formats') return [200, { id: 'f1', book_id: A, format_name: 'Paperback', price_cents: 1000, stock_count: null, is_offered: true, ...format }];
+  if (c.path === 'shipping_rates') return rates;
+  if (c.path === 'orders') return [200, { id: A }];
+  return undefined;
+};
+let sessions = [];
+stripe.checkout.sessions.create = async (o) => { sessions.push(o); return { id: 'cs_1', url: 'https://checkout.test/1' }; };
+const buy = (items, extra = {}) => { sessions = []; return call('POST', '/orders/checkout', { items, ...address, ...extra }, signedIn); };
+
+test('a printed book is charged with its postage', async () => {
+  answer = shop();
+  assert.equal((await buy([{ book_id: A, format_name: 'Paperback', qty: 2, signed: true }])).status, 200);
+  assert.deepEqual(sessions[0].line_items.map((l) => [l.price_data.product_data.name, l.price_data.unit_amount, l.quantity]),
+    [['Test Book (Paperback, signed)', 1000, 2], ['Postage to Kenya', 800, 1]]);
+  assert.equal(sessions[0].payment_intent_data.metadata.order_id, A);
+});
+
+test('an eBook with no text cannot be sold', async () => {
+  answer = shop({ format: { format_name: 'eBook' } });
+  const res = await buy([{ book_id: A, format_name: 'eBook', qty: 1 }]);
+  assert.equal(res.status, 400);
+  assert.match((await res.json()).error, /not ready yet/);
+  assert.equal(sessions.length, 0);
+});
+
+test('two lines of the same book cannot take more than the stock', async () => {
+  answer = shop({ format: { stock_count: 5 } });
+  const line = { book_id: A, format_name: 'Paperback', qty: 3 };
+  assert.equal((await buy([line])).status, 200);
+  assert.equal((await buy([line, { ...line, signed: true }])).status, 400);
+});
+
+test('no order is taken when the postage cannot be read, or the cart is damaged', async () => {
+  answer = shop({ rates: [500, { message: 'down' }] });
+  assert.equal((await buy([{ book_id: A, format_name: 'Paperback', qty: 1 }])).status, 503);
+  assert.equal((await buy([null])).status, 400);
+  assert.equal(calls.some((c) => c.path === 'orders'), false);
+});
+
+const paid = { id: 'cs_1', payment_status: 'paid', metadata: { order_id: A } };
+const fullOrder = { id: A, status: 'pending', total_cents: 1800, customer_name: 'Ada Test', customer_phone: '0700000000', shipping_address: '1 Test Road, Nairobi',
+  profiles: { email: 'ada@x.co', language: 'en' }, order_items: [{ book_id: A, format_name: 'Paperback', qty: 1, unit_price_cents: 1000, signed: true, books: { title: 'Test Book' } }] };
+
+test('a paid order is emailed to the buyer and to the people who pack it, once', async () => {
+  let status = 'pending';
+  answer = (c) => {
+    if (c.path === 'orders' && c.method === 'PATCH') { const first = status === 'pending'; status = 'paid'; return [200, first ? [{ id: A }] : []]; }
+    if (c.path === 'orders') return [200, [fullOrder]];
+    if (c.path === 'book_formats' && c.method === 'GET') return [200, [{ id: 'f1', stock_count: 4 }]];
+    return undefined;
+  };
+  assert.deepEqual((await Promise.all([1, 2].map(() => stripeEvent('checkout.session.completed', paid)))).map((r) => r.status), [200, 200]);
+  const mails = calls.filter((c) => c.url.hostname === 'api.resend.com').map((c) => c.body);
+  assert.equal(mails.length, 2);
+  assert.ok(mails[0].to.includes('books@canwetalkvoice.com'));
+  assert.match(mails[0].html, /1 Test Road, Nairobi/);
+  assert.match(mails[0].html, /0700000000/);
+  assert.equal([].concat(mails[1].to)[0], 'ada@x.co');
+  assert.deepEqual(calls.filter((c) => c.path === 'book_formats' && c.method === 'PATCH').map((c) => c.body), [{ stock_count: 3 }]);
+});
+
+test('an order that cannot be read is not marked paid, so Stripe tries again', async () => {
+  answer = (c) => (c.path === 'orders' ? [500, { message: 'down' }] : undefined);
+  assert.equal((await stripeEvent('checkout.session.completed', paid)).status, 500);
+  assert.equal(calls.some((c) => c.method === 'PATCH'), false);
+});
+
+test('a cancelled membership ends, unless another one is still running, and a failure is retried', async () => {
+  for (const running of [[], [{ plan: 'annual' }]]) {
+    calls = [];
+    answer = (c) => (c.path === 'book_club_subscriptions' ? [200, c.method === 'PATCH' ? [{ user_id: 'u1' }] : running] : undefined);
+    assert.equal((await stripeEvent('customer.subscription.deleted', { id: 'sub_1', status: 'canceled' })).status, 200);
+    assert.equal(calls.find((c) => c.path === 'profiles').body.book_club_active, running.length > 0);
+  }
+  answer = (c) => (c.path === 'book_club_subscriptions' ? [500, { message: 'down' }] : undefined);
+  assert.equal((await stripeEvent('customer.subscription.deleted', { id: 'sub_1', status: 'canceled' })).status, 500);
+});
+
+test('a full refund marks the order refunded', async () => {
+  assert.equal((await stripeEvent('charge.refunded', { refunded: true, metadata: { order_id: A } })).status, 200);
+  assert.deepEqual(calls.find((c) => c.path === 'orders').body, { status: 'refunded' });
+});
+
+// ---------- Protection ----------
+test('the limit counts each visitor, not the server in front', async () => {
+  const visit = (ip) => call('GET', '/limited', undefined, { 'cf-connecting-ip': ip }).then((r) => r.status);
+  assert.deepEqual([await visit('1.1.1.1'), await visit('1.1.1.1'), await visit('1.1.1.1'), await visit('2.2.2.2')], [200, 200, 429, 200]);
+});
+
+test('visitors never see database wording, and a bad id is not found', async () => {
+  answer = (c) => (c.path === 'books' ? [400, { message: 'relation "secret" is broken' }] : undefined);
+  const res = await call('GET', '/books');
+  assert.equal(res.status, 500);
+  assert.doesNotMatch((await res.json()).error, /secret/);
+  assert.equal((await call('GET', '/books/%E0%A4%A')).status, 400);
+});
+
+test('when the second factor cannot be checked, a password alone is not enough', async () => {
+  answer = (c) => asUser(c) || (c.path === 'profiles' ? [200, { is_author: true }] : c.path.startsWith('/auth/v1/admin') ? [500, { message: 'down' }] : undefined);
+  assert.equal((await call('PUT', '/shipping/ke', { price_cents: 900 }, signedIn)).status, 503);
+});
+
+test('the newsletter form sends one confirmation, and someone who left must confirm again', async () => {
+  answer = (c) => (c.path === 'newsletter_subscribers' ? [200, c.method === 'GET' ? [{ id: 'n1', token: 't', confirmed_at: 'x', unsubscribed_at: 'y' }] : { id: 'n1', token: 't' }] : undefined);
+  for (let i = 0; i < 3; i += 1) assert.equal((await call('POST', '/newsletter/subscribe', { email: 'left@x.co' })).status, 200);
+  assert.equal(calls.filter((c) => c.url.hostname === 'api.resend.com').length, 1);
+  assert.equal(calls.find((c) => c.method === 'PATCH').body.confirmed_at, null);
+});
+
+test('devices can only register addresses of real notification services', async () => {
+  const sub = (endpoint) => call('POST', '/push/subscribe', { subscription: { endpoint, keys: { p256dh: 'a', auth: 'b' } } }).then((r) => r.status);
+  assert.equal(await sub('https://169.254.169.254/x'), 400);
+  assert.equal(await sub('https://fcm.googleapis.com.evil.example/x'), 400);
+  assert.equal(await sub('https://fcm.googleapis.com/fcm/send/abc'), 201);
+  assert.equal(await sub('https://web.push.apple.com/abc'), 201);
+});
+
+test('editing a book never adds a paperback, and an empty stock stays unlimited', async () => {
+  const staff = (c) => asUser(c) || (c.path === 'profiles' ? [200, { is_author: true }] : c.path.startsWith('/auth/v1/admin') ? [200, []] : undefined);
+  answer = (c) => staff(c) || (c.path === 'books' ? [200, { id: A, title: 'T' }] : c.path === 'book_formats' && c.method === 'GET' ? [200, []] : undefined);
+  assert.equal((await call('PUT', `/books/${A}`, { description: 'New', price: 7 }, signedIn)).status, 200);
+  assert.equal(calls.some((c) => c.path === 'book_formats' && c.method === 'POST'), false);
+  answer = (c) => staff(c) || (c.path === 'books' ? [200, c.method === 'POST' ? { id: A, title: 'T' } : []] : undefined);
+  await call('POST', '/books', { title: 'T', description: 'D', formats: [{ format_name: 'Paperback', price_cents: 100, stock_count: null }] }, signedIn);
+  assert.equal(calls.find((c) => c.path === 'book_formats' && c.method === 'POST').body[0].stock_count, null);
+  assert.equal((await call('POST', `/books/${A}/formats`, { format_name: 'eBook', price_cents: -500 }, signedIn)).status, 400);
+});
+
+test('comments carry a badge for annual members and no account details', async () => {
+  answer = (c) => (c.path === 'comments' ? [200, [{ id: 'c1', user_id: 'u1', body: 'Hi', profiles: { full_name: 'Ada', book_club_active: true, book_club_plan: 'annual' } }]] : undefined);
+  const [c] = await (await call('GET', `/comments?target_type=book&target_id=${A}`)).json();
+  assert.deepEqual(c, { id: 'c1', body: 'Hi', profiles: { full_name: 'Ada' }, member: true });
+});
+
+test('a link typed as a name stays out of emails, and typed web addresses are completed', () => {
+  assert.match(welcomeEmail('en', 'www.evil.example/x').html, /Welcome, there/);
+  assert.match(welcomeEmail('en', 'J.R. Test').html, /Welcome, J\.R\./);
+  assert.match(newEssayEmail('en', { id: A, title: 'T', excerpt: 'E' }).html, new RegExp(`/essay/${A}`));
+  assert.equal(webAddress('www.example.org/page'), 'https://www.example.org/page');
+  assert.equal(webAddress(' https://example.org '), 'https://example.org');
+  for (const bad of ['javascript:alert(1)', 'hello', '', null]) assert.equal(webAddress(bad), null);
+});
+
+test('an article goes to confirmed newsletter readers and members once, each with a link to leave', async () => {
+  let sent = null;
+  answer = (c) => asUser(c) || (c.path === 'profiles' ? [200, c.url.searchParams.has('book_club_active') ? [{ email: 'member@x.co' }, { email: 'gone@x.co' }] : { is_author: true }]
+    : c.path.startsWith('/auth/v1/admin') ? [200, []]
+    : c.path === 'newsletter_subscribers' ? [200, c.url.searchParams.has('confirmed_at') ? [{ email: 'a@x.co', token: 'ta' }] : [{ email: 'gone@x.co' }]]
+    : c.path === 'essays' ? (c.method === 'PATCH' ? [200, sent ? [] : [(sent = { id: A })]] : [200, { id: A, title: 'T', excerpt: 'E', published: true }]) : undefined);
+  assert.deepEqual(await (await call('POST', '/newsletter/send', { essay_id: A }, signedIn)).json(), { sent: 2 });
+  const mails = calls.filter((c) => c.url.hostname === 'api.resend.com').flatMap((c) => c.body);
+  assert.deepEqual(mails.map((m) => m.to).flat().sort(), ['a@x.co', 'member@x.co']);
+  assert.match(mails.find((m) => [m.to].flat()[0] === 'a@x.co').headers['List-Unsubscribe'], /unsubscribe\/ta>/);
+  assert.equal((await call('POST', '/newsletter/send', { essay_id: A }, signedIn)).status, 409);
+  answer = asUser; assert.equal((await call('POST', '/newsletter/send', { essay_id: A }, signedIn)).status, 403);
+});
+
+test('one reader counts once in the average rating', async () => {
+  answer = (c) => (c.path === 'comments' ? [200, [{ user_id: 'u1', rating: 1 }, { user_id: 'u1', rating: 5 }, { user_id: 'u2', rating: 4 }]] : undefined);
+  assert.deepEqual(await (await call('GET', `/comments/summary?target_type=book&target_id=${A}`)).json(), { average: 4.5, count: 2 });
+});
+
+test('an order of eBooks only does not promise a parcel', () => {
+  const html = (f) => orderEmail('en', { id: 'abcdef123456', total_cents: 1, items: [{ title: 'B', format_name: f, qty: 1, unit_price_cents: 1 }] }).html;
+  assert.match(html('eBook'), /Your eBook is ready/); assert.match(html('Paperback'), /will ship/);
 });

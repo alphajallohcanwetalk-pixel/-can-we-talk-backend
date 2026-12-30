@@ -5,7 +5,7 @@ Written for: whoever has access to the cPanel Zone Editor for canwetalkvoice.com
 ## Why this matters
 
 The backend sends welcome emails, order confirmations, Book Club welcomes and
-new essay alerts through Resend, from `questions@canwetalkvoice.com`.
+new essay alerts through Resend, from `info@canwetalkvoice.com`.
 
 Until this is finished, **those emails do not work.** The domain was never added
 to Resend at all, and Resend refuses to send from a domain it has not verified.
@@ -130,7 +130,7 @@ Once Resend has been verified and sending cleanly for a couple of weeks, move
 to quarantine so forged mail claiming to be from your domain lands in spam:
 
 ```
-v=DMARC1; p=quarantine; rua=mailto:questions@canwetalkvoice.com; pct=100
+v=DMARC1; p=quarantine; rua=mailto:info@canwetalkvoice.com; pct=100
 ```
 
 Do not jump straight to `p=reject`. If anything is still misconfigured, reject
@@ -143,7 +143,7 @@ silently destroys real mail instead of flagging it.
 **Emails still not arriving after verification.** Check the Resend dashboard
 logs. If sends are failing there, the `EMAIL_FROM` value in Render must match
 the verified domain. It should be:
-`Can We Talk <questions@canwetalkvoice.com>`
+`The Misfit Voice Foundation <info@canwetalkvoice.com>`
 
 **Mail lands in spam even though SPF and DKIM pass.** New sending domains have
 no reputation. Volume builds it. Avoid sending to addresses that bounce, as a

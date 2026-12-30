@@ -72,7 +72,7 @@ test('a full event puts people on the waiting list; a closed or past one refuses
 
 test('bad registrations are refused, and registering twice looks the same as once', async () => {
   for (const b of [{ name: '', email: 'a@x.co' }, { name: 'A', email: 'nope' }, { name: 'A', email: 'a@x.co', seats: 99 }, { name: 'A', email: 'a@x.co', seats: 1.5 }]) assert.equal((await call('POST', '/events/ev1/register', b)).status, 400);
-  answer = (c) => (c.path === 'events' ? [200, event] : c.path === 'event_registrations' ? [409, { code: '23505', message: 'duplicate' }] : undefined);
+  answer = (c) => (c.path === 'events' ? [200, event] : c.path === 'event_registrations' ? (c.method === 'POST' ? [409, { code: '23505', message: 'duplicate' }] : [200, []]) : undefined);
   assert.equal((await call('POST', '/events/ev1/register', { name: 'Ada', email: 'a@x.co' })).status, 201);
 });
 

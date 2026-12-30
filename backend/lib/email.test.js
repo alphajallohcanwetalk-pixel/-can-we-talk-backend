@@ -4,7 +4,7 @@ import { useDicts } from './i18n.js';
 import { welcomeEmail, orderEmail, newEssayEmail, bookClubWelcomeEmail, newsletterConfirmEmail } from './email.js';
 
 useDicts({ fr: {
-  'Welcome to Can We Talk?': 'Bienvenue sur Can We Talk?',
+  'Welcome to The Misfit Voice Foundation': 'Bienvenue à The Misfit Voice Foundation',
   'Welcome, {name}': 'Bienvenue, {name}',
   'New essay: {title}': 'Nouvel essai : {title}',
   'Read on the site': 'Lire sur le site',
@@ -13,10 +13,10 @@ useDicts({ fr: {
 
 test('welcome email in English and in French', () => {
   const en = welcomeEmail('en', 'Ada Obi');
-  assert.equal(en.subject, 'Welcome to Can We Talk?');
+  assert.equal(en.subject, 'Welcome to The Misfit Voice Foundation');
   assert.match(en.html, /Welcome, Ada/);
   const fr = welcomeEmail('fr', 'Ada Obi');
-  assert.equal(fr.subject, 'Bienvenue sur Can We Talk?');
+  assert.equal(fr.subject, 'Bienvenue à The Misfit Voice Foundation');
   assert.match(fr.html, /Bienvenue, Ada/);
   assert.match(fr.html, /<html lang="fr"|lang="fr"/);
 });

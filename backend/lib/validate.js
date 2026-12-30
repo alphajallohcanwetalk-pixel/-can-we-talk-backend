@@ -45,7 +45,7 @@ export function stripDashes(value) {
 export function cleanTextFields(obj, fields) {
   if (!obj) return obj;
   for (const f of fields) {
-    if (typeof obj[f] === 'string') obj[f] = stripDashes(obj[f]);
+    if (typeof obj[f] === 'string') obj[f] = stripDashes(obj[f]).replace(/<(?=[a-z/!?])/gi, '');
   }
   return obj;
 }
@@ -59,6 +59,15 @@ export function isSafeHttpUrl(value) {
     return false;
   }
   return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+}
+
+// A link typed by the team: "www.example.org/page" gets its https://. Anything that is still not a web
+// address becomes null.
+export function webAddress(value) {
+  const typed = typeof value === 'string' ? value.trim() : '';
+  if (!typed) return null;
+  const full = /^[a-z][a-z0-9+.-]*:/i.test(typed) && !/^[^/]+\.[^/]+:\d/.test(typed) ? typed : 'https://' + typed.replace(/^\/+/, '');
+  return isSafeHttpUrl(full) && new URL(full).hostname.includes('.') ? full : null;
 }
 
 // Turns whatever the author pasted into a normalised video list.

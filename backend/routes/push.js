@@ -14,6 +14,9 @@ router.get('/public-key', (req, res) => {
   res.json({ key });
 });
 
+// The services browsers use. Anything else would let a stranger point our server at any address.
+const PUSH_HOSTS = /^(fcm\.googleapis\.com|android\.googleapis\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)*notify\.windows\.com|([a-z0-9-]+\.)*push\.apple\.com)$/i;
+
 // POST /api/push/subscribe { subscription }: a device agrees to be notified.
 // Signed in readers are linked to their account; anyone else is anonymous.
 router.post('/subscribe', async (req, res) => {
@@ -22,6 +25,7 @@ router.post('/subscribe', async (req, res) => {
   const p256dh = sub?.keys?.p256dh;
   const auth = sub?.keys?.auth;
   if (!isSafeHttpUrl(endpoint) || !endpoint.startsWith('https://') || endpoint.length > 1000 ||
+      !PUSH_HOSTS.test(new URL(endpoint).hostname) ||
       typeof p256dh !== 'string' || p256dh.length > 200 || typeof auth !== 'string' || auth.length > 100) {
     return res.status(400).json({ error: 'Invalid subscription' });
   }

@@ -9,11 +9,11 @@
  *    with the cached shell as the offline fallback.
  */
 
-const VERSION = 'cwt-v6';
+const VERSION = 'cwt-v7';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 // Photos are kept across versions (their URLs never change), up to IMAGE_LIMIT files.
-const IMAGE_CACHE = 'cwt-images';
+const IMAGE_CACHE = 'cwt-images-2';
 const IMAGE_LIMIT = 250;
 async function trimImages(cache) {
   const keys = await cache.keys();
@@ -65,6 +65,8 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys.filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE && k !== IMAGE_CACHE)
+            // The page keeps the audiobook chapters people saved for offline in its own cache.
+            .filter((k) => k !== 'cwt-offline-audio')
             .map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
@@ -97,9 +99,10 @@ self.addEventListener('fetch', (event) => {
   // Only public images: never the API, never private files.
   if (url.hostname.endsWith('.supabase.co') && /^\/storage\/v1\/(object|render\/image)\/public\//.test(url.pathname) && request.destination === 'image') {
     event.respondWith(
-      caches.open(IMAGE_CACHE).then((cache) => cache.match(request).then((hit) => hit || fetch(request).then((response) => {
-        if (response && (response.ok || response.type === 'opaque')) {
-          cache.put(request, response.clone()).catch(() => {});
+      caches.open(IMAGE_CACHE).then((cache) => cache.match(request.url, { ignoreVary: true }).then((hit) => hit || fetch(request.url, { mode: 'cors', credentials: 'omit' }).then((response) => {
+        // Only good answers: a failed picture is asked for again next time.
+        if (response.ok) {
+          cache.put(request.url, response.clone()).catch(() => {});
           trimImages(cache);
         }
         return response;
@@ -115,8 +118,9 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(SHELL_CACHE).then((cache) => cache.put('/index.html', copy)).catch(() => {});
+          // Only the site itself is the offline page, never the legal pages or an error page.
+          const copy = response.ok && (url.pathname === '/' || url.pathname === '/index.html') && response.clone();
+          if (copy) caches.open(SHELL_CACHE).then((cache) => cache.put('/index.html', copy)).catch(() => {});
           return response;
         })
         .catch(() => caches.match('/index.html').then((cached) => cached || caches.match('/')))
@@ -144,7 +148,8 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => cached);
-      return cached || network;
+      // The language files keep their names, so take the new ones whenever there is a connection.
+      return cached && !url.pathname.startsWith('/i18n/') ? cached : network;
     })
   );
 });

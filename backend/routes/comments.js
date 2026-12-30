@@ -37,15 +37,18 @@ router.get('/summary', async (req, res) => {
   const { data, error } = await selectVisible((filtered) => {
     let q = supabaseAdmin
       .from('comments')
-      .select('rating')
+      .select('rating,user_id')
       .eq('target_type', target_type)
       .eq('target_id', target_id)
-      .not('rating', 'is', null);
+      .not('rating', 'is', null)
+      .order('created_at', { ascending: true });
     return filtered ? q.not('is_hidden', 'is', true) : q;
   });
   if (error) return res.status(500).json({ error: error.message });
-  const count = data.length;
-  const average = count ? data.reduce((sum, c) => sum + c.rating, 0) / count : 0;
+  // One reader, one vote: the newest rating each person gave.
+  const votes = [...new Map(data.map((c, i) => [c.user_id || i, c.rating])).values()];
+  const count = votes.length;
+  const average = count ? votes.reduce((sum, r) => sum + r, 0) / count : 0;
   res.json({ average: Math.round(average * 10) / 10, count });
 });
 
@@ -57,14 +60,17 @@ router.get('/', async (req, res) => {
   const { data, error } = await selectVisible((filtered) => {
     let q = supabaseAdmin
       .from('comments')
-      .select('*, profiles(full_name)')
+      .select('*, profiles(full_name, book_club_active, book_club_plan)')
       .eq('target_type', target_type)
       .eq('target_id', target_id)
       .order('created_at', { ascending: false });
     return filtered ? q.not('is_hidden', 'is', true) : q;
   });
   if (error) return res.status(500).json({ error: error.message });
-  res.json(data);
+  // Annual members of the Book Club carry a badge; nothing else about the account is given out.
+  res.json(data.map(({ profiles: p, user_id, ...c }) => ({
+    ...c, profiles: { full_name: p?.full_name || null }, member: Boolean(p?.book_club_active && p.book_club_plan === 'annual'),
+  })));
 });
 
 // POST /api/comments: requires sign-in
@@ -134,6 +140,14 @@ router.get('/moderation/queue', requireAuth, can('comments'), async (req, res) =
     .order('created_at', { ascending: false })
     .limit(200);
   if (commentError) return res.status(500).json({ error: commentError.message });
+
+  // A reported comment older than the newest 200 must still reach the queue.
+  const listed = new Set((comments || []).map((c) => c.id));
+  const older = [...new Set((reports || []).map((r) => r.comment_id))].filter((id) => !listed.has(id));
+  if (older.length) {
+    const { data: reported } = await supabaseAdmin.from('comments').select('*, profiles(full_name, email)').in('id', older);
+    comments.push(...(reported || []));
+  }
 
   const countByComment = new Map();
   const reasonsByComment = new Map();

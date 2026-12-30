@@ -1,15 +1,14 @@
 import express from 'express';
-import rateLimit from 'express-rate-limit';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { requireAuth, can } from '../middleware/auth.js';
-import { cleanTextFields, isSafeHttpUrl, stripDashes } from '../lib/validate.js';
+import { stripDashes, webAddress } from '../lib/validate.js';
 import { sendEventRegistration } from '../lib/email.js';
+import { limit } from '../lib/limit.js';
 
 // The International Events page and its registrations (migration 018).
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const missing = (e) => ['42P01', 'PGRST205'].includes(e?.code) || /public\.event/.test(e?.message || '');
 const text = (v, max) => (typeof v === 'string' && v.trim() ? stripDashes(v.trim()).slice(0, max) : null);
-const url = (v) => (isSafeHttpUrl(v) ? v.trim() : null);
 const day = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : null);
 
 function read(b) {
@@ -20,7 +19,7 @@ function read(b) {
     title: text(b.title, 300), summary: text(b.summary, 4000), starts_on: day(b.starts_on), ends_on: day(b.ends_on),
     time_text: text(b.time_text, 120), venue: text(b.venue, 300), city: text(b.city, 120), country: text(b.country, 120),
     programme: lines.map((l) => text(l, 300)).filter(Boolean).slice(0, 40),
-    poster_url: url(b.poster_url), link_url: url(b.link_url), registration_open: b.registration_open === true,
+    poster_url: webAddress(b.poster_url), link_url: webAddress(b.link_url), registration_open: b.registration_open === true,
     capacity: capacity > 0 && capacity <= 100000 ? capacity : null, featured: b.featured === true,
     published: b.published !== false, updated_at: new Date().toISOString(),
   };
@@ -34,7 +33,7 @@ router.get('/', async (req, res) => {
 });
 
 // POST /api/events/:id/register { name, email, country, seats, note, website } ("website" is a hidden bot trap)
-router.post('/:id/register', rateLimit({ windowMs: 60 * 60 * 1000, limit: 10, standardHeaders: 'draft-8', legacyHeaders: false }), async (req, res) => {
+router.post('/:id/register', limit(60, 10), async (req, res) => {
   const b = req.body || {};
   if (typeof b.website === 'string' && b.website.trim()) return res.status(201).json({ ok: true });
   const seats = Number(b.seats ?? 1);
@@ -52,9 +51,15 @@ router.post('/:id/register', rateLimit({ windowMs: 60 * 60 * 1000, limit: 10, st
     if (e2) return res.status(500).json({ error: 'Your registration could not be saved. Please try again.' });
     if (taken.reduce((n, r) => n + r.seats, 0) + seats > event.capacity) row.status = 'waitlist';
   }
-  const { error: saveError } = await supabaseAdmin.from('event_registrations').insert(row);
+  let { error: saveError } = await supabaseAdmin.from('event_registrations').insert(row);
   // Already registered: the same answer, so the form cannot be used to find out who is coming.
-  if (saveError?.code === '23505') return res.status(201).json({ ok: true });
+  // Someone who cancelled and changed their mind gets their place back.
+  if (saveError?.code === '23505') {
+    const again = await supabaseAdmin.from('event_registrations').update({ ...row, status: row.status || 'new' })
+      .eq('event_id', event.id).eq('email', row.email).eq('status', 'cancelled').select('id');
+    if (!again.error && !again.data?.length) return res.status(201).json({ ok: true });
+    saveError = again.error;
+  }
   if (saveError) return res.status(500).json({ error: 'Your registration could not be saved. Please try again.' });
   sendEventRegistration(row.email, row.name, event, row.status === 'waitlist').catch((err) =>
     console.error(JSON.stringify({ type: 'error', scope: 'event_email', message: err.message })));

@@ -21,6 +21,14 @@ export async function announceDue(now = new Date()) {
   return told;
 }
 
+// The error log is kept for 30 days, as the privacy policy says.
+export async function pruneErrorLog(now = Date.now()) {
+  await supabaseAdmin.from('app_error_logs').delete().lt('occurred_at', new Date(now - 30 * 24 * 3600 * 1000).toISOString());
+}
+
 export function startScheduler() {
+  const prune = () => pruneErrorLog().catch(() => {});
+  prune();
+  setInterval(prune, 24 * 3600 * 1000).unref();
   setInterval(() => announceDue().catch((err) => console.error(JSON.stringify({ type: 'error', scope: 'scheduler', message: err.message }))), 60_000).unref();
 }

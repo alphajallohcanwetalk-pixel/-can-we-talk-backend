@@ -2,7 +2,7 @@ import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { isLang, reqLang } from '../lib/i18n.js';
 import { requireAuth, can } from '../middleware/auth.js';
-import { sendNewsletterConfirmation } from '../lib/email.js';
+import { sendNewsletterConfirmation, sendEssayToNewsletter } from '../lib/email.js';
 import { stripDashes } from '../lib/validate.js';
 
 const router = express.Router();
@@ -16,6 +16,17 @@ const notMigrated = (error) => /newsletter_subscribers/.test(error?.message || '
 // the address is confirmed from the inbox. That keeps someone from signing up a
 // stranger, and keeps the list clean enough that it does not damage the sending
 // reputation the Resend domain depends on.
+// One confirmation email per address every ten minutes, so the form cannot fill a stranger's inbox.
+const lastSent = new Map();
+const COOLDOWN = 10 * 60 * 1000;
+function sentRecently(email) {
+  const now = Date.now();
+  for (const [who, at] of lastSent) if (now - at > COOLDOWN) lastSent.delete(who);
+  if (lastSent.has(email)) return true;
+  lastSent.set(email, now);
+  return false;
+}
+
 router.post('/subscribe', async (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const fullName = typeof req.body?.full_name === 'string' ? stripDashes(req.body.full_name.trim()).slice(0, 120) : null;
@@ -41,7 +52,7 @@ router.post('/subscribe', async (req, res) => {
     if (existing.unsubscribed_at || !existing.confirmed_at) {
       const { data: updated } = await supabaseAdmin
         .from('newsletter_subscribers')
-        .update({ unsubscribed_at: null, full_name: fullName || undefined })
+        .update({ unsubscribed_at: null, confirmed_at: null, full_name: fullName || undefined })
         .eq('id', existing.id)
         .select()
         .single();
@@ -61,9 +72,11 @@ router.post('/subscribe', async (req, res) => {
     row = created;
   }
 
+  if (sentRecently(email)) return res.json({ ok: true });
   try {
     await sendNewsletterConfirmation(email, fullName, row.token, isLang(req.body?.language) ? req.body.language : reqLang(req));
   } catch (mailError) {
+    lastSent.delete(email); // it did not go out: the person may try again
     console.error(JSON.stringify({ type: 'error', scope: 'newsletter_confirmation', message: mailError.message }));
   }
   res.json({ ok: true });
@@ -96,6 +109,47 @@ router.get('/unsubscribe/:token', async (req, res) => {
   const target = process.env.FRONTEND_APP_URL || 'https://canwetalkvoice.com';
   if (error || !data) return res.redirect(`${target}/?newsletter=invalid`);
   res.redirect(`${target}/?newsletter=unsubscribed`);
+});
+
+// The button mail apps show themselves (RFC 8058) posts here.
+router.post('/unsubscribe/:token', async (req, res) => {
+  const { error } = await supabaseAdmin.from('newsletter_subscribers').update({ unsubscribed_at: new Date().toISOString() }).eq('token', req.params.token);
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ ok: true });
+});
+
+// POST /api/newsletter/send { essay_id }: emails one published article to everyone who confirmed,
+// and to Book Club members, who are promised every new essay. Each article goes out once.
+router.post('/send', requireAuth, can('newsletter'), async (req, res) => {
+  const id = String(req.body?.essay_id || '');
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return res.status(400).json({ error: 'Choose an article first.' });
+  const { data: essay } = await supabaseAdmin.from('essays').select('*').eq('id', id).maybeSingle();
+  if (!essay || essay.published === false || (essay.publish_at && new Date(essay.publish_at) > new Date())) {
+    return res.status(409).json({ error: 'Only an article that is already on the site can be emailed.' });
+  }
+  const { data: list, error } = await supabaseAdmin.from('newsletter_subscribers').select('email,token').not('confirmed_at', 'is', null).is('unsubscribed_at', null).limit(10000);
+  if (error) return res.status(500).json({ error: error.message });
+  const { data: members } = await supabaseAdmin.from('profiles').select('email').eq('book_club_active', true);
+  const people = new Map((members || []).filter((m) => m.email).map((m) => [m.email.toLowerCase(), { email: m.email }]));
+  for (const p of list) people.set(p.email.toLowerCase(), p);
+  // Someone who left the newsletter is not written to as a member either.
+  const { data: left } = await supabaseAdmin.from('newsletter_subscribers').select('email').not('unsubscribed_at', 'is', null);
+  for (const p of left || []) people.delete(p.email.toLowerCase());
+  if (!people.size) return res.status(409).json({ error: 'Nobody has confirmed yet, so there is nobody to send it to.' });
+
+  // Claimed first, so two presses cannot send it twice.
+  const { data: mine, error: claimError } = await supabaseAdmin.from('essays').update({ newsletter_sent_at: new Date().toISOString() }).eq('id', id).is('newsletter_sent_at', null).select('id');
+  if (claimError) return res.status(503).json({ error: 'Sending needs migration 019 on the database first.' });
+  if (!mine?.length) return res.status(409).json({ error: 'This article was already emailed.' });
+  try {
+    await sendEssayToNewsletter([...people.values()], essay);
+  } catch (mailError) {
+    // A first batch may have gone out, so only a small list, sent in one go, may be tried again.
+    if (people.size <= 100) await supabaseAdmin.from('essays').update({ newsletter_sent_at: null }).eq('id', id);
+    console.error(JSON.stringify({ type: 'error', scope: 'newsletter_send', essay_id: id, message: mailError.message }));
+    return res.status(502).json({ error: people.size <= 100 ? 'The email could not be sent. Please try again in a few minutes.' : 'Part of the list may not have been reached. Please ask B&A Developers to check before sending again.' });
+  }
+  res.json({ sent: people.size });
 });
 
 // GET /api/newsletter/list: the author's view of the list.

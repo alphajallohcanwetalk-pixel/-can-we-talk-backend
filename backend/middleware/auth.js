@@ -20,7 +20,10 @@ function tokenAal(token) {
 // the browser asks for a code.
 async function enforceSecondFactor(req, res) {
   const { data, error } = await supabaseAdmin.auth.admin.mfa.listFactors({ userId: req.user.id });
-  if (error) return true;   // cannot tell: fail open rather than lock the author out
+  if (error) { // cannot tell whether a code is needed, so do not let a password alone through
+    res.status(503).json({ error: 'The sign in service is not answering. Please try again in a moment.' });
+    return false;
+  }
   const verified = (data?.factors || []).filter((f) => f.status === 'verified');
   if (!verified.length) return true;
 
@@ -56,6 +59,7 @@ export async function requireAuthor(req, res, next) {
 
   if (!profile?.is_author) return res.status(403).json({ error: 'Author access only' });
   if (!(await enforceSecondFactor(req, res))) return;
+  req.staff = true;
   next();
 }
 
@@ -68,6 +72,7 @@ export function can(permission) {
     if (error) ({ data: profile } = await supabaseAdmin.from('profiles').select('is_author').eq('id', req.user.id).single());
     if (!permissionsFor(profile).includes(permission)) return res.status(403).json({ error: 'Your account does not have access to this part of the dashboard' });
     if (!(await enforceSecondFactor(req, res))) return;
+    req.staff = true;
     if (req.method !== 'GET') {
       const action = `${req.method} ${req.baseUrl}${req.path}`.slice(0, 200);
       res.on('finish', () => {
@@ -92,5 +97,6 @@ export async function requireDeveloper(req, res, next) {
 
   if (!profile?.is_developer) return res.status(403).json({ error: 'Developer access only' });
   if (!(await enforceSecondFactor(req, res))) return;
+  req.staff = true;
   next();
 }

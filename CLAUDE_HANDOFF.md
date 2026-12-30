@@ -29,7 +29,7 @@ Add these non-secret values exactly:
 ```text
 FRONTEND_URL=https://canwetalkvoice.com
 FRONTEND_APP_URL=https://canwetalkvoice.com
-EMAIL_FROM=Can We Talk <questions@canwetalkvoice.com>
+EMAIL_FROM=The Misfit Voice Foundation <info@canwetalkvoice.com>
 PORT=4000
 ADMIN_EMAIL=alpha.jalloh@canwetalkvoice.com
 ```

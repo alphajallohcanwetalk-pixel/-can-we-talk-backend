@@ -7,6 +7,9 @@ import { requestSiteRebuild } from '../lib/redeploy.js';
 import { normalizeVideoList, cleanTextFields, stripDashes } from '../lib/validate.js';
 
 const router = express.Router();
+// Empty means unlimited (print on demand). Number(null) is 0, which would mean sold out.
+const stockOrNull = (v) => (v === null || v === undefined || v === '' || !Number.isInteger(Number(v)) || Number(v) < 0 ? null : Number(v));
+const isPrice = (v) => Number.isInteger(v) && v >= 0;
 
 // Columns returned to the public site. The bibliographic ones arrive with
 // migration 010; selectBooks falls back if it has not been run yet.
@@ -41,12 +44,20 @@ router.get('/', async (req, res) => {
   res.json(await translateRows('book', data.map((b) => ({ ...b, has_text: readable.has(b.id) })), ['subtitle', 'description', 'genre'], reqLang(req)));
 });
 
+// GET /api/books/manage: every book, those taken off sale too, for the dashboard.
+router.get('/manage', requireAuth, can('books'), async (req, res) => {
+  const { data, error } = await selectBooks((cols) => supabaseAdmin.from('books').select(cols).order('created_at', { ascending: false }));
+  if (error) return res.status(500).json({ error: error.message });
+  res.json(data);
+});
+
 // GET /api/books/:id: single book detail
 router.get('/:id', async (req, res) => {
   const { data, error } = await selectBooks((cols) => supabaseAdmin
     .from('books')
     .select(cols)
     .eq('id', req.params.id)
+    .eq('is_active', true)
     .single());
   if (error) return res.status(404).json({ error: 'Book not found' });
   const [row] = await translateRows('book', [data], ['subtitle', 'description', 'genre'], reqLang(req));
@@ -64,7 +75,7 @@ router.post('/', requireAuth, can('books'), async (req, res) => {
   const { title, subtitle, description, cover_style, cover_image_url, back_cover_url, gallery_urls, reader_full_text, formats, video_urls,
     isbn, publisher, published_date, page_count, language, genre, edition, sample_chars } = req.body;
   if (typeof title !== 'string' || !title.trim() || typeof description !== 'string' || !description.trim()) return res.status(400).json({ error: 'Title and description are required' });
-  const { data: existing } = await supabaseAdmin.from('books').select('id').ilike('title', title.trim()).limit(1).maybeSingle();
+  const { data: existing } = await supabaseAdmin.from('books').select('id').ilike('title', title.trim().replace(/[\\%_]/g, '\\$&')).limit(1).maybeSingle();
   if (existing) return res.status(409).json({ error: 'A book with this title already exists. Edit the existing book instead.' });
   const { data: book, error } = await supabaseAdmin
     .from('books')
@@ -84,9 +95,9 @@ router.post('/', requireAuth, can('books'), async (req, res) => {
   const formatRows = (Array.isArray(formats) ? formats : [])
     .map((f, index) => ({
       book_id: book.id,
-      format_name: typeof f?.format_name === 'string' ? stripDashes(f.format_name.trim()) : '',
+      format_name: typeof f?.format_name === 'string' ? stripDashes(f.format_name.trim()).replace(/[<>]/g, '') : '',
       price_cents: Number(f?.price_cents),
-      stock_count: Number.isInteger(Number(f?.stock_count)) ? Number(f.stock_count) : null,
+      stock_count: stockOrNull(f?.stock_count),
       sort_order: Number.isInteger(Number(f?.sort_order)) ? Number(f.sort_order) : index,
       is_offered: f?.is_offered !== false
     }))
@@ -180,14 +191,9 @@ router.put('/:id', requireAuth, can('books'), async (req, res) => {
 
     if (formatError) return res.status(500).json({ error: formatError.message });
 
-    const formatQuery = paperback
-      ? supabaseAdmin.from('book_formats').update({ price_cents: priceCents }).eq('id', paperback.id)
-      : supabaseAdmin.from('book_formats').insert({
-          book_id: req.params.id,
-          format_name: 'Paperback',
-          price_cents: priceCents,
-          sort_order: 0
-        });
+    // A book with no paperback (sold as an eBook only, or its paperback removed) must not get one here.
+    if (!paperback) { requestSiteRebuild(); return res.json(data); }
+    const formatQuery = supabaseAdmin.from('book_formats').update({ price_cents: priceCents }).eq('id', paperback.id);
     const { error: savePriceError } = await formatQuery;
     if (savePriceError) return res.status(500).json({ error: savePriceError.message });
   }
@@ -198,12 +204,15 @@ router.put('/:id', requireAuth, can('books'), async (req, res) => {
 
 // POST /api/books/:id/formats: add a new format (e.g. Hardcover) to a book
 router.post('/:id/formats', requireAuth, can('books'), async (req, res) => {
-  const { format_name, price_cents } = req.body;
+  const format_name = typeof req.body?.format_name === 'string' ? stripDashes(req.body.format_name.trim()).replace(/[<>]/g, '').slice(0, 60) : '';
+  const price_cents = req.body?.price_cents;
+  if (!format_name || !isPrice(price_cents)) return res.status(400).json({ error: 'Give the format a name and a price.' });
   const { data, error } = await supabaseAdmin
     .from('book_formats')
     .insert({ book_id: req.params.id, format_name, price_cents, sort_order: 99, is_offered: true })
     .select()
     .single();
+  if (error?.code === '23505') return res.status(409).json({ error: `This book already has a ${format_name}. Change its price in the list above.` });
   if (error) return res.status(500).json({ error: error.message });
   res.status(201).json(data);
 });
@@ -211,12 +220,12 @@ router.post('/:id/formats', requireAuth, can('books'), async (req, res) => {
 // PUT /api/books/formats/:formatId: edit a format's name/price/availability
 router.put('/formats/:formatId', requireAuth, can('books'), async (req, res) => {
   const { format_name, price_cents, is_offered, stock_count } = req.body;
-  const updates = { format_name, price_cents, is_offered };
-  // Explicit null means unlimited; undefined means leave it alone.
-  if (stock_count !== undefined) {
-    const n = Number(stock_count);
-    updates.stock_count = stock_count === null ? null : (Number.isInteger(n) && n >= 0 ? n : null);
+  if ((price_cents !== undefined && !isPrice(price_cents)) || (format_name !== undefined && (typeof format_name !== 'string' || !format_name.trim()))) {
+    return res.status(400).json({ error: 'Give the format a name and a price.' });
   }
+  const updates = { format_name: format_name && stripDashes(format_name.trim()).replace(/[<>]/g, '').slice(0, 60), price_cents, is_offered };
+  // Explicit null means unlimited; undefined means leave it alone.
+  if (stock_count !== undefined) updates.stock_count = stockOrNull(stock_count);
   const { data, error } = await supabaseAdmin
     .from('book_formats')
     .update(updates)

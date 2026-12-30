@@ -13,8 +13,9 @@ export const MAILBOX = {
 // replies bounced; that address is swapped for info@ (same domain, so Resend still accepts it).
 export function fromAddress() {
   const raw = (process.env.EMAIL_FROM || '').trim();
-  if (!raw) return `Can We Talk? <${MAILBOX.general}>`;
-  return raw.replace(/questions@canwetalkvoice\.com/i, MAILBOX.general);
+  if (!raw) return `The Misfit Voice Foundation <${MAILBOX.general}>`;
+  // The name set on Render before the Foundation existed is brought up to date too.
+  return raw.replace(/questions@canwetalkvoice\.com/i, MAILBOX.general).replace(/^"?can we talk( voice)?\??"?\s*</i, 'The Misfit Voice Foundation <');
 }
 
 // Which mailbox a contact form message belongs in, by the reason the visitor chose.

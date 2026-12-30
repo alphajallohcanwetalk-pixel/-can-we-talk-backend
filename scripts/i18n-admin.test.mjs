@@ -11,15 +11,15 @@ const app = readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url
 const block = (start, len = 2500) => { const i = app.indexOf(start); assert.ok(i > 0, 'not found: ' + start); return app.slice(i, i + len); };
 
 test('the essay editor fills title, category and excerpt from the English essay', () => {
-  const b = block('const e = essays.find(x => x.id === el.dataset.editEssay);');
-  assert.match(b, /fetch\(`\$\{API_URL\}\/api\/essays\/\$\{e\.id\}`\)/, 'fetches the essay without ?lang');
+  const b = block('const e = essays.find(x => x.id === el.dataset.editEssay);', 3200);
+  assert.ok(b.includes("staffApi('/essays/' + e.id)"), 'fetches the essay without ?lang');
   assert.match(b, /newEssayTitle'\)\.value = fullEssay\.title/);
   assert.match(b, /newEssayCategory'\)\.value = fullEssay\.category/);
   assert.match(b, /newEssayExcerpt'\)\.value = fullEssay\.excerpt/);
 });
 
 test('the book editor fills subtitle, description and genre from the English originals', () => {
-  const b = block('const b = books.find(x => x.id === el.dataset.editBook);', 7000);
+  const b = block('const b = bookRow(el.dataset.editBook);', 7000);
   for (const f of ['Subtitle', 'Description', 'Genre']) {
     assert.ok(b.includes(`newBook${f}').value = english('${f.toLowerCase()}')`), f);
   }

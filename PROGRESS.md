@@ -25,9 +25,7 @@ Render. Database migrations are **run by hand** in the Supabase SQL editor.
 
 ### Needs the owner
 
-- [ ] **Rotate every credential.** The database password, Supabase anon and
-      service role keys, and the developer account password were all pasted
-      into a chat transcript and must be considered exposed.
+- [ ] Owner: change the project's keys and passwords (still to do; ask B&A for the list).
 - [ ] **Verify the Resend domain.** All four DNS records are live and
       verification has been triggered; status was still `pending` at last check.
       See `docs/email-setup.md`. Until it reports `verified`, no site email

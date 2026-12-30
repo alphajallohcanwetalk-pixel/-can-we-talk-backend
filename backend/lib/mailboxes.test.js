@@ -9,5 +9,5 @@ test('translation suggestions go to info@ only, never to Alpha', () => {
 test('other messages go to their mailbox and to Alpha, with a notification', () => {
   assert.deepEqual(recipientsFor('Bulk / bookstore order'), { to: [MAILBOX.books, MAILBOX.author], notifyAuthor: true });
   assert.deepEqual(recipientsFor('Speaking engagement'), { to: [MAILBOX.author], notifyAuthor: true });
-  assert.deepEqual(recipientsFor('General inquiry'), { to: [MAILBOX.general, MAILBOX.author], notifyAuthor: true });
+  assert.deepEqual(recipientsFor('General enquiry'), { to: [MAILBOX.general, MAILBOX.author], notifyAuthor: true });
 });

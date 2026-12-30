@@ -29,7 +29,7 @@ router.post('/', requireAuth, can('books'), async (req, res) => {
   }
   const { data, error } = await supabaseAdmin
     .from('media_coverage')
-    .insert(cleanTextFields({ book_id, outlet, headline, url, media_type: media_type || 'article' }, ['outlet', 'headline']))
+    .insert(cleanTextFields({ book_id, outlet, headline, url: new URL(url.trim()).href, media_type: media_type || 'article' }, ['outlet', 'headline']))
     .select()
     .single();
   if (error) return res.status(500).json({ error: error.message });

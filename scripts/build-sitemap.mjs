@@ -1,6 +1,7 @@
 /* Writes dist/sitemap.xml and dist/robots.txt at deploy time, so Google Search Console
  * (verified 1 November 2026, URL prefix https://canwetalkvoice.com) finds every page.
- * The site is one page app, so the pages are the app itself and the two standalone legal pages.
+ * The pages are the app itself, one address per book and article (written just before this by
+ * build-og-pages.mjs) and the two standalone legal pages.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -13,6 +14,9 @@ const pages = [
   { loc: `${SITE}/privacy.html`, priority: '0.3', changefreq: 'yearly' },
   { loc: `${SITE}/account-deletion.html`, priority: '0.2', changefreq: 'yearly' },
 ];
+for (const kind of ['book', 'essay']) {
+  for (const f of await fs.readdir(path.join(OUT, kind)).catch(() => [])) pages.push({ loc: `${SITE}/${kind}/${f.replace(/\.html$/, '')}`, priority: '0.8', changefreq: 'monthly' });
+}
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

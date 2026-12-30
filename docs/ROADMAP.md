@@ -19,7 +19,7 @@ Back to the [BRAIN](BRAIN.md) · [LOG](LOG.md)
 - [x] Sideways scroll on computers (11 December 2026).
 - [ ] **Book Club members from before 11 December 2026:** compare the active subscriptions in Stripe with the table book_club_subscriptions. Add the missing rows (user_id, plan, stripe_subscription_id, status), and set book_club_active to false for anyone who already cancelled. See LOG.
 - [ ] Step 2: member chat (WhatsApp style: members, who is online, sharing thoughts). Brainstorm and design first, in all 28 languages.
-- [x] Database reachable from this laptop (18 October 2026) through the session pooler aws-1-eu-west-1.pooler.supabase.com, user postgres.ppojnjgzrolzjmtblgwf; the password is not in backend/.env (checked 30 December 2026), so migrations are run in the Supabase SQL editor.
+- [x] Database reachable from this laptop (18 October 2026) through the session pooler; migrations are run in the Supabase SQL editor.
 - [x] The Serv plan did not end (checked 30 December 2026): active, renews by itself on 3 March 2027. Mailboxes and DNS stay there.
 - [ ] Optional on Render: set EMAIL_FROM to "Can We Talk? <info@canwetalkvoice.com>" (the code already swaps the old questions@).
 - [x] Notifications switched on (18 October 2026): the VAPID keys are read from the private Storage file server-config/server.json (service role only) because Render had none. Owner, when rotating keys: make a new pair (npx web-push generate-vapid-keys), set all three on Render (Render always wins over the file), then delete server-config/server.json. Note: new keys mean devices must turn notifications on again.
@@ -41,9 +41,7 @@ _From [PROGRESS.md](../PROGRESS.md)_
 
 ##### Needs the owner
 
-- [ ] **Rotate every credential.** The database password, Supabase anon and
-      service role keys, and the developer account password were all pasted
-      into a chat transcript and must be considered exposed.
+- [ ] Owner: change the project's keys and passwords (still to do; ask B&A for the list).
 - [ ] **Verify the Resend domain.** All four DNS records are live and
       verification has been triggered; status was still `pending` at last check.
       See `docs/email-setup.md`. Until it reports `verified`, no site email

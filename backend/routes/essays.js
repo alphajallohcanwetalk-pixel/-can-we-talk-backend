@@ -67,7 +67,7 @@ router.get('/:id', async (req, res) => {
 router.post('/', requireAuth, can('essays'), async (req, res) => {
   const { title, category, year, excerpt, full_text, cover_image_url, audio_url, audio_seconds, notify_subscribers, section, publish_at, published } = req.body;
   if (typeof title !== 'string' || !title.trim() || typeof excerpt !== 'string' || !excerpt.trim()) return res.status(400).json({ error: 'Title and excerpt are required' });
-  const { data: existing } = await supabaseAdmin.from('essays').select('id').ilike('title', title.trim()).limit(1).maybeSingle();
+  const { data: existing } = await supabaseAdmin.from('essays').select('id').ilike('title', title.trim().replace(/[\\%_]/g, '\\$&')).limit(1).maybeSingle();
   if (existing) return res.status(409).json({ error: 'An essay with this title already exists. Edit the existing essay instead.' });
   const later = dateOrNull(publish_at) && new Date(publish_at) > new Date();
   const live = published !== false && !later;
@@ -133,6 +133,10 @@ router.put('/:id', requireAuth, can('essays'), async (req, res) => {
   if (cover_image_url !== undefined) patch.cover_image_url = urlOrNull(cover_image_url);
   if (audio_url !== undefined) { patch.audio_url = urlOrNull(audio_url); patch.audio_seconds = patch.audio_url ? secondsOrNull(audio_seconds) : null; }
   cleanTextFields(patch, ['title', 'category', 'excerpt', 'full_text']);
+  if (patch.published && !patch.publish_at) {
+    const { data: before } = await supabaseAdmin.from('essays').select('published').eq('id', req.params.id).maybeSingle();
+    if (before?.published === false) patch.created_at = new Date().toISOString(); // a draft going out now gets today's date
+  }
   const write = (row) => supabaseAdmin.from('essays').update(row).eq('id', req.params.id).select().single();
   let { data, error } = await write(patch);
   if (error && noColumn(error)) {

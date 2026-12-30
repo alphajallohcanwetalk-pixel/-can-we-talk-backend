@@ -17,13 +17,16 @@ Three things stop most phones:
 3. The server is **mail**.canwetalkvoice.com in both places. Not smtp.canwetalkvoice.com, not canwetalkvoice.com.
 
 ## iPhone
-1. Settings, Apps, Mail, Mail Accounts, Add Account, Other, Add Mail Account.
-2. Name, whole email address, mailbox password, any description. Next.
-3. Choose IMAP. Fill in both boxes from the table above. Next, then Save.
+1. Settings, Apps, Mail, Mail Accounts, Add Account. (Older iPhones: Settings, Mail, Accounts, Add Account, Other, Add Mail Account.)
+2. Type the whole email address, Next. Tap Add Other Account, then Mail Account.
+3. Name, whole email address, mailbox password, any description. Next.
+4. If it asks for servers: choose IMAP and fill in both boxes from the table above. Next, then Save.
+
+The iPhone's own short steps: https://support.apple.com/en-us/102619
 
 ## Android (Gmail app)
 1. Tap your picture, Add another account, Other.
-2. Type the whole email address, then choose Personal (IMAP).
+2. Type the whole email address, Next, then choose Personal (IMAP).
 3. Type the mailbox password. Check that both server names say mail.canwetalkvoice.com, ports 993 and 465, SSL/TLS.
 
 ## If it still refuses

@@ -175,6 +175,12 @@ router.delete('/account', requireAuth, async (req, res) => {
     await supabaseAdmin.from('audiobook_bundle_purchases').delete().eq('user_id', userId);
     await supabaseAdmin.from('book_club_subscriptions').delete().eq('user_id', userId);
 
+    // Places that hold the address without a link to the account.
+    for (const table of ['newsletter_subscribers', 'event_registrations', 'contact_messages']) {
+      await supabaseAdmin.from(table).delete().eq('email', String(req.user.email || '').toLowerCase());
+    }
+    await supabaseAdmin.from('staff_activity').update({ email: null }).eq('user_id', userId);
+
     // 4. Unlink from any error log rows rather than deleting the diagnostics.
     await supabaseAdmin.from('app_error_logs').update({ user_id: null }).eq('user_id', userId);
 

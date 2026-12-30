@@ -14,7 +14,7 @@ const router = express.Router();
 // form showed "thank you" and kept nothing.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const REASONS = ['General inquiry', 'Speaking engagement', 'Media / press request', 'Partnership or sponsorship', 'Volunteering', 'Bulk / bookstore order', 'Signed copy request', 'Feedback', 'Translation', 'Other'];
+const REASONS = ['General enquiry', 'Speaking engagement', 'Media / press request', 'Partnership or sponsorship', 'Volunteering', 'Bulk / bookstore order', 'Signed copy request', 'Feedback', 'Feedback about the website', 'Translation', 'Other'];
 const clean = (v, max) => (typeof v === 'string' ? stripDashes(v.trim()).slice(0, max) : '');
 const notMigrated = (error) => /contact_messages/.test(error?.message || '');
 const COLS = 'id,name,email,reason,message,status,reply,emailed,created_at,read_at,replied_at';
@@ -31,7 +31,7 @@ router.post('/', async (req, res) => {
   const msg = {
     name: clean(b.name, 120),
     email: String(b.email || '').trim().toLowerCase().slice(0, 200),
-    reason: REASONS.includes(b.reason) ? b.reason : (clean(b.reason, 80) || 'General inquiry'),
+    reason: REASONS.includes(b.reason) ? b.reason : (clean(b.reason, 80) || 'General enquiry'),
     message: clean(b.message, 5000),
   };
   if (!msg.name || !EMAIL_RE.test(msg.email) || msg.message.length < 2) {

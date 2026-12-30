@@ -70,7 +70,7 @@ questioning leadership is not hostility but citizenship.
 
 SUPPORT
 
-questions@canwetalkvoice.com
+info@canwetalkvoice.com
 ```
 
 ## App icon
@@ -103,7 +103,7 @@ whose screenshots misrepresent the app.
 
 - App category: **Books & Reference**
 - Tags: books, reading, essays, literature, Africa
-- Contact email: `questions@canwetalkvoice.com`
+- Contact email: `info@canwetalkvoice.com`
 - Website: `https://canwetalkvoice.com`
 - Privacy policy: `https://canwetalkvoice.com/privacy.html`
 

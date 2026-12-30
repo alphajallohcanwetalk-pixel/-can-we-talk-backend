@@ -3,7 +3,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { isLang } from '../lib/i18n.js';
 import { stripe } from '../lib/stripe.js';
 import { shouldFulfilCheckout } from '../lib/checkout.js';
-import { sendOrderConfirmationEmail, sendBookClubWelcomeEmail } from '../lib/email.js';
+import { sendOrderConfirmationEmail, sendOrderToTeam, sendBookClubWelcomeEmail } from '../lib/email.js';
 
 const router = express.Router();
 
@@ -27,25 +27,23 @@ router.post('/stripe', async (req, res) => {
     // ---- Book purchase ----
     if (session.metadata?.order_id) {
       const orderId = session.metadata.order_id;
-      const { data: currentOrder, error: orderLookupError } = await supabaseAdmin
-        .from('orders')
-        .select('status')
-        .eq('id', orderId)
-        .single();
-      if (orderLookupError || !currentOrder) return res.status(400).json({ error: 'Order not found' });
-      if (currentOrder.status !== 'pending') return res.json({ received: true });
-      const { error: orderUpdateError } = await supabaseAdmin.from('orders').update({ status: 'paid', stripe_session_id: session.id }).eq('id', orderId);
-      if (orderUpdateError) return res.status(500).json({ error: 'Could not fulfill order' });
-
-      const { data: order } = await supabaseAdmin
+      // Read everything first: if this fails nothing has changed yet, and Stripe sends the event again.
+      const { data: order, error: orderLookupError } = await supabaseAdmin
         .from('orders')
         .select('*, order_items(*, books(title)), profiles(email, language)')
         .eq('id', orderId)
-        .single();
+        .maybeSingle();
+      if (orderLookupError) return res.status(500).json({ error: 'Could not read the order' });
+      if (!order) return res.status(400).json({ error: 'Order not found' });
+      // Claim it: of two deliveries of the same payment only one finds the order still pending.
+      const { data: claimed, error: orderUpdateError } = await supabaseAdmin.from('orders')
+        .update({ status: 'paid', stripe_session_id: session.id }).eq('id', orderId).eq('status', 'pending').select('id');
+      if (orderUpdateError) return res.status(500).json({ error: 'Could not fulfill order' });
+      if (!claimed?.length) return res.json({ received: true });
 
       // Draw down stock for formats that track it. Formats with a null
       // stock_count are unlimited and are left alone.
-      for (const item of order?.order_items || []) {
+      for (const item of order.order_items || []) {
         const { data: format } = await supabaseAdmin
           .from('book_formats')
           .select('id,stock_count')
@@ -63,12 +61,14 @@ router.post('/stripe', async (req, res) => {
       // The order is already paid at this point. If the email provider is down,
       // that must not turn into a 500: Stripe would retry the webhook, and the
       // retry would be a no-op anyway because the status is now 'paid'.
-      if (order?.profiles?.email) {
-        try {
-          const items = order.order_items.map((i) => ({ ...i, title: i.books?.title || 'Book' }));
-          await sendOrderConfirmationEmail(order.profiles.email, { ...order, items }, isLang(order.profiles.language) ? order.profiles.language : 'en');
-        } catch (emailError) {
-          console.error(JSON.stringify({ type: 'error', scope: 'order_confirmation_email', order_id: orderId, message: emailError.message }));
+      const items = (order.order_items || []).map((i) => ({ ...i, title: i.books?.title || 'Book' }));
+      const letters = [['order_to_team', () => sendOrderToTeam({ ...order, items })]];
+      if (order.profiles?.email) {
+        letters.push(['order_confirmation_email', () => sendOrderConfirmationEmail(order.profiles.email, { ...order, items }, isLang(order.profiles.language) ? order.profiles.language : 'en')]);
+      }
+      for (const [scope, post] of letters) {
+        try { await post(); } catch (emailError) {
+          console.error(JSON.stringify({ type: 'error', scope, order_id: orderId, message: emailError.message }));
         }
       }
     }
@@ -146,24 +146,43 @@ router.post('/stripe', async (req, res) => {
 
   if (['customer.subscription.updated', 'customer.subscription.deleted'].includes(event.type)) {
     const sub = event.data.object;
-    const status = event.type === 'customer.subscription.deleted' ? 'cancelled' : sub.status === 'active' ? 'active' : 'past_due';
-    await supabaseAdmin
+    const status = event.type === 'customer.subscription.deleted' ? 'cancelled' : ['active', 'trialing'].includes(sub.status) ? 'active' : sub.status === 'canceled' ? 'cancelled' : 'past_due';
+    const periodEnd = sub.current_period_end ?? sub.items?.data?.[0]?.current_period_end;
+    // Any failure answers 500, so Stripe sends the event again instead of a cancelled member keeping access.
+    const { data: rows, error: subError } = await supabaseAdmin
       .from('book_club_subscriptions')
-      .update({ status, current_period_end: sub.current_period_end ? new Date(sub.current_period_end * 1000).toISOString() : null })
-      .eq('stripe_subscription_id', sub.id);
-    const { data: row } = await supabaseAdmin
-      .from('book_club_subscriptions')
-      .select('user_id')
+      .update({ status, current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null })
       .eq('stripe_subscription_id', sub.id)
-      .single();
-    if (row) await supabaseAdmin.from('profiles').update({ book_club_active: status === 'active' }).eq('id', row.user_id);
+      .select('user_id');
+    if (subError) return res.status(500).json({ error: 'Could not update membership' });
+    const userId = rows?.[0]?.user_id;
+    if (userId) {
+      // Someone who paid twice keeps access while either subscription is running.
+      const { data: running, error: runningError } = await supabaseAdmin.from('book_club_subscriptions').select('plan').eq('user_id', userId).eq('status', 'active');
+      if (runningError) return res.status(500).json({ error: 'Could not check membership' });
+      const { error: profileError } = await supabaseAdmin.from('profiles')
+        .update({ book_club_active: running.length > 0, ...(running[0]?.plan ? { book_club_plan: running[0].plan } : {}) }).eq('id', userId);
+      if (profileError) return res.status(500).json({ error: 'Could not update membership' });
+    }
   }
 
-  if (event.type === 'invoice.payment_failed' && event.data.object.subscription) {
-    await supabaseAdmin
-      .from('book_club_subscriptions')
-      .update({ status: 'past_due' })
-      .eq('stripe_subscription_id', event.data.object.subscription);
+  const unpaid = event.data.object;
+  const unpaidSub = event.type === 'invoice.payment_failed' && (unpaid.subscription || unpaid.parent?.subscription_details?.subscription);
+  if (unpaidSub) {
+    const { error } = await supabaseAdmin.from('book_club_subscriptions').update({ status: 'past_due' }).eq('stripe_subscription_id', unpaidSub);
+    if (error) return res.status(500).json({ error: 'Could not update membership' });
+  }
+
+  // Refunded in full in Stripe: the order leaves the sales figures and its eBook closes.
+  if (event.type === 'charge.refunded' && event.data.object.refunded && event.data.object.metadata?.order_id) {
+    const { error } = await supabaseAdmin.from('orders').update({ status: 'refunded' }).eq('id', event.data.object.metadata.order_id).in('status', ['paid', 'shipped']);
+    if (error) return res.status(500).json({ error: 'Could not update the order' });
+  }
+
+  // A delayed payment (bank debit) that never arrived: the order was never paid.
+  if (event.type === 'checkout.session.async_payment_failed' && event.data.object.metadata?.order_id) {
+    const { error } = await supabaseAdmin.from('orders').delete().eq('id', event.data.object.metadata.order_id).eq('status', 'pending');
+    if (error) return res.status(500).json({ error: 'Could not remove the unpaid order' });
   }
 
   res.json({ received: true });

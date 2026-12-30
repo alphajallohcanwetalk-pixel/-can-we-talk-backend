@@ -82,13 +82,13 @@ router.get('/read/:bookId', async (req, res) => {
   {
     const full = await supabaseAdmin
       .from('books')
-      .select('title, reader_full_text, sample_chars, cover_image_url')
+      .select('title, reader_full_text, sample_chars, cover_image_url, is_active')
       .eq('id', req.params.bookId)
       .single();
     if (full.error) {
       const legacy = await supabaseAdmin
         .from('books')
-        .select('title, reader_full_text, cover_image_url')
+        .select('title, reader_full_text, cover_image_url, is_active')
         .eq('id', req.params.bookId)
         .single();
       if (legacy.error) return res.status(404).json({ error: 'Book not found' });
@@ -98,6 +98,9 @@ router.get('/read/:bookId', async (req, res) => {
       sampleChars = Number(full.data.sample_chars) || 0;
     }
   }
+
+  // Taken off sale: still open to those who have it, not to anyone else.
+  if (book.is_active === false && !entitled) return res.status(404).json({ error: 'Book not found' });
 
   if (entitled) {
     return res.json({ title: book.title, reader_full_text: book.reader_full_text, cover_image_url: book.cover_image_url || null, is_sample: false });

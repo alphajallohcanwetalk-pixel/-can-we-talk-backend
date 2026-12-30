@@ -30,13 +30,16 @@ export function isProse(s) {
   return true;
 }
 
+/** Text standing between tags is read by people even when it starts oddly ("/month") or holds a semicolon. */
+const isShown = (s) => isProse(s) || (/\p{L}{3}/u.test(s) && !/[{}<>=`$\\]|\(\)|^(https?:|mailto:|tel:|data:)/.test(s) && (/^\/[a-z]+$/.test(s) || (/\s/.test(s) && /^[./;\p{L}\d]/u.test(s) && /[;.]/.test(s))));
+
 function fromHtml(html, out) {
   html = html.replace(/<!--[\s\S]*?-->/g, ' ');
   for (const m of html.matchAll(/\s(?:placeholder|title|aria-label|alt)\s*=\s*(["'])(.*?)\1/gis)) {
     const s = clean(m[2]); if (isProse(s)) out.add(s);
   }
   for (const part of html.replace(/<[^>]*>/g, '\u0000').split('\u0000')) {
-    const s = clean(part); if (isProse(s)) out.add(s);
+    const s = clean(part); if (isShown(s)) out.add(s);
   }
 }
 
@@ -47,7 +50,8 @@ function literals(code) {
   for (const m of code.matchAll(re)) {
     if (m[1] !== undefined) found.push(m[1]);
     else if (m[2] !== undefined) found.push(m[2]);
-    else if (m[3] !== undefined) found.push(...m[3].split(/\$\{[^}]*\}/));
+    // A template with tags stays whole, so its text is still seen as standing between tags.
+    else if (m[3] !== undefined) found.push(...(/<[a-z/]/i.test(m[3]) ? [m[3].replace(/\$\{[^}]*\}/g, '<i>')] : m[3].split(/\$\{[^}]*\}/)));
   }
   return found.map((s) => s.replace(/\\(['"`\\])/g, '$1').replace(/\\n/g, ' '));
 }

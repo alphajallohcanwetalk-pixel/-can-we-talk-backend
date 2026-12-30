@@ -62,7 +62,7 @@ export async function notifyEveryone({ title, body, url, image, values }) {
     const payload = JSON.stringify({ title: t(lang, title, values), body, url: url || '/', image: image || null });
     await Promise.all(group.map(async (s) => {
       try {
-        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 60 * 60 * 24 * 3 });
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 60 * 60 * 24 * 3, timeout: 10_000 });
         sent += 1;
       } catch (err) {
         if (err.statusCode === 404 || err.statusCode === 410) dead.push(s.id);
@@ -88,7 +88,7 @@ export async function notifyUsers(userIds, { title, body, url }) {
   const payload = JSON.stringify({ title, body, url: url || '/', image: null });
   await Promise.all((subs || []).map(async (s) => {
     try {
-      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 60 * 60 * 24 });
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 60 * 60 * 24, timeout: 10_000 });
       sent += 1;
     } catch (err) {
       if (err.statusCode === 404 || err.statusCode === 410) await supabaseAdmin.from('push_subscriptions').delete().eq('id', s.id);

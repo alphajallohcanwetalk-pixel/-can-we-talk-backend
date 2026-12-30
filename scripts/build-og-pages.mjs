@@ -8,8 +8,9 @@
  * own Open Graph tags, so the preview shows the real cover and description. A
  * human landing there is sent straight on to the app.
  *
- * Run at deploy time. If the API is unreachable the build still succeeds with
- * no share pages, because a missing preview must never fail a deploy.
+ * Run at deploy time. The API may be asleep or restarting (Render redeploys on the same push), so it
+ * is asked for up to six minutes. If it never answers the deploy stops and the site that is live
+ * stays: publishing without these pages would break every link people have shared.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -27,11 +28,46 @@ const trim = (v, n) => {
   return t.length > n ? `${t.slice(0, n - 1)}...` : t;
 };
 
+// The preview picture. WhatsApp and Facebook leave out pictures over about 600 KB, and the two first
+// covers are PNG files of several MB, so those have their own (frontend/art/share-*).
+const OWN = { '1788488804260-547415': 'mrp', '1788488682683-547416': 'mono' };
+function picture(url) {
+  if (!url) return `${SITE}/icons/share-1200x630-v1.jpg`;
+  const own = OWN[(url.match(/([^/]+)\.\w+$/) || [])[1]];
+  if (own) return `${SITE}/art/share-${own}-1200x630-v1.jpg`;
+  return url.includes('/storage/v1/object/public/') ? `${url.replace('/object/public/', '/render/image/public/')}?width=480&quality=72&resize=contain` : url;
+}
+
+async function list(what) {
+  for (let left = 12; ; left -= 1) {
+    try {
+      const res = await fetch(`${API}/api/${what}`, { signal: AbortSignal.timeout(30000) });
+      if (!res.ok) throw new Error(`the API answered ${res.status}`);
+      const rows = await res.json();
+      if (!Array.isArray(rows)) throw new Error('the API did not send a list');
+      return rows;
+    } catch (error) {
+      if (left <= 1) throw new Error(`No ${what} for the share pages: ${error.message}`);
+      console.log(`${what}: ${error.message}, trying again`);
+      await new Promise((r) => setTimeout(r, Number(process.env.RETRY_MS ?? 30000)));
+    }
+  }
+}
+
+// What a person sees for the moment before the page opens.
+const LOOK = `<style>
+  @font-face{font-family:'Alegreya';font-weight:400 900;src:url('/fonts/alegreya-normal-v41.woff2') format('woff2');}
+  body{margin:0;background:#142923;color:#F8F4EB;font:18px/1.6 'Alegreya',Georgia,serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px;box-sizing:border-box;}
+  h1{font-size:2rem;line-height:1.1;margin:18px 0 8px;} a{color:#D7B16D;}
+</style>`;
+const LOGO = '<img src="/art/logo-v1.svg" alt="" width="72" height="72">';
+
 function page(book) {
   const title = `${book.title}${book.subtitle ? `: ${book.subtitle}` : ''} | Alpha Amadu Jalloh`;
   const description = trim(book.description || 'A book by Alpha Amadu Jalloh, The Misfit Voice.', 300);
-  const image = book.cover_image_url || `${SITE}/icons/icon-512-v3.png`;
+  const image = picture(book.cover_image_url);
   const target = `${SITE}/#book-${book.id}`;
+  const here = `${SITE}/book/${book.id}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -40,13 +76,13 @@ function page(book) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(target)}">
+<link rel="canonical" href="${esc(here)}">
 
 <meta property="og:type" content="book">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(image)}">
-<meta property="og:url" content="${esc(target)}">
+<meta property="og:url" content="${esc(here)}">
 <meta property="og:site_name" content="The Misfit Voice Foundation">
 
 <meta name="twitter:card" content="summary_large_image">
@@ -62,27 +98,23 @@ ${JSON.stringify({
   author: { '@type': 'Person', name: 'Alpha Amadu Jalloh' },
   description,
   image,
-  url: target,
+  url: here,
   ...(book.isbn ? { isbn: book.isbn } : {}),
   ...(book.publisher ? { publisher: { '@type': 'Organization', name: book.publisher } } : {}),
   ...(book.published_date ? { datePublished: book.published_date } : {}),
   ...(book.page_count ? { numberOfPages: book.page_count } : {}),
   ...(book.language ? { inLanguage: book.language } : {})
-}, null, 2)}
+}, null, 2).replace(/</g, '\\u003c')}
 </script>
 
 <!-- A person who opens this goes straight to the app; a crawler stops above. -->
 <meta http-equiv="refresh" content="0; url=${esc(target)}">
 <script>location.replace(${JSON.stringify(target)});</script>
-<style>
-  body{margin:0;background:#F8F4EB;color:#17221d;
-    font:16px/1.7 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px;}
-  a{color:#142923;}
-</style>
+${LOOK}
 </head>
 <body>
   <div>
+    ${LOGO}
     <h1>${esc(book.title)}</h1>
     <p>Taking you to the book. <a href="${esc(target)}">Continue</a> if nothing happens.</p>
   </div>
@@ -94,8 +126,9 @@ ${JSON.stringify({
 function essayPage(essay) {
   const title = `${essay.title} | Alpha Amadu Jalloh`;
   const description = trim(essay.excerpt || 'An essay by Alpha Amadu Jalloh, The Misfit Voice.', 300);
-  const image = essay.cover_image_url || `${SITE}/icons/icon-512-v3.png`;
+  const image = picture(essay.cover_image_url);
   const target = `${SITE}/#essay-${essay.id}`;
+  const here = `${SITE}/essay/${essay.id}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -103,13 +136,13 @@ function essayPage(essay) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(target)}">
+<link rel="canonical" href="${esc(here)}">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(essay.title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(image)}">
-<meta property="og:url" content="${esc(`${SITE}/essay/${essay.id}.html`)}">
+<meta property="og:url" content="${esc(here)}">
 <meta property="og:site_name" content="The Misfit Voice Foundation">
 <meta property="article:author" content="Alpha Amadu Jalloh">
 
@@ -126,22 +159,18 @@ ${JSON.stringify({
   author: { '@type': 'Person', name: 'Alpha Amadu Jalloh' },
   description,
   image,
-  url: target,
+  url: here,
   ...(essay.created_at ? { datePublished: essay.created_at } : {})
-}, null, 2)}
+}, null, 2).replace(/</g, '\\u003c')}
 </script>
 
 <meta http-equiv="refresh" content="0; url=${esc(target)}">
 <script>location.replace(${JSON.stringify(target)});</script>
-<style>
-  body{margin:0;background:#F8F4EB;color:#17221d;
-    font:16px/1.7 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px;}
-  a{color:#142923;}
-</style>
+${LOOK}
 </head>
 <body>
   <div>
+    ${LOGO}
     <h1>${esc(essay.title)}</h1>
     <p>Opening the essay. <a href="${esc(target)}">Continue</a> if nothing happens.</p>
   </div>
@@ -150,55 +179,13 @@ ${JSON.stringify({
 `;
 }
 
-async function writeEssays() {
-  let essays = [];
-  try {
-    const res = await fetch(`${API}/api/essays`, { signal: AbortSignal.timeout(25000) });
-    if (!res.ok) throw new Error(`API returned ${res.status}`);
-    essays = await res.json();
-  } catch (error) {
-    console.log(`Essay share pages skipped: ${error.message}`);
-    return;
-  }
-  if (!Array.isArray(essays) || !essays.length) return;
-  const dir = path.join(OUT, 'essay');
+async function write(what, kind, make) {
+  const rows = (await list(what)).filter((r) => r?.id);
+  const dir = path.join(OUT, kind);
   await fs.mkdir(dir, { recursive: true });
-  for (const essay of essays) {
-    if (!essay?.id) continue;
-    await fs.writeFile(path.join(dir, `${essay.id}.html`), essayPage(essay), 'utf8');
-    console.log(`  /essay/${essay.id}.html  ${essay.title}`);
-  }
-  console.log(`Essay share pages written: ${essays.length}`);
+  for (const row of rows) await fs.writeFile(path.join(dir, `${row.id}.html`), make(row), 'utf8');
+  console.log(`${kind} share pages written: ${rows.length}`);
 }
 
-async function main() {
-  let books = [];
-  try {
-    const res = await fetch(`${API}/api/books`, { signal: AbortSignal.timeout(25000) });
-    if (!res.ok) throw new Error(`API returned ${res.status}`);
-    books = await res.json();
-  } catch (error) {
-    // A share preview is a nice to have. Never fail the deploy over it.
-    console.log(`Share pages skipped: ${error.message}`);
-    return;
-  }
-
-  if (!Array.isArray(books) || !books.length) {
-    console.log('Share pages skipped: no books returned');
-    return;
-  }
-
-  const dir = path.join(OUT, 'book');
-  await fs.mkdir(dir, { recursive: true });
-  for (const book of books) {
-    if (!book?.id) continue;
-    await fs.writeFile(path.join(dir, `${book.id}.html`), page(book), 'utf8');
-    console.log(`  /book/${book.id}.html  ${book.title}`);
-  }
-  console.log(`Share pages written: ${books.length}`);
-}
-
-// The API on Render may be asleep; wake it before asking for anything.
-await fetch(`${API}/api/books`, { signal: AbortSignal.timeout(60000) }).catch(() => {});
-await main();
-await writeEssays();
+await write('books', 'book', page);
+await write('essays', 'essay', essayPage);

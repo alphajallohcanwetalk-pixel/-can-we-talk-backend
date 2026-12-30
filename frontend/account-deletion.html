@@ -29,36 +29,52 @@
 html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){unicode-bidi:plaintext}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Delete your account | Can We Talk? (The Misfit Voice)</title>
+<title>Delete your account | The Misfit Voice Foundation</title>
 <meta name="description" content="How to delete your Can We Talk? account and what happens to your data.">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="/icons/icon-192.png">
 <style>
-  :root{--paper:#F8F4EB; --ink:#17221d; --ink-soft:#4d5751; --line:rgba(18,25,15,0.12); --green:#142923; --red:#b3261e;}
+  @font-face{font-family:'Alegreya'; font-style:normal; font-weight:400 900; font-display:swap; src:url('/fonts/alegreya-normal-v41.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Alegreya'; font-style:normal; font-weight:400 900; font-display:swap; src:url('/fonts/alegreya-normal-ext-v41.woff2') format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+  @font-face{font-family:'Alegreya'; font-style:normal; font-weight:400 900; font-display:swap; src:url('/fonts/alegreya-normal-cyr-v41.woff2') format('woff2'); unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+  @font-face{font-family:'Inter'; font-style:normal; font-weight:400; font-display:swap; src:url('/fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Inter'; font-style:normal; font-weight:500; font-display:swap; src:url('/fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Inter'; font-style:normal; font-weight:600; font-display:swap; src:url('/fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Inter'; font-style:normal; font-weight:700; font-display:swap; src:url('/fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  :root{--ivory:#F8F4EB; --ink:#17221d; --ink-soft:#4d5751; --line:rgba(18,25,15,0.14); --forest:#142923; --gold:#D7B16D; --terracotta:#9B4F32;}
   *{box-sizing:border-box;}
-  body{margin:0; background:var(--paper); color:var(--ink);
-    font:16px/1.75 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-  header{background:var(--green); color:#fff; padding:40px 20px;}
-  .wrap{max-width:720px; margin:0 auto; padding:0 20px;}
-  header h1{margin:0; font-size:clamp(1.6rem,4vw,2.2rem);}
-  header p{margin:8px 0 0; color:rgba(255,255,255,0.78); font-size:0.92rem;}
-  main{padding:40px 0 80px;}
-  h2{font-size:1.12rem; margin:34px 0 10px; color:var(--green);}
-  p,li{color:var(--ink-soft);}
-  ol,ul{padding-left:22px;}
-  ol li{margin:8px 0;}
-  a{color:var(--green);}
-  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:0.9rem;}
-  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
-  th{color:var(--ink); background:rgba(20,41,35,0.05);}
-  .note{border-left:3px solid var(--red); background:rgba(179,38,30,0.06); padding:14px 16px; border-radius:0 6px 6px 0; margin:18px 0;}
-  .back{display:inline-block; margin-top:36px; color:var(--green); font-weight:600;}
+  body{margin:0; background:var(--ivory); color:var(--ink); font:1rem/1.7 'Inter',"Segoe UI",Arial,sans-serif;}
+  h1,h2,.org{font-family:'Alegreya',Georgia,serif; line-height:1.12;}
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px;}
+  .top{background:var(--forest); border-bottom:1px solid rgba(215,177,109,.35);}
+  .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px;}
+  .top a{color:var(--ivory); text-decoration:none;} .top .brand{display:flex; align-items:center; gap:12px;}
+  .org{display:block; font-size:1.15rem; font-weight:700;} .top small{display:block; color:var(--gold);} .top .home{padding:12px 0; font-weight:600; text-decoration:underline; text-underline-offset:4px;}
+  header{background:var(--forest); color:var(--ivory); padding:44px 0 46px; border-bottom:6px solid var(--gold);}
+  header h1{margin:0; font-size:clamp(2.2rem,6vw,3.4rem);}
+  main{padding:36px 0 72px;}
+  h2{font-size:1.6rem; margin:40px 0 10px; color:var(--forest);}
+  p,li,td{color:var(--ink-soft);} li{margin-bottom:6px;}
+  ul,ol{padding-inline-start:22px;}
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem;}
+  th,td{text-align:start; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{color:var(--ink); background:#efe8d9;}
+  main a{color:var(--terracotta); text-underline-offset:3px; overflow-wrap:anywhere;}
+  a:focus-visible{outline:3px solid var(--gold); outline-offset:3px;}
+  .note{background:#f0d9cd; border-inline-start:4px solid var(--terracotta); border-radius:4px; padding:16px 18px; margin:22px 0; color:var(--ink);}
+  .updated{font-size:.92rem; margin-top:0;}
+  footer{background:var(--forest); color:#c5cfc8; padding:30px 0 34px; font-size:.95rem;} footer .org{color:var(--ivory);} footer em{color:var(--gold); font-family:'Alegreya',Georgia,serif; font-size:1.1rem;}
+  /* Three narrow columns squeeze words on a phone: each row becomes a small card instead. */
+  @media(max-width:560px){ table,tbody,tr,td{display:block;} tr:first-child{display:none;} tr{padding:12px 0; border-bottom:1px solid var(--line);} td{padding:2px 0; border:0;} td:first-child{color:var(--ink); font-weight:600;} }
 </style>
 <script defer src="/i18n/layer.js"></script>
 </head>
 <body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="/" data-no-i18n><img src="/art/logo-v1.svg" alt="" width="42" height="42"><span><span class="org">The Misfit Voice Foundation</span><small>canwetalkvoice.com</small></span></a>
+  <a class="home" href="/">Home</a>
+</div></div>
 <header><div class="wrap">
   <h1>Delete your account</h1>
-  <p>Can We Talk? (The Misfit Voice) &middot; canwetalkvoice.com</p>
 </div></header>
 
 <main><div class="wrap">
@@ -71,7 +87,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     <li>Sign in.</li>
     <li>Tap your name in the top bar to open <strong>Account settings</strong>.</li>
     <li>Scroll to <strong>Danger zone</strong> and choose <strong>Delete my account</strong>.</li>
-    <li>Type <strong>DELETE</strong> to confirm.</li>
+    <li>Type DELETE in the box to confirm.</li>
   </ol>
   <div class="note">
     <strong>This is immediate and cannot be undone.</strong> There is no recovery
@@ -117,7 +133,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   <p><a href="mailto:info@canwetalkvoice.com">info@canwetalkvoice.com</a></p>
   <p>See also our <a href="privacy.html">Privacy Policy</a>.</p>
 
-  <a class="back" href="/">Back to Can We Talk?</a>
 </div></main>
+<footer><div class="wrap" data-no-i18n><span class="org">The Misfit Voice Foundation</span><em>One Humanity. Many Voices. A Shared Future.</em></div></footer>
 </body>
 </html>

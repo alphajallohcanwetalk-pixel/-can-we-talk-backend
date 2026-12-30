@@ -22,7 +22,7 @@ alter table public.profiles add column if not exists is_developer boolean defaul
 -- have to be pasted in; harmless if the account does not exist yet.
 update public.profiles
    set is_developer = true
- where lower(email) = 'omondialvie5@gmail.com';
+ where lower(email) = 'developer@example.com' -- put the developer account's address here;
 
 -- ---------------------------------------------------------------------------
 -- 2. Error log.

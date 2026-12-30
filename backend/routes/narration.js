@@ -65,7 +65,7 @@ async function speak(text, previous, next) {
 async function narrateEssay(id) {
   const job = jobs.get(id);
   try {
-    const { data: essay, error } = await supabaseAdmin.from('essays').select('id,title,full_text,excerpt,audio_url,cover_image_url').eq('id', id).single();
+    const { data: essay, error } = await supabaseAdmin.from('essays').select('id,title,full_text,excerpt,audio_url,cover_image_url,published,publish_at').eq('id', id).single();
     if (error || !essay) throw new Error('Essay not found');
     const body = (essay.full_text && essay.full_text.trim()) ? essay.full_text : essay.excerpt || '';
     if (!body.trim()) throw new Error('This essay has no text to read');
@@ -90,7 +90,8 @@ async function narrateEssay(id) {
     const { error: saveErr } = await supabaseAdmin.from('essays').update({ audio_url: pub.publicUrl, audio_seconds: seconds }).eq('id', id);
     if (saveErr) throw new Error('Audio made but not saved: ' + saveErr.message);
 
-    if (!essay.audio_url) {
+    // A draft or a scheduled article is still private: say nothing yet.
+    if (!essay.audio_url && essay.published && !(new Date(essay.publish_at || 0) > new Date())) {
       announce({ title: 'New audio essay', body: essay.title, url: `/#essay-${id}`, image: essay.cover_image_url || null });
     }
     job.status = 'done';

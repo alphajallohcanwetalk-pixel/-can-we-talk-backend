@@ -172,6 +172,11 @@ router.delete('/chapters/:chapterId', requireAuth, can('audio'), async (req, res
     .eq('id', req.params.chapterId)
     .maybeSingle();
 
+  // Listeners who paid for it would lose it.
+  const { count: sold, error: soldError } = await supabaseAdmin.from('chapter_purchases').select('chapter_id', { count: 'exact', head: true }).eq('chapter_id', req.params.chapterId);
+  if (soldError) return res.status(500).json({ error: soldError.message });
+  if (sold) return res.status(409).json({ error: `${sold} ${sold === 1 ? 'listener has' : 'listeners have'} bought this chapter, so it cannot be deleted.` });
+
   const { error } = await supabaseAdmin.from('audiobook_chapters').delete().eq('id', req.params.chapterId);
   if (error) return res.status(500).json({ error: error.message });
 
