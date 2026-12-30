@@ -2,7 +2,7 @@
 // a deletion instead of waiting for their next timed reload. Kept in memory: a restart marks
 // everything as changed once, which only makes open pages fetch fresh copies.
 const started = Date.now();
-const stamps = { gallery: started, books: started, essays: started, settings: started };
+const stamps = { gallery: started, books: started, essays: started, settings: started, posts: started, events: started };
 
 export function markChanged(kind) {
   if (kind in stamps) stamps[kind] = Date.now();

@@ -29,18 +29,17 @@ const RTL = new Set(['ar']);
 // Readers' emails are written in their language (lang: the profile's language, 'en' by default):
 // every sentence goes through t(), from the same dictionaries as the site (backend/i18n).
 const wrapper = (bodyHtml, lang = 'en') => `
-  <div lang="${esc(lang)}" dir="${RTL.has(lang) ? 'rtl' : 'ltr'}" style="font-family: Georgia, serif; background:#faf8f2; padding:40px 20px;">
+  <div lang="${esc(lang)}" dir="${RTL.has(lang) ? 'rtl' : 'ltr'}" style="font-family: Georgia, serif; background:#F8F4EB; padding:40px 20px;">
     <div style="max-width:520px; margin:0 auto; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid #e5e2d8;">
-      <div style="height:6px; display:flex;">
-        <div style="flex:1; background:#1eb53a;"></div>
-        <div style="flex:1; background:#ffffff; border-top:1px solid #eee; border-bottom:1px solid #eee;"></div>
-        <div style="flex:1; background:#0072c6;"></div>
+      <div style="background:#142923; padding:20px 32px; border-bottom:4px solid #D7B16D; color:#F8F4EB;">
+        <div style="font-size:19px;">The Misfit Voice Foundation</div>
+        <div style="font-size:13px; color:#D7B16D;">canwetalkvoice.com</div>
       </div>
       <div style="padding:36px 32px;">
         ${bodyHtml}
       </div>
       <div style="padding:20px 32px; background:#f0ede3; font-size:12px; color:#777; text-align:center;">
-        Can We Talk? (The Misfit Voice) · Alpha Amadu Jalloh · Sierra Leone
+        The Misfit Voice Foundation, canwetalkvoice.com<br>One Humanity. Many Voices. A Shared Future.
       </div>
     </div>
   </div>
@@ -82,10 +81,10 @@ export function orderEmail(lang, order) {
 
 export function newEssayEmail(lang, essay) {
   const html = wrapper(`
-    <span style="font-family:monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#1eb53a;">${esc(t(lang, 'New Essay Published'))}</span>
+    <span style="font-family:monospace; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#9B4F32;">${esc(t(lang, 'New Essay Published'))}</span>
     <h2 style="margin:10px 0 14px;">${esc(essay.title)}</h2>
     <p style="color:#444; line-height:1.6;">${esc(essay.excerpt)}</p>
-    <a href="${process.env.FRONTEND_URL}" style="display:inline-block; margin-top:18px; background:#0c3d22; color:#fff; padding:12px 22px; border-radius:4px; text-decoration:none; font-size:14px;">${esc(t(lang, 'Read on the site'))} →</a>
+    <a href="${process.env.FRONTEND_URL}" style="display:inline-block; margin-top:18px; background:#142923; color:#fff; padding:12px 22px; border-radius:4px; text-decoration:none; font-size:14px;">${esc(t(lang, 'Read on the site'))} →</a>
   `, lang);
   return { subject: t(lang, 'New essay: {title}', { title: essay.title }), html };
 }
@@ -110,7 +109,7 @@ export function newsletterConfirmEmail(lang, name, token) {
   const html = wrapper(`
     <h2 style="margin:0 0 14px;">${esc(t(lang, 'Confirm your email'))}</h2>
     <p style="color:#444; line-height:1.6;">${esc(ask)}</p>
-    <a href="${confirmUrl}" style="display:inline-block; margin-top:18px; background:#0c3d22; color:#fff; padding:13px 24px; border-radius:4px; text-decoration:none; font-size:14px;">${esc(t(lang, 'Yes, sign me up'))}</a>
+    <a href="${confirmUrl}" style="display:inline-block; margin-top:18px; background:#142923; color:#fff; padding:13px 24px; border-radius:4px; text-decoration:none; font-size:14px;">${esc(t(lang, 'Yes, sign me up'))}</a>
     <p style="color:#777; font-size:12px; margin-top:22px; line-height:1.6;">
       ${esc(t(lang, 'If this was not you, ignore this message. Nothing will be sent to you unless you confirm.'))}
     </p>
@@ -176,4 +175,14 @@ export async function sendContactReply(toEmail, name, reply, original, replyTo) 
     subject: 'Reply from Alpha Amadu Jalloh (Can We Talk?)',
     html
   });
+}
+
+export async function sendEventRegistration(toEmail, name, event, waitlist = false) {
+  const place = [event.city, event.country].filter(Boolean).join(', ');
+  const html = wrapper(`
+    <h2 style="margin:0 0 16px;">${esc(event.title)}</h2>
+    <p>Dear ${firstName(name)},</p>
+    <p>${waitlist ? 'The places for this event are taken, so you are on the waiting list. We will write to you if a place opens.' : 'We have received your registration. We will write to you with the venue and the final programme.'}</p>
+    <p>${[event.starts_on, place].filter(Boolean).map(esc).join('<br>')}</p>`);
+  return send({ from: FROM, to: toEmail, replyTo: MAILBOX.general, subject: waitlist ? `Waiting list: ${event.title}` : `Registration received: ${event.title}`, html });
 }

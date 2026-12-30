@@ -1,4 +1,5 @@
 import express from 'express';
+import { permissionsFor } from '../lib/staff.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { sendWelcomeEmail } from '../lib/email.js';
 import { requireAuth } from '../middleware/auth.js';
@@ -41,11 +42,14 @@ router.get('/me', requireAuth, async (req, res) => {
   // does not exist and selecting it fails the whole query, which would lock the
   // author out of the dashboard, so fall back to the original column set.
   // language arrives with migration 016; without it the next query below still works.
-  let { data, error } = await supabaseAdmin
+  // staff_role arrives with migration 018.
+  let { data, error } = await supabaseAdmin.from('profiles')
+    .select('id,email,is_author,is_developer,language,staff_role').eq('id', req.user.id).single();
+  if (error) ({ data, error } = await supabaseAdmin
     .from('profiles')
     .select('id,email,is_author,is_developer,language')
     .eq('id', req.user.id)
-    .single();
+    .single());
   if (error) {
     ({ data, error } = await supabaseAdmin
       .from('profiles')
@@ -64,7 +68,7 @@ router.get('/me', requireAuth, async (req, res) => {
   }
 
   if (error || !data) return res.status(404).json({ error: 'Profile not found' });
-  res.json(data);
+  res.json({ ...data, permissions: permissionsFor(data) });
 });
 
 // PATCH /api/auth/me/language { language }: the reader's language, saved so it follows them to every device.

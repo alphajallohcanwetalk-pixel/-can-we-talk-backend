@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '../lib/supabase.js';
+import { permissionsFor } from '../lib/staff.js';
 
 // Reads the Authenticator Assurance Level out of the access token.
 // aal1 = password only. aal2 = a second factor was also presented.
@@ -56,6 +57,26 @@ export async function requireAuthor(req, res, next) {
   if (!profile?.is_author) return res.status(403).json({ error: 'Author access only' });
   if (!(await enforceSecondFactor(req, res))) return;
   next();
+}
+
+// Use after requireAuth: lets through the Director and any team member whose role includes the
+// permission (lib/staff.js). Every successful change is noted in staff_activity with who made it.
+export function can(permission) {
+  return async (req, res, next) => {
+    let { data: profile, error } = await supabaseAdmin.from('profiles').select('is_author,staff_role').eq('id', req.user.id).single();
+    // staff_role arrives with migration 018. Until then only the Director gets in.
+    if (error) ({ data: profile } = await supabaseAdmin.from('profiles').select('is_author').eq('id', req.user.id).single());
+    if (!permissionsFor(profile).includes(permission)) return res.status(403).json({ error: 'Your account does not have access to this part of the dashboard' });
+    if (!(await enforceSecondFactor(req, res))) return;
+    if (req.method !== 'GET') {
+      const action = `${req.method} ${req.baseUrl}${req.path}`.slice(0, 200);
+      res.on('finish', () => {
+        if (res.statusCode >= 400) return;
+        supabaseAdmin.from('staff_activity').insert({ user_id: req.user.id, email: req.user.email, action }).then(() => {}, () => {});
+      });
+    }
+    next();
+  };
 }
 
 // Use after requireAuth. Gates the /api/dev diagnostics, which expose error

@@ -1,7 +1,7 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { stripe } from '../lib/stripe.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 import { stripDashes } from '../lib/validate.js';
 import { isOwnerAccount, optionalUser, ownedChapterIds } from '../lib/entitlements.js';
 
@@ -113,7 +113,7 @@ router.get('/chapters/:chapterId/stream', requireAuth, async (req, res) => {
 // Narration files run to hundreds of megabytes, so the browser uploads straight
 // to Storage. The API only decides whether the upload is allowed, it never
 // carries the bytes.
-router.post('/upload-url', requireAuth, requireAuthor, async (req, res) => {
+router.post('/upload-url', requireAuth, can('audio'), async (req, res) => {
   const { filename } = req.body || {};
   if (typeof filename !== 'string' || !filename.trim()) {
     return res.status(400).json({ error: 'filename is required' });
@@ -133,7 +133,7 @@ router.post('/upload-url', requireAuth, requireAuthor, async (req, res) => {
 });
 
 // POST /api/audiobook/:bookId/chapters: Author Dashboard: add a narrated chapter
-router.post('/:bookId/chapters', requireAuth, requireAuthor, async (req, res) => {
+router.post('/:bookId/chapters', requireAuth, can('audio'), async (req, res) => {
   const { title, duration_seconds, price_cents, audio_url, audio_path, sort_order, preview_seconds } = req.body;
   if (typeof title !== 'string' || !title.trim() || title.length > 300) {
     return res.status(400).json({ error: 'A chapter title is required' });
@@ -165,7 +165,7 @@ router.post('/:bookId/chapters', requireAuth, requireAuthor, async (req, res) =>
 });
 
 // DELETE /api/audiobook/chapters/:chapterId
-router.delete('/chapters/:chapterId', requireAuth, requireAuthor, async (req, res) => {
+router.delete('/chapters/:chapterId', requireAuth, can('audio'), async (req, res) => {
   const { data: chapter } = await supabaseAdmin
     .from('audiobook_chapters')
     .select('audio_path')

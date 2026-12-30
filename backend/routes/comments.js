@@ -1,6 +1,6 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -117,7 +117,7 @@ router.post('/:id/report', requireAuth, async (req, res) => {
 });
 
 // GET /api/comments/moderation: the author's queue. Reported comments first.
-router.get('/moderation/queue', requireAuth, requireAuthor, async (req, res) => {
+router.get('/moderation/queue', requireAuth, can('comments'), async (req, res) => {
   const { data: reports, error: reportError } = await supabaseAdmin
     .from('comment_reports')
     .select('comment_id, reason, note, created_at, resolved_at')
@@ -156,7 +156,7 @@ router.get('/moderation/queue', requireAuth, requireAuthor, async (req, res) => 
 });
 
 // PATCH /api/comments/:id/visibility  { hidden: true | false }
-router.patch('/:id/visibility', requireAuth, requireAuthor, async (req, res) => {
+router.patch('/:id/visibility', requireAuth, can('comments'), async (req, res) => {
   if (!UUID_RE.test(req.params.id)) return res.status(400).json({ error: 'Invalid comment id' });
   const hidden = req.body?.hidden === true;
 
@@ -184,7 +184,7 @@ router.patch('/:id/visibility', requireAuth, requireAuthor, async (req, res) => 
 });
 
 // DELETE /api/comments/:id: permanent removal, author only.
-router.delete('/:id', requireAuth, requireAuthor, async (req, res) => {
+router.delete('/:id', requireAuth, can('comments'), async (req, res) => {
   if (!UUID_RE.test(req.params.id)) return res.status(400).json({ error: 'Invalid comment id' });
   const { error } = await supabaseAdmin.from('comments').delete().eq('id', req.params.id);
   if (error) return res.status(500).json({ error: error.message });

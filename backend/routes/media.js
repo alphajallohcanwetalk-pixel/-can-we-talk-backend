@@ -1,6 +1,6 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 import { isSafeHttpUrl, cleanTextFields } from '../lib/validate.js';
 
 const router = express.Router();
@@ -17,7 +17,7 @@ router.get('/:bookId', async (req, res) => {
 });
 
 // POST /api/media: Author Dashboard: add a press mention
-router.post('/', requireAuth, requireAuthor, async (req, res) => {
+router.post('/', requireAuth, can('books'), async (req, res) => {
   const { book_id, outlet, headline, url, media_type } = req.body;
   if (typeof outlet !== 'string' || !outlet.trim() || outlet.length > 200 ||
       typeof headline !== 'string' || !headline.trim() || headline.length > 300) {
@@ -36,7 +36,7 @@ router.post('/', requireAuth, requireAuthor, async (req, res) => {
   res.status(201).json(data);
 });
 
-router.delete('/:id', requireAuth, requireAuthor, async (req, res) => {
+router.delete('/:id', requireAuth, can('books'), async (req, res) => {
   const { error } = await supabaseAdmin.from('media_coverage').delete().eq('id', req.params.id);
   if (error) return res.status(500).json({ error: error.message });
   res.status(204).send();

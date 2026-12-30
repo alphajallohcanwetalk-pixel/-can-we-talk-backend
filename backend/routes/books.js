@@ -1,7 +1,7 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { reqLang, translateRows } from '../lib/i18n.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 import { announce } from '../lib/push.js';
 import { requestSiteRebuild } from '../lib/redeploy.js';
 import { normalizeVideoList, cleanTextFields, stripDashes } from '../lib/validate.js';
@@ -53,14 +53,14 @@ router.get('/:id', async (req, res) => {
   res.json(row);
 });
 
-router.get('/:id/manage', requireAuth, requireAuthor, async (req, res) => {
+router.get('/:id/manage', requireAuth, can('books'), async (req, res) => {
   const { data, error } = await supabaseAdmin.from('books').select('*, book_formats(*)').eq('id', req.params.id).single();
   if (error) return res.status(404).json({ error: 'Book not found' });
   res.json(data);
 });
 
 // POST /api/books: Author Dashboard: add a new book
-router.post('/', requireAuth, requireAuthor, async (req, res) => {
+router.post('/', requireAuth, can('books'), async (req, res) => {
   const { title, subtitle, description, cover_style, cover_image_url, back_cover_url, gallery_urls, reader_full_text, formats, video_urls,
     isbn, publisher, published_date, page_count, language, genre, edition, sample_chars } = req.body;
   if (typeof title !== 'string' || !title.trim() || typeof description !== 'string' || !description.trim()) return res.status(400).json({ error: 'Title and description are required' });
@@ -137,7 +137,7 @@ function normalizeBookMeta(fields) {
   return fields;
 }
 
-router.put('/:id', requireAuth, requireAuthor, async (req, res) => {
+router.put('/:id', requireAuth, can('books'), async (req, res) => {
   const { price } = req.body;
   // Only the known columns are forwarded. Spreading the body let an unexpected
   // key through to the update and failed the whole request on a typo.
@@ -197,7 +197,7 @@ router.put('/:id', requireAuth, requireAuthor, async (req, res) => {
 });
 
 // POST /api/books/:id/formats: add a new format (e.g. Hardcover) to a book
-router.post('/:id/formats', requireAuth, requireAuthor, async (req, res) => {
+router.post('/:id/formats', requireAuth, can('books'), async (req, res) => {
   const { format_name, price_cents } = req.body;
   const { data, error } = await supabaseAdmin
     .from('book_formats')
@@ -209,7 +209,7 @@ router.post('/:id/formats', requireAuth, requireAuthor, async (req, res) => {
 });
 
 // PUT /api/books/formats/:formatId: edit a format's name/price/availability
-router.put('/formats/:formatId', requireAuth, requireAuthor, async (req, res) => {
+router.put('/formats/:formatId', requireAuth, can('books'), async (req, res) => {
   const { format_name, price_cents, is_offered, stock_count } = req.body;
   const updates = { format_name, price_cents, is_offered };
   // Explicit null means unlimited; undefined means leave it alone.
@@ -228,7 +228,7 @@ router.put('/formats/:formatId', requireAuth, requireAuthor, async (req, res) =>
 });
 
 // DELETE /api/books/formats/:formatId
-router.delete('/formats/:formatId', requireAuth, requireAuthor, async (req, res) => {
+router.delete('/formats/:formatId', requireAuth, can('books'), async (req, res) => {
   const { error } = await supabaseAdmin.from('book_formats').delete().eq('id', req.params.formatId);
   if (error) {
     // Past orders reference this exact format, can't delete without breaking their
@@ -247,7 +247,7 @@ router.delete('/formats/:formatId', requireAuth, requireAuthor, async (req, res)
 });
 
 // DELETE /api/books/:id
-router.delete('/:id', requireAuth, requireAuthor, async (req, res) => {
+router.delete('/:id', requireAuth, can('books'), async (req, res) => {
   const { error } = await supabaseAdmin.from('books').delete().eq('id', req.params.id);
 
   if (error) {

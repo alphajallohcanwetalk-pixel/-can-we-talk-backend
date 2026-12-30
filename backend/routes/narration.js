@@ -1,6 +1,6 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 import { announce } from '../lib/push.js';
 
 // Narration in the author's own voice.
@@ -102,9 +102,9 @@ async function narrateEssay(id) {
   }
 }
 
-router.get('/config', requireAuth, requireAuthor, (req, res) => res.json({ enabled: enabled() }));
+router.get('/config', requireAuth, can('essays'), (req, res) => res.json({ enabled: enabled() }));
 
-router.post('/essay/:id', requireAuth, requireAuthor, (req, res) => {
+router.post('/essay/:id', requireAuth, can('essays'), (req, res) => {
   if (!enabled()) return res.status(503).json({ error: 'Narration in your voice is not set up yet' });
   const existing = jobs.get(req.params.id);
   if (existing && existing.status === 'running') return res.status(202).json(existing);
@@ -114,7 +114,7 @@ router.post('/essay/:id', requireAuth, requireAuthor, (req, res) => {
   res.status(202).json(job);
 });
 
-router.get('/essay/:id', requireAuth, requireAuthor, (req, res) => {
+router.get('/essay/:id', requireAuth, can('essays'), (req, res) => {
   res.json(jobs.get(req.params.id) || { status: 'idle' });
 });
 

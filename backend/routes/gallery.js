@@ -1,7 +1,7 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { reqLang, translateRows } from '../lib/i18n.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 import { isSafeHttpUrl, cleanTextFields, normalizeVideoList } from '../lib/validate.js';
 
 const router = express.Router();
@@ -114,7 +114,7 @@ router.get('/', async (req, res) => {
   res.json(await translateRows('gallery', data, ['title', 'caption'], reqLang(req)));
 });
 
-router.post('/', requireAuth, requireAuthor, async (req, res) => {
+router.post('/', requireAuth, can('gallery'), async (req, res) => {
   const { item, error: invalid } = readItem(req.body || {});
   if (invalid) return res.status(400).json({ error: invalid });
   const { data, error } = await write((row) => supabaseAdmin.from('gallery_items').insert(row).select('*').single(), item);
@@ -125,7 +125,7 @@ router.post('/', requireAuth, requireAuthor, async (req, res) => {
   res.status(201).json(data);
 });
 
-router.put('/:id', requireAuth, requireAuthor, async (req, res) => {
+router.put('/:id', requireAuth, can('gallery'), async (req, res) => {
   const { item, error: invalid } = readItem(req.body || {});
   if (invalid) return res.status(400).json({ error: invalid });
   const { data: before } = await supabaseAdmin.from('gallery_items').select('*').eq('id', req.params.id).maybeSingle();
@@ -137,7 +137,7 @@ router.put('/:id', requireAuth, requireAuthor, async (req, res) => {
   cleanUp(filesOf(before).filter((f) => !kept.has(`${f.bucket}/${f.path}`)));
 });
 
-router.delete('/:id', requireAuth, requireAuthor, async (req, res) => {
+router.delete('/:id', requireAuth, can('gallery'), async (req, res) => {
   const { data: before } = await supabaseAdmin.from('gallery_items').select('*').eq('id', req.params.id).maybeSingle();
   const { error } = await supabaseAdmin.from('gallery_items').delete().eq('id', req.params.id);
   if (error) return res.status(500).json({ error: error.message });

@@ -1,7 +1,7 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { isLang, reqLang } from '../lib/i18n.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 import { sendNewsletterConfirmation } from '../lib/email.js';
 import { stripDashes } from '../lib/validate.js';
 
@@ -99,7 +99,7 @@ router.get('/unsubscribe/:token', async (req, res) => {
 });
 
 // GET /api/newsletter/list: the author's view of the list.
-router.get('/list', requireAuth, requireAuthor, async (req, res) => {
+router.get('/list', requireAuth, can('newsletter'), async (req, res) => {
   const { data, error } = await supabaseAdmin
     .from('newsletter_subscribers')
     .select('id, email, full_name, confirmed_at, unsubscribed_at, created_at, source')

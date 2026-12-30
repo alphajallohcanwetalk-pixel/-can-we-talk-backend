@@ -1,6 +1,6 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 import { sendContactToAuthor, sendContactReply } from '../lib/email.js';
 import { notifyUsers } from '../lib/push.js';
 import { recipientsFor } from '../lib/mailboxes.js';
@@ -14,7 +14,7 @@ const router = express.Router();
 // form showed "thank you" and kept nothing.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const REASONS = ['General inquiry', 'Speaking engagement', 'Media / press request', 'Bulk / bookstore order', 'Signed copy request', 'Feedback', 'Translation', 'Other'];
+const REASONS = ['General inquiry', 'Speaking engagement', 'Media / press request', 'Partnership or sponsorship', 'Volunteering', 'Bulk / bookstore order', 'Signed copy request', 'Feedback', 'Translation', 'Other'];
 const clean = (v, max) => (typeof v === 'string' ? stripDashes(v.trim()).slice(0, max) : '');
 const notMigrated = (error) => /contact_messages/.test(error?.message || '');
 const COLS = 'id,name,email,reason,message,status,reply,emailed,created_at,read_at,replied_at';
@@ -66,7 +66,7 @@ router.post('/', async (req, res) => {
 });
 
 // GET /api/contact  (Alpha) every message, newest first, with the number still new
-router.get('/', requireAuth, requireAuthor, async (req, res) => {
+router.get('/', requireAuth, can('messages'), async (req, res) => {
   const { data, error } = await supabaseAdmin.from('contact_messages').select(COLS).order('created_at', { ascending: false }).limit(500);
   if (error) {
     return res.status(notMigrated(error) ? 503 : 500).json({
@@ -77,13 +77,13 @@ router.get('/', requireAuth, requireAuthor, async (req, res) => {
 });
 
 // GET /api/contact/unread  (Alpha) number of new messages, for the dashboard badge
-router.get('/unread', requireAuth, requireAuthor, async (req, res) => {
+router.get('/unread', requireAuth, can('messages'), async (req, res) => {
   const { count, error } = await supabaseAdmin.from('contact_messages').select('id', { count: 'exact', head: true }).eq('status', 'new');
   res.json({ unread: error ? 0 : count || 0 });
 });
 
 // PATCH /api/contact/:id  { status: new | read | replied }
-router.patch('/:id', requireAuth, requireAuthor, async (req, res) => {
+router.patch('/:id', requireAuth, can('messages'), async (req, res) => {
   const status = ['new', 'read', 'replied'].includes(req.body?.status) ? req.body.status : null;
   if (!status) return res.status(400).json({ error: 'Unknown status' });
   const now = new Date().toISOString();
@@ -94,7 +94,7 @@ router.patch('/:id', requireAuth, requireAuthor, async (req, res) => {
 });
 
 // POST /api/contact/:id/reply  { reply }  emails the sender and marks the message replied
-router.post('/:id/reply', requireAuth, requireAuthor, async (req, res) => {
+router.post('/:id/reply', requireAuth, can('messages'), async (req, res) => {
   const reply = clean(req.body?.reply, 5000);
   if (reply.length < 2) return res.status(400).json({ error: 'Write a reply first.' });
   const { data: m, error } = await supabaseAdmin.from('contact_messages').select(COLS).eq('id', req.params.id).single();
@@ -112,7 +112,7 @@ router.post('/:id/reply', requireAuth, requireAuthor, async (req, res) => {
 });
 
 // DELETE /api/contact/:id  (Alpha)
-router.delete('/:id', requireAuth, requireAuthor, async (req, res) => {
+router.delete('/:id', requireAuth, can('messages'), async (req, res) => {
   const { error } = await supabaseAdmin.from('contact_messages').delete().eq('id', req.params.id);
   if (error) return res.status(500).json({ error: error.message });
   res.status(204).send();

@@ -27,9 +27,13 @@ import searchRoutes from './routes/search.js';
 import contactRoutes from './routes/contact.js';
 import pushRoutes from './routes/push.js';
 import narrationRoutes from './routes/narration.js';
+import postRoutes from './routes/posts.js';
+import eventRoutes from './routes/events.js';
+import staffRoutes from './routes/staff.js';
 import webhookRoutes from './routes/webhooks.js';
 import { logAppError } from './lib/errorLog.js';
 import { changes, trackChanges } from './lib/changes.js';
+import { startScheduler } from './lib/scheduler.js';
 import { loadServerConfig } from './lib/serverConfig.js';
 
 const app = express();
@@ -56,6 +60,7 @@ if (isProduction) {
 const allowedOrigins = new Set([
 	process.env.FRONTEND_URL,
 	process.env.FRONTEND_APP_URL,
+	process.env.STAGING_URL,
 	'https://canwetalkvoice.com',
 	'https://www.canwetalkvoice.com',
 	...(isProduction ? [] : ['http://127.0.0.1:5500', 'http://localhost:5500'])
@@ -109,6 +114,9 @@ app.use('/api/telemetry', rateLimit({ windowMs: 60 * 1000, limit: 20, standardHe
 app.use('/api/shipping', shippingRoutes);
 app.use('/api/contact', rateLimit({ windowMs: 60 * 60 * 1000, limit: 8, standardHeaders: 'draft-8', legacyHeaders: false, skip: (req) => req.method !== 'POST' || req.path !== '/' }), contactRoutes);
 app.use('/api/gallery', trackChanges('gallery'), galleryRoutes);
+app.use('/api/posts', trackChanges('posts'), postRoutes);
+app.use('/api/events', trackChanges('events'), eventRoutes);
+app.use('/api/staff', staffRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/narration', narrationRoutes);
 app.use('/api/push', rateLimit({ windowMs: 60 * 1000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false }), pushRoutes);
@@ -138,4 +146,5 @@ app.use((err, req, res, next) => {
 const port = process.env.PORT || 4000;
 // Fill in settings missing on Render from the private server-config file (notification keys).
 await loadServerConfig();
+startScheduler();
 app.listen(port, () => console.log(`Can We Talk? API running on port ${port}`));
