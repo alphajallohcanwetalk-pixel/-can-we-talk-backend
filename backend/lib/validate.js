@@ -45,7 +45,7 @@ export function stripDashes(value) {
 export function cleanTextFields(obj, fields) {
   if (!obj) return obj;
   for (const f of fields) {
-    if (typeof obj[f] === 'string') obj[f] = stripDashes(obj[f]).replace(/<(?=[a-z/!?])/gi, '');
+    if (typeof obj[f] === 'string') obj[f] = stripDashes(obj[f]).replace(/<+(?=[a-z/!?])/gi, '');
   }
   return obj;
 }

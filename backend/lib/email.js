@@ -108,7 +108,7 @@ export function newEssayEmail(lang, essay, token) {
     <h2 style="margin:10px 0 14px;">${esc(essay.title)}</h2>
     <p style="color:#444; line-height:1.6;">${esc(essay.excerpt)}</p>
     <a href="${esc(SITE)}/essay/${esc(essay.id)}" style="display:inline-block; margin-top:18px; background:#142923; color:#fff; padding:12px 22px; border-radius:4px; text-decoration:none; font-size:14px;">${esc(t(lang, 'Read on the site'))}</a>
-    ${leave ? `<p style="color:#777; font-size:12px; margin:26px 0 0;"><a href="${leave}" style="color:#777;">${esc(t(lang, 'Stop these emails'))}</a></p>` : ''}
+    <p style="color:#777; font-size:12px; margin:26px 0 0;">${leave ? `<a href="${leave}" style="color:#777;">${esc(t(lang, 'Stop these emails'))}</a>` : esc(t(lang, 'You get this as a member of the AJ Book Club. To stop these emails, reply with the word stop.'))}</p>
   `, lang, 'cwt');
   // Mail apps show their own "unsubscribe" button from these two headers.
   return { subject: t(lang, 'New essay: {title}', { title: essay.title }), html, ...(leave ? { headers: { 'List-Unsubscribe': `<${leave}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}) };
@@ -120,6 +120,7 @@ export function bookClubWelcomeEmail(lang, name, plan) {
     <p style="color:#444; line-height:1.6;">
       ${esc(t(lang, 'Hi {name}, your {plan} membership is active. You can read books online as they are added, and every new essay will come to your inbox.', { name: plainFirst(name) || 'there', plan: t(lang, String(plan)) }))}
     </p>
+    <p style="color:#444; line-height:1.6;">${esc(t(lang, 'You can cancel at any time on the Book Club page of the site, once you are signed in.'))}</p>
   `, lang, 'cwt');
   return { subject: t(lang, 'Welcome to the AJ Book Club'), html };
 }

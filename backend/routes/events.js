@@ -57,13 +57,13 @@ router.post('/:id/register', limit(60, 10), async (req, res) => {
   if (saveError?.code === '23505') {
     const again = await supabaseAdmin.from('event_registrations').update({ ...row, status: row.status || 'new' })
       .eq('event_id', event.id).eq('email', row.email).eq('status', 'cancelled').select('id');
-    if (!again.error && !again.data?.length) return res.status(201).json({ ok: true });
+    if (!again.error && !again.data?.length) return res.status(201).json({ ok: true, waitlist: row.status === 'waitlist' });
     saveError = again.error;
   }
   if (saveError) return res.status(500).json({ error: 'Your registration could not be saved. Please try again.' });
   sendEventRegistration(row.email, row.name, event, row.status === 'waitlist').catch((err) =>
     console.error(JSON.stringify({ type: 'error', scope: 'event_email', message: err.message })));
-  res.status(201).json({ ok: true });
+  res.status(201).json({ ok: true, waitlist: row.status === 'waitlist' });
 });
 
 router.get('/manage', requireAuth, can('events'), async (req, res) => {

@@ -35,8 +35,12 @@ router.post('/checkout', requireAuth, async (req, res) => {
       supabaseAdmin.from('book_formats').select('id,book_id,format_name,price_cents,stock_count,is_offered').eq('book_id', item.book_id).eq('format_name', item.format_name).single()
     ]);
     const copies = (wanted.get(format?.id) || 0) + quantity;
-    if (!book?.is_active || !format || format.is_offered === false || (format.stock_count !== null && format.stock_count < copies)) {
-      return res.status(400).json({ error: 'One or more items are unavailable' });
+    // An audiobook is sold chapter by chapter on the Listen page; as a book format there would be nothing to deliver.
+    if (!book?.is_active || !format || format.is_offered === false || /^audiobook$/i.test(format.format_name.trim())) {
+      return res.status(400).json({ error: `${book?.title || 'A book in your cart'} (${item.format_name}) is no longer available.` });
+    }
+    if (format.stock_count !== null && format.stock_count < copies) {
+      return res.status(400).json({ error: format.stock_count > 0 ? `Only ${format.stock_count} left of ${book.title} (${format.format_name}). Please change the number in your cart.` : `${book.title} (${format.format_name}) is no longer available: it is sold out.` });
     }
     const digital = isEbook(format.format_name);
     if (digital) {

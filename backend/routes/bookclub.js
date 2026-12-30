@@ -46,6 +46,26 @@ router.post('/subscribe', requireAuth, async (req, res) => {
   }
 });
 
+// POST /api/bookclub/cancel: stops the next payment. The membership stays open until the time already
+// paid for is over; then Stripe says so (webhooks.js) and it closes. Pressing it twice does no harm.
+router.post('/cancel', requireAuth, async (req, res) => {
+  const { data: subs, error } = await supabaseAdmin.from('book_club_subscriptions').select('stripe_subscription_id')
+    .eq('user_id', req.user.id).neq('status', 'cancelled').not('stripe_subscription_id', 'is', null);
+  if (error) return res.status(500).json({ error: 'Your membership could not be opened. Please try again in a moment.' });
+  if (!subs.length) return res.status(404).json({ error: 'There is no paid membership on this account.' });
+  try {
+    let until = 0;
+    for (const s of subs) {
+      const sub = await stripe.subscriptions.update(s.stripe_subscription_id, { cancel_at_period_end: true });
+      until = Math.max(until, sub.cancel_at || sub.current_period_end || sub.items?.data?.[0]?.current_period_end || 0);
+    }
+    res.json({ ok: true, until: until ? new Date(until * 1000).toISOString() : null });
+  } catch (stripeError) {
+    console.error('Book Club cancel failed:', stripeError.message);
+    res.status(502).json({ error: 'The payment service did not answer, so nothing was changed. Please try again, or write to books@canwetalkvoice.com.' });
+  }
+});
+
 // GET /api/bookclub/status: does this user have online-reading access?
 router.get('/status', requireAuth, async (req, res) => {
   const { data } = await supabaseAdmin

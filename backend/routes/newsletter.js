@@ -52,7 +52,8 @@ router.post('/subscribe', async (req, res) => {
     if (existing.unsubscribed_at || !existing.confirmed_at) {
       const { data: updated } = await supabaseAdmin
         .from('newsletter_subscribers')
-        .update({ unsubscribed_at: null, confirmed_at: null, full_name: fullName || undefined })
+        // Only the confirmation link brings back someone who left; typing their address here does not.
+        .update({ confirmed_at: null, full_name: fullName || undefined })
         .eq('id', existing.id)
         .select()
         .single();
@@ -118,6 +119,17 @@ router.post('/unsubscribe/:token', async (req, res) => {
   res.json({ ok: true });
 });
 
+// The database hands out at most 1,000 rows at a time.
+async function everyRow(query) {
+  const all = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await query().range(from, from + 999);
+    if (error) throw error;
+    all.push(...data);
+    if (data.length < 1000) return all;
+  }
+}
+
 // POST /api/newsletter/send { essay_id }: emails one published article to everyone who confirmed,
 // and to Book Club members, who are promised every new essay. Each article goes out once.
 router.post('/send', requireAuth, can('newsletter'), async (req, res) => {
@@ -127,14 +139,16 @@ router.post('/send', requireAuth, can('newsletter'), async (req, res) => {
   if (!essay || essay.published === false || (essay.publish_at && new Date(essay.publish_at) > new Date())) {
     return res.status(409).json({ error: 'Only an article that is already on the site can be emailed.' });
   }
-  const { data: list, error } = await supabaseAdmin.from('newsletter_subscribers').select('email,token').not('confirmed_at', 'is', null).is('unsubscribed_at', null).limit(10000);
-  if (error) return res.status(500).json({ error: error.message });
-  const { data: members } = await supabaseAdmin.from('profiles').select('email').eq('book_club_active', true);
-  const people = new Map((members || []).filter((m) => m.email).map((m) => [m.email.toLowerCase(), { email: m.email }]));
+  let list, members, left;
+  try {
+    list = await everyRow(() => supabaseAdmin.from('newsletter_subscribers').select('email,token').not('confirmed_at', 'is', null).is('unsubscribed_at', null).order('id'));
+    members = await everyRow(() => supabaseAdmin.from('profiles').select('email').eq('book_club_active', true).order('id'));
+    // Someone who left the newsletter is not written to as a member either.
+    left = await everyRow(() => supabaseAdmin.from('newsletter_subscribers').select('email').not('unsubscribed_at', 'is', null).order('id'));
+  } catch (listError) { return res.status(500).json({ error: listError.message }); }
+  const people = new Map(members.filter((m) => m.email).map((m) => [m.email.toLowerCase(), { email: m.email }]));
   for (const p of list) people.set(p.email.toLowerCase(), p);
-  // Someone who left the newsletter is not written to as a member either.
-  const { data: left } = await supabaseAdmin.from('newsletter_subscribers').select('email').not('unsubscribed_at', 'is', null);
-  for (const p of left || []) people.delete(p.email.toLowerCase());
+  for (const p of left) people.delete(p.email.toLowerCase());
   if (!people.size) return res.status(409).json({ error: 'Nobody has confirmed yet, so there is nobody to send it to.' });
 
   // Claimed first, so two presses cannot send it twice.

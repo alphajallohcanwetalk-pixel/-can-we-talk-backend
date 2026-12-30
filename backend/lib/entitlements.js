@@ -40,7 +40,7 @@ export async function ebookBookIds(userId) {
     .from('order_items')
     .select('book_id')
     .in('order_id', orderIds)
-    .ilike('format_name', 'ebook');
+    .or('format_name.ilike.ebook,format_name.ilike.e-book');
   return [...new Set((items || []).map((i) => i.book_id))];
 }
 

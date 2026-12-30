@@ -149,11 +149,13 @@ router.post('/stripe', async (req, res) => {
     const status = event.type === 'customer.subscription.deleted' ? 'cancelled' : ['active', 'trialing'].includes(sub.status) ? 'active' : sub.status === 'canceled' ? 'cancelled' : 'past_due';
     const periodEnd = sub.current_period_end ?? sub.items?.data?.[0]?.current_period_end;
     // Any failure answers 500, so Stripe sends the event again instead of a cancelled member keeping access.
-    const { data: rows, error: subError } = await supabaseAdmin
+    let change = supabaseAdmin
       .from('book_club_subscriptions')
       .update({ status, current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null })
-      .eq('stripe_subscription_id', sub.id)
-      .select('user_id');
+      .eq('stripe_subscription_id', sub.id);
+    // Stripe may deliver an older "updated" after "deleted"; a cancelled membership stays cancelled.
+    if (status !== 'cancelled') change = change.neq('status', 'cancelled');
+    const { data: rows, error: subError } = await change.select('user_id');
     if (subError) return res.status(500).json({ error: 'Could not update membership' });
     const userId = rows?.[0]?.user_id;
     if (userId) {

@@ -31,3 +31,13 @@ test('published wording has no dashes and every dictionary is sound', () => {
     }
   }
 });
+
+test('every page belongs to a place, and the Foundation has its own front page and address', () => {
+  assert.match(app, /id="view-foundation"/);
+  assert.match(app, /<nav class="places"/);
+  const place = app.match(/const PLACE = \{([\s\S]*?)\};/)[1];
+  const views = new Set([...app.matchAll(/id="view-([\w-]+)"/g)].map((m) => m[1]));
+  for (const [, quoted, bare] of place.matchAll(/(?:'([\w-]+)'|(\w+)):/g)) assert.ok(views.has(quoted || bare), 'no such page: ' + (quoted || bare));
+  assert.ok(app.indexOf('const PLACE =') < app.indexOf('PLACE['), 'the place list is read before it exists');
+  assert.match(read('scripts/build-og-pages.mjs'), /foundation\.html/);
+});
