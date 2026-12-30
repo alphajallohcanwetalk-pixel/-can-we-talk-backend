@@ -306,3 +306,21 @@ test('an order of eBooks only does not promise a parcel', () => {
   const html = (f) => orderEmail('en', { id: 'abcdef123456', total_cents: 1, items: [{ title: 'B', format_name: f, qty: 1, unit_price_cents: 1 }] }).html;
   assert.match(html('eBook'), /Your eBook is ready/); assert.match(html('Paperback'), /will ship/);
 });
+
+test('cancelling the Book Club stops the next payment and says until when it stays open', async () => {
+  const { default: bookclub } = await import('../routes/bookclub.js');
+  const s = express().use(express.json()).use('/bookclub', bookclub).listen(0, '127.0.0.1');
+  await new Promise((ok) => s.once('listening', ok));
+  const press = () => realFetch(`http://127.0.0.1:${s.address().port}/bookclub/cancel`, { method: 'POST', headers: signedIn });
+  const real = stripe.subscriptions.update, asked = [];
+  stripe.subscriptions.update = async (id, change) => { asked.push([id, change]); return { cancel_at: 1893456000 }; };
+  try {
+    answer = (c) => asUser(c);
+    assert.equal((await press()).status, 404);
+    answer = (c) => asUser(c) || (c.path === 'book_club_subscriptions' ? [200, [{ stripe_subscription_id: 'sub_1' }]] : undefined);
+    assert.deepEqual(await (await press()).json(), { ok: true, until: '2030-01-01T00:00:00.000Z' });
+    assert.deepEqual(asked, [['sub_1', { cancel_at_period_end: true }]]);
+    stripe.subscriptions.update = async () => { throw new Error('down'); };
+    assert.equal((await press()).status, 502);
+  } finally { stripe.subscriptions.update = real; s.close(); }
+});

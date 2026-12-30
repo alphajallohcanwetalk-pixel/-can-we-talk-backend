@@ -985,7 +985,8 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   html[dir="rtl"] .hp-field{left:auto; right:-9999px;}
   html[dir="rtl"] #readerPageWrap{left:auto !important; right:-100000px;}
   /* Latin names in a right to left line ("Can We Talk?") keep their own direction; back points right. */
-  html[dir="rtl"] :is(h1, h2, h3, .brand, .rb-title){unicode-bidi:plaintext;}
+  html[dir="rtl"] :is(h1, h2, h3, .brand, .b-org, .rb-title){unicode-bidi:plaintext;}
+  :where(html[dir="rtl"] :is(h1, h2, h3)){text-align:-webkit-match-parent; text-align:match-parent;}   /* a Latin title still starts on the right */
   html[dir="rtl"] #navBack{transform:scaleX(-1);}
   .error-msg{margin-top:12px; padding:12px 14px; border-radius:6px; background:#fdecec; color:#8a1c1c; font-size:0.9rem;}
   .tab-badge{display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 6px; margin-left:6px; border-radius:10px; background:#c62828; color:#fff; font-size:0.72rem; font-weight:700; vertical-align:middle;}
@@ -2296,6 +2297,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .places a[aria-current]{color:var(--ivory); background:var(--forest); border-color:var(--gold);} .places a[aria-current] b{color:var(--gold);}
   .places a:not([aria-current]):hover{color:var(--ivory); text-decoration:underline; text-underline-offset:4px;}
   .places .pl-short{display:none;}
+  @media(max-width:900px){ .places span{display:none;} }
   @media(max-width:700px){ .places span, .places .pl-long{display:none;} .places .pl-short{display:inline;} .places a{padding:7px 8px;} }
   .tabbar [data-in="foundation"], body[data-place="foundation"] .tabbar [data-in="cwt"]{display:none;} body[data-place="foundation"] .tabbar [data-in="foundation"]{display:flex;}
   body:not([data-place="cwt"]) .b-cwt, body[data-place="cwt"] .b-org:not(.b-cwt), body[data-place="cwt"] .brand img{display:none;}
@@ -2564,7 +2566,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   @media(max-width:900px){ .involve .wrap{grid-template-columns:minmax(0, 1fr); gap:38px;} section.pad{padding:60px 0;} .prog-section, .involve{padding:56px 0;} }
 
   /* ---------- Inner pages ---------- */
-  .page-hero, .lib-hero, .about-hero-view, .contact-hero, .club-hero{background:var(--forest); color:var(--ivory); padding:64px 0 60px; margin-bottom:0; position:relative; overflow:hidden; text-align:left;}
+  .page-hero, .lib-hero, .about-hero-view, .contact-hero, .club-hero{background:var(--forest); color:var(--ivory); padding:64px 0 60px; margin-bottom:0; position:relative; overflow:hidden; text-align:start;}
   :is(.page-hero, .lib-hero, .contact-hero, .club-hero) h1{color:var(--ivory); font-size:clamp(2.3rem, 4.8vw, 3.8rem); line-height:1.02; margin-top:0; max-width:15em;}
   :is(.page-hero, .lib-hero, .contact-hero, .club-hero) p{color:#d3dcd6 !important; font-size:1.1rem; line-height:1.6; max-width:58ch !important; margin-top:18px;}
   :is(.page-hero, .lib-hero, .contact-hero, .club-hero) .eyebrow{color:var(--gold); display:block; margin-bottom:12px;}
@@ -2637,7 +2639,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .footer-bottom a{color:#e4e8e3 !important;}
 
   /* Tab bar and small things that carried the old look */
-  .tabbar{background:rgba(248,244,235,0.98);} .tabbar button{font-size:.7rem;}
+  .tabbar{background:rgba(248,244,235,0.98);} .tabbar button{font-size:.7rem; justify-content:flex-start; padding-top:11px;}
   .portrait::before, .cover-art::before, .book-cover::before{display:none;}
   .pillar, .identity-item{border-top-color:var(--gold);}
   .install-band{background:var(--midnight);}
@@ -5309,7 +5311,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
           if(data.confirmed){
             cart = [];
             updateCartBadge();
-            document.getElementById('orderNumber').textContent = data.order.id;
+            document.getElementById('orderNumber').textContent = '#' + data.order.id.slice(0, 8);   // as in the emails and the account
             document.getElementById('orderEmail').textContent = currentSession.user.email;
             showView('order-confirm');
             refreshLibrary();
@@ -7972,7 +7974,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     document.getElementById('acctName').textContent = user.user_metadata?.full_name || 'Not set';
     document.getElementById('acctEmail').textContent = user.email || 'Not set';
     document.getElementById('acctSince').textContent = user.created_at
-      ? localDate(user.created_at) : 'Not set';
+      ? localDate(user.created_at, { day: 'numeric', month: 'long', year: 'numeric' }) : 'Not set';
 
     // Book Club state
     try {
