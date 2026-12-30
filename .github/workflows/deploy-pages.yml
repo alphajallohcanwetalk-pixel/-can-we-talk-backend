@@ -28,9 +28,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Files from the last publishing
+        id: kept
+        uses: actions/cache/restore@v4
+        with:
+          path: .media-cache
+          key: media-${{ github.run_id }}
+          restore-keys: media-
+
+      - name: Own copies of pictures, films and audio
+        # So visitors do not use up the few downloads the Supabase plan allows. See the script.
+        id: files
+        run: node scripts/keep-files.mjs dist
+
+      - name: Keep them for the next publishing
+        if: steps.files.outputs.fetched != '0'
+        uses: actions/cache/save@v4
+        with:
+          path: .media-cache
+          key: media-${{ github.run_id }}
+
       - name: Prepare site
         run: |
-          mkdir dist
+          mkdir -p dist
           # index.html and 404.html, with the main script moved into its own cached file.
           node scripts/split-app.mjs frontend/app.html dist
           cp -r frontend/vendor dist/vendor
@@ -75,7 +95,7 @@ jobs:
       - name: Check before publishing
         run: |
           for f in dist/app-*.js; do node --check "$f"; done
-          node --test scripts/i18n-{admin,content,coverage,extract}.test.mjs scripts/site.test.mjs
+          node --test scripts/i18n-{admin,content,coverage,extract}.test.mjs scripts/site.test.mjs scripts/keep-files.test.mjs
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

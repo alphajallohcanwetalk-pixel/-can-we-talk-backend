@@ -94,10 +94,14 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // Public photos in Supabase Storage (covers, gallery, author photo): every file has its own name and
+  // Films and audio go straight to the browser, which asks for them in pieces and keeps them itself.
+  if (url.origin === self.location.origin && url.pathname.startsWith('/files/') && !url.pathname.endsWith('.webp')) return;
+
+  // The site's own copies (/files) and public photos in Supabase Storage (covers, gallery, author photo): every file has its own name and
   // never changes, so once seen it is kept on the device and shown even on a slow or no connection.
   // Only public images: never the API, never private files.
-  if (url.hostname.endsWith('.supabase.co') && /^\/storage\/v1\/(object|render\/image)\/public\//.test(url.pathname) && request.destination === 'image') {
+  const ownPhoto = url.origin === self.location.origin && url.pathname.startsWith('/files/');
+  if ((ownPhoto || (url.hostname.endsWith('.supabase.co') && /^\/storage\/v1\/(object|render\/image)\/public\//.test(url.pathname))) && request.destination === 'image') {
     event.respondWith(
       caches.open(IMAGE_CACHE).then((cache) => cache.match(request.url, { ignoreVary: true }).then((hit) => hit || fetch(request.url, { mode: 'cors', credentials: 'omit' }).then((response) => {
         // Only good answers: a failed picture is asked for again next time.

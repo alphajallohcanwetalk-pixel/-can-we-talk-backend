@@ -6,7 +6,7 @@
 // first, then the main script, both after the page is parsed, as before.
 //
 // Usage: node scripts/split-app.mjs frontend/app.html dist
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 
@@ -17,7 +17,11 @@ const open = '<script data-main>';
 const start = html.indexOf(open);
 if (start < 0) throw new Error('No <script data-main> in ' + src);
 const end = html.indexOf('</script>', start);
-const code = html.slice(start + open.length, end);
+// The files the site carries itself (keep-files.mjs ran before this).
+const list = path.join(outDir, 'files/list.json');
+if (!html.includes('const KEPT = new Set([]);')) throw new Error('No list of kept files in ' + src);
+const code = html.slice(start + open.length, end)
+  .replace('const KEPT = new Set([]);', () => `const KEPT = new Set(${existsSync(list) ? readFileSync(list, 'utf8').replace(/</g, '\\u003c') : '[]'});`);
 const name = `app-${createHash('sha256').update(code).digest('hex').slice(0, 10)}.js`;
 writeFileSync(path.join(outDir, name), code, 'utf8');
 html = html.slice(0, start) + html.slice(end + '</script>'.length);

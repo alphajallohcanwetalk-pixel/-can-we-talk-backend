@@ -5076,11 +5076,23 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   // Today's two covers also ship with the site (/art), small and close to the reader. A new upload in the
   // dashboard has a new file name, so it is fetched from Storage like any other picture.
   const SHIPPED = { '1788488804260-547415': ['cover-mrp', 320, 640, 960], '1788488682683-547416': ['cover-mono', 320, 640, 848] };
+  // The website carries its own copy of the published pictures, films and audio (scripts/keep-files.mjs): Supabase
+  // allows few downloads a month. The list is filled in when the site is published; a file not on it, such as one
+  // uploaded a moment ago, comes from Storage.
+  const KEPT = new Set([]);
+  const KEPT_WIDTHS = [320, 640, 1100, 1800];
+  function keptFile(url){
+    const p = (String(url).match(/\/storage\/v1\/object\/public\/([^?#]+)/) || [])[1];
+    return p && KEPT.has(p) ? '/files/' + p.replace(/[^\w.\/-]/g, '_') : '';
+  }
+  const stored = (url) => keptFile(url) || url;   // films and audio
   function sized(url, width){
     if(!url || typeof url !== 'string' || url.indexOf('/storage/v1/object/public/') === -1) return url;
     const w = Math.round(width * Math.min(window.devicePixelRatio || 1, 2));
     const own = SHIPPED[(url.match(/([^/]+)\.\w+$/) || [])[1]];
     if(own) return `art/${own[0]}-${own.slice(1).find(x => x >= w) || own[own.length - 1]}-v1.webp`;
+    const kept = keptFile(url);
+    if(kept) return `${kept}-${KEPT_WIDTHS.find(x => x >= w) || 1800}.webp`;
     return url.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/') + (url.includes('?') ? '&' : '?') + 'width=' + w + '&quality=72&resize=contain';
   }
   let currentSession = null; // holds the Supabase session (access_token etc.) once signed in
@@ -9644,7 +9656,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
   }
 
   function playEssayAudio(e){
-    playTrack({ kind: 'essay', id: e.id, title: e.title, sub: 'Audio essay', duration: e.audio_seconds, getUrl: async () => e.audio_url });
+    playTrack({ kind: 'essay', id: e.id, title: e.title, sub: 'Audio essay', duration: e.audio_seconds, getUrl: async () => stored(e.audio_url) });
   }
 
   // ---------- One chapter row, used on book pages and on the Listen page ----------
@@ -9790,7 +9802,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
             await offlineRemove('essay', e.id); save.textContent = 'Save offline'; save.classList.remove('saved'); return;
           }
           save.textContent = 'Saving…'; save.disabled = true;
-          try { await offlineSave('essay', e.id, e.audio_url); save.textContent = 'Saved'; save.classList.add('saved'); }
+          try { await offlineSave('essay', e.id, stored(e.audio_url)); save.textContent = 'Saved'; save.classList.add('saved'); }
           catch(err){ save.textContent = 'Save offline'; alert('Could not save for offline listening.'); }
           finally { save.disabled = false; }
         });
@@ -10233,7 +10245,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       if(isFileVideo(item.video_url)){
         const v = document.createElement('video');
         v.preload = 'none';
-        v.dataset.src = item.video_url + (item.video_url.includes('#') ? '' : '#t=0.1');
+        v.dataset.src = stored(item.video_url) + (item.video_url.includes('#') ? '' : '#t=0.1');
         v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
         thumb.appendChild(v);
         watchVideo(v, thumb);
@@ -10409,7 +10421,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
         if(item.image_url) video.poster = sized(item.image_url, 1100);
         video.addEventListener('waiting', () => loading(true));
         ['playing', 'canplay', 'pause', 'error'].forEach(t => video.addEventListener(t, () => loading(false)));
-        video.src = item.video_url;
+        video.src = stored(item.video_url);
         box.appendChild(video);
         stage.replaceChildren(box);
       }
