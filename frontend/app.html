@@ -79,7 +79,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <meta name="twitter:description" content="Human rights, peacebuilding, literature and culture across borders. Essays, books and international events from The Misfit Voice Foundation at canwetalkvoice.com.">
 <meta name="twitter:image" content="https://canwetalkvoice.com/icons/share-1200x630-v1.jpg">
 <link rel="canonical" href="https://canwetalkvoice.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://canwetalkvoice.com/#website","url":"https://canwetalkvoice.com/","name":"canwetalkvoice.com","alternateName":["Can We Talk?","The Misfit Voice"],"publisher":{"@id":"https://canwetalkvoice.com/#foundation"}},{"@type":"Organization","@id":"https://canwetalkvoice.com/#foundation","name":"The Misfit Voice Foundation","slogan":"One Humanity. Many Voices. A Shared Future.","url":"https://canwetalkvoice.com/","logo":"https://canwetalkvoice.com/icons/icon-512-v3.png","email":"info@canwetalkvoice.com","founder":{"@id":"https://canwetalkvoice.com/#author"}},{"@type":"Person","@id":"https://canwetalkvoice.com/#author","name":"Alpha Amadu Jalloh","alternateName":"The Misfit Voice","url":"https://canwetalkvoice.com/","nationality":"Sierra Leonean","jobTitle":"Author and columnist"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://canwetalkvoice.com/#website","url":"https://canwetalkvoice.com/","name":"canwetalkvoice.com","alternateName":["Can We Talk?","The Misfit Voice"],"publisher":{"@id":"https://canwetalkvoice.com/#foundation"}},{"@type":"Organization","@id":"https://canwetalkvoice.com/#foundation","name":"The Misfit Voice Foundation","slogan":"One Humanity. Many Voices. A Shared Future.","url":"https://canwetalkvoice.com/foundation","logo":"https://canwetalkvoice.com/icons/icon-512-v3.png","email":"info@canwetalkvoice.com","founder":{"@id":"https://canwetalkvoice.com/#author"}},{"@type":"Person","@id":"https://canwetalkvoice.com/#author","name":"Alpha Amadu Jalloh","alternateName":"The Misfit Voice","url":"https://canwetalkvoice.com/","nationality":"Sierra Leonean","jobTitle":"Author and columnist"}]}</script>
 <link rel="icon" type="image/svg+xml" href="art/logo-v1.svg">
 <link rel="preload" as="image" href="art/banner-v1.webp" media="(min-width: 901px)">
 <link rel="preload" as="image" href="art/banner-phone-v1.webp" media="(max-width: 900px)">
@@ -2284,6 +2284,23 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .band.big{height:24px; background-size:48px 24px;}
   .band.big::after{left:calc(48px * 5); width:48px; height:24px; background-size:48px 24px;}
 
+  /* ---------- Two places ---------- */
+  /* The Foundation is forest green, Can We Talk? is midnight blue; the home page and the footer belong to both. */
+  body[data-place="cwt"]{--forest:#202C39; --forest-mid:#3a4d61;}
+  body[data-place="cwt"] footer, body[data-place="cwt"] .band{--forest:#142923;}
+  .places{display:none; background:#0f1f1a; color:#d5dcd7;}
+  body[data-place="cwt"] .places, body[data-place="foundation"] .places{display:grid; grid-template-columns:1fr 1fr;}
+  body[data-place="cwt"] .places{background:#151e28;} body.in-reader .places{display:none !important;}
+  .places a{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0 10px; min-height:42px; padding:7px 14px; text-align:center; line-height:1.2; font-size:.88rem; border-bottom:3px solid transparent;}
+  .places b{font:700 1.04rem/1.2 'Alegreya',serif;}
+  .places a[aria-current]{color:var(--ivory); background:var(--forest); border-color:var(--gold);} .places a[aria-current] b{color:var(--gold);}
+  .places a:not([aria-current]):hover{color:var(--ivory); text-decoration:underline; text-underline-offset:4px;}
+  .places .pl-short{display:none;}
+  @media(max-width:700px){ .places span, .places .pl-long{display:none;} .places .pl-short{display:inline;} .places a{padding:7px 8px;} }
+  .tabbar [data-in="foundation"], body[data-place="foundation"] .tabbar [data-in="cwt"]{display:none;} body[data-place="foundation"] .tabbar [data-in="foundation"]{display:flex;}
+  body:not([data-place="cwt"]) .b-cwt, body[data-place="cwt"] .b-org:not(.b-cwt), body[data-place="cwt"] .brand img{display:none;}
+  header.site-nav .brand .b-cwt.b-cwt{font-size:1.4rem;} @media(max-width:480px){ header.site-nav .brand .b-cwt.b-cwt{font-size:1.2rem; width:auto; white-space:nowrap;} } @media(max-width:350px){ header.site-nav .brand .b-cwt.b-cwt{font-size:1.05rem;} }
+
   /* ---------- Header row ---------- */
   header.site-nav{background:var(--forest); border-bottom:0; color:var(--ivory);}
   header.site-nav .nav-inner{padding-top:0; padding-bottom:0; min-height:var(--hdr-h); max-width:1320px;}
@@ -2458,6 +2475,19 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     .door .h-ctas .btn{flex:1 1 auto; text-align:center;}
   }
 
+  .door h2 a{color:inherit;} .door h2 a:hover{text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px;}
+  /* The Foundation's front page */
+  .fd-hero > .wrap{display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:56px; align-items:center;}
+  .fd-mark{margin:0 0 18px -5px;}
+  .fd-hero h1{text-transform:uppercase; letter-spacing:.02em; line-height:1; font-size:clamp(2.1rem, 4.4vw, 3.6rem);} .fd-hero h1 span{display:block; color:var(--gold); font-size:.62em; letter-spacing:.2em; margin-top:8px;}
+  .fd-hero .fd-motto{font:italic 500 1.35rem/1.35 'Alegreya',serif; color:var(--gold);}
+  .fd-hero .df-photo{height:clamp(230px, 28vw, 360px); margin:0;} .fd-hero .df-photo h2{position:absolute; z-index:1; inset-inline:20px; bottom:18px; color:var(--ivory); font-size:clamp(1.7rem, 2.7vw, 2.4rem); line-height:1.05;}
+  .prog-grid.three{grid-template-columns:repeat(3, minmax(0, 1fr));}
+  .fd-two{display:grid; grid-template-columns:1fr 1fr; gap:36px;} .fd-two > div{border-top:4px solid #142923; padding-top:18px;} .fd-two > div + div{border-color:#202C39;}
+  .fd-two h3{font-size:1.4rem;} .fd-two p{margin:10px 0 14px;}
+  @media(max-width:900px){ .fd-hero > .wrap{grid-template-columns:minmax(0, 1fr); gap:28px;} .prog-grid.three{grid-template-columns:minmax(0, 1fr);} }
+  @media(max-width:620px){ .fd-two{grid-template-columns:minmax(0, 1fr);} }
+
   .prog-section{background:#efe8d9; padding:84px 0;}
   .prog-grid{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0; border-radius:8px; overflow:hidden; background:var(--ivory);}
   .prog{display:flex; flex-direction:column; text-align:left;}
@@ -2469,7 +2499,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .prog .go{margin-top:auto; font-weight:600; color:var(--terracotta); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px;}
   .prog:hover .go{text-decoration-thickness:2px;}
   .pat-rights{--pat:var(--pat-rights);} .pat-peace{--pat:var(--pat-peace);} .pat-culture{--pat:var(--pat-culture);} .pat-voice{--pat:var(--pat-voice);}
-  @media(max-width:1000px){ .prog-grid{grid-template-columns:1fr 1fr;} .prog:nth-child(3){border-left:0;} .prog:nth-child(n+3){border-top:1px solid #e2d8c2;} }
+  @media(max-width:1000px){ .prog-grid:not(.three){grid-template-columns:1fr 1fr;} .prog-grid:not(.three) .prog:nth-child(3){border-left:0;} .prog-grid:not(.three) .prog:nth-child(n+3){border-top:1px solid #e2d8c2;} }
   @media(max-width:620px){
     .prog-grid{grid-template-columns:minmax(0, 1fr);}
     .prog{flex-direction:row; border-left:0 !important;} .prog + .prog{border-top:1px solid #e2d8c2;}
@@ -2594,6 +2624,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .foot-top{display:flex; align-items:center; gap:24px; padding-bottom:40px; margin-bottom:44px; border-bottom:1px solid rgba(215,177,109,.35);}
   .foot-top img{width:84px; height:84px;}
   .foot-top .ft-dom{font:600 1.15rem 'Alegreya',serif;} .foot-top h2{color:var(--ivory); font-size:clamp(1.5rem, 3.4vw, 2.5rem); text-transform:uppercase;} .foot-top h2 span{color:var(--gold);} .foot-top .ft-motto{font:italic 500 1.2rem 'Alegreya',serif; color:var(--gold);}
+  .footer-col h3 a.nav-link{display:inline; padding:0; font:inherit; color:inherit;}
   .footer-col h3{font-family:'Alegreya',serif; letter-spacing:0; text-transform:none; font-size:1.15rem; color:var(--gold);}
   .footer-col a{color:#e4e8e3;} .footer-col a:hover{color:var(--gold); text-decoration:underline;}
   .footer-brand p{max-width:36ch; color:#c5cfc8;}
@@ -2724,12 +2755,18 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 </div>
 <div class="net-pill" id="netPill" role="status" aria-live="polite"><svg class="pen-loader sm" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><path class="pl-line" d="M6 25 C16 19 26 31 38 24 L44 24"/><path class="pl-line" d="M76 24 L82 24 C94 17 104 31 114 25"/><polyline class="pl-stitch" pathLength="100" points="44,24 50,16 56,30 62,16 68,30 76,24"/><g class="pl-pen"><g transform="rotate(35)"><path class="pl-nib" d="M0 0 L-2.4 -7 Q0 -8.4 2.4 -7 Z"/><rect class="pl-body" x="-2.7" y="-26" width="5.4" height="19" rx="1.8"/><rect class="pl-band" x="-2.7" y="-11" width="5.4" height="2"/></g></g></svg><span class="np-text"></span></div>
 <a class="skip-link" href="#main" id="skipLink">Skip to the content</a>
+<!-- canwetalkvoice.com holds two places: Can We Talk? (Alpha's books and writing) and The Misfit Voice Foundation.
+     This strip says which one a page belongs to and leads to the other. paintSection() sets body[data-place]. -->
+<nav class="places" aria-label="Two places on canwetalkvoice.com">
+  <a href="#books-catalog" class="nav-link" data-view="books-catalog" data-place="cwt"><b data-no-i18n>Can We Talk?</b> <span>Books and writing</span></a>
+  <a href="#foundation" class="nav-link" data-view="foundation" data-place="foundation"><b class="pl-long" data-no-i18n>The Misfit Voice Foundation</b><b class="pl-short">The Foundation</b> <span>Human rights, peace and culture</span></a>
+</nav>
 <header class="site-nav">
   <div class="net-bar" id="netBar" aria-hidden="true"></div>
   <div class="nav-inner">
     <div class="nav-left">
       <button class="icon-btn nav-ctrl" id="navBack" aria-label="Go back" title="Back" style="display:none;">&#8592;</button>
-      <a href="#home" class="brand nav-link" data-view="home" aria-label="The Misfit Voice Foundation, home page"><img src="art/logo-v1.svg" alt="" width="40" height="40"><span class="b-name" data-no-i18n><span class="b-org">The Misfit Voice Foundation</span><small class="dom">canwetalk<b>voice</b>.com</small></span></a>
+      <a href="#home" class="brand nav-link" data-view="home" aria-label="canwetalkvoice.com, home page"><img src="art/logo-v1.svg" alt="" width="40" height="40"><span class="b-name" data-no-i18n><span class="b-org">The Misfit Voice Foundation</span><span class="b-org b-cwt">Can We Talk?</span><small class="dom">canwetalk<b>voice</b>.com</small></span></a>
     </div>
     <div class="nav-right">
       <button class="icon-btn" id="searchBtn" aria-label="Search the site" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><span class="sb-txt">Search</span></button>
@@ -2753,7 +2790,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     </div>
     <button type="button" class="mm-search" data-open-search><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg> Search books, essays, news, help…</button>
     <a href="#home" class="nav-link" data-view="home">Home</a>
-    <details><summary>About Us</summary><a href="#about" class="nav-link" data-view="about">Overview</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-story">Our story</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-mission">Vision, mission and values</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-founder">Founder and Director</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-team">Team and partners</a></details>
+    <details><summary>About Us</summary><a href="#foundation" class="nav-link" data-view="foundation">The Foundation</a><a href="#about" class="nav-link" data-view="about">Overview</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-story">Our story</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-mission">Vision, mission and values</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-founder">Founder and Director</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-team">Team and partners</a></details>
     <details><summary>The Misfit Voice</summary><a href="#essays" class="nav-link" data-view="essays" data-section="all">All articles</a><a href="#essays" class="nav-link" data-view="essays" data-section="Mr. President, Can We Talk?">Mr. President, Can We Talk?</a><a href="#essays" class="nav-link" data-view="essays" data-section="Editorials and opinion">Editorials and opinion</a><a href="#essays" class="nav-link" data-view="essays" data-section="Investigative reports">Investigative reports</a><a href="#essays" class="nav-link" data-view="essays" data-section="Political and social commentary">Political and social commentary</a><a href="#essays" class="nav-link" data-view="essays" data-section="Satire and creative writing">Satire and creative writing</a><a href="#essays" class="nav-link" data-view="essays" data-section="International affairs">International affairs</a><a href="#audio" class="nav-link" data-view="audio">Audio editorials</a><a href="#videos" class="nav-link" data-view="videos">Video presentations</a></details>
     <details><summary>Books &amp; Publications</summary><a href="#books-catalog" class="nav-link" data-view="books-catalog">The bookshelf</a><a href="#book-mrp" class="nav-link" data-view="book-mrp">Mr. President, Can We Talk?</a><a href="#book-mono" class="nav-link" data-view="book-mono">Monopoly of Happiness</a><a href="#audio" class="nav-link" data-view="audio">Audiobooks</a><a href="#bookclub" class="nav-link" data-view="bookclub">AJ Book Club</a></details>
     <a href="#human-rights" class="nav-link" data-view="human-rights">Human Rights &amp; Advocacy</a>
@@ -2783,7 +2820,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <nav class="mainnav" aria-label="Main sections">
   <ul>
     <li data-views="home"><a href="#home" class="nav-link" data-view="home">Home</a></li>
-    <li data-views="about"><a href="#about" class="nav-link" data-view="about">About Us</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in About Us"></button><ul class="dd"><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-story">Our story</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-mission">Vision, mission and values</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-founder">Founder and Director</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-team">Team and partners</a></li></ul></li>
+    <li data-views="foundation about"><a href="#about" class="nav-link" data-view="about">About Us</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in About Us"></button><ul class="dd"><li><a href="#foundation" class="nav-link" data-view="foundation">The Foundation</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-story">Our story</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-mission">Vision, mission and values</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-founder">Founder and Director</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-team">Team and partners</a></li></ul></li>
     <li data-views="essays reader"><a href="#essays" class="nav-link" data-view="essays">The Misfit Voice</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in The Misfit Voice"></button><ul class="dd"><li><a href="#essays" class="nav-link" data-view="essays" data-section="all">All articles</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="Mr. President, Can We Talk?">Mr. President, Can We Talk?</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="Editorials and opinion">Editorials and opinion</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="Investigative reports">Investigative reports</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="Political and social commentary">Political and social commentary</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="Satire and creative writing">Satire and creative writing</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="International affairs">International affairs</a></li><li><a href="#audio" class="nav-link" data-view="audio">Audio editorials</a></li><li><a href="#videos" class="nav-link" data-view="videos">Video presentations</a></li></ul></li>
     <li data-views="books-catalog book-mrp book-mono book-generic bookclub"><a href="#books-catalog" class="nav-link" data-view="books-catalog">Books &amp; Publications</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in Books &amp; Publications"></button><ul class="dd"><li><a href="#books-catalog" class="nav-link" data-view="books-catalog">The bookshelf</a></li><li><a href="#book-mrp" class="nav-link" data-view="book-mrp">Mr. President, Can We Talk?</a></li><li><a href="#book-mono" class="nav-link" data-view="book-mono">Monopoly of Happiness</a></li><li><a href="#audio" class="nav-link" data-view="audio">Audiobooks</a></li><li><a href="#bookclub" class="nav-link" data-view="bookclub">AJ Book Club</a></li></ul></li>
     <li data-views="human-rights"><a href="#human-rights" class="nav-link" data-view="human-rights">Human Rights &amp; Advocacy</a></li>
@@ -2800,9 +2837,12 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 
 <nav class="tabbar" id="tabbar" aria-label="Main sections">
   <button type="button" data-tab-view="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button type="button" data-tab-view="books-catalog"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Books</button>
-  <button type="button" data-tab-view="essays"><svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h6"/></svg>Essays</button>
-  <button type="button" data-tab-view="audio"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>Listen</button>
+  <button type="button" data-tab-view="books-catalog" data-in="cwt"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg>Books</button>
+  <button type="button" data-tab-view="essays" data-in="cwt"><svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h6"/></svg>Essays</button>
+  <button type="button" data-tab-view="audio" data-in="cwt"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>Listen</button>
+  <button type="button" data-tab-view="foundation" data-in="foundation"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Our work</button>
+  <button type="button" data-tab-view="events" data-in="foundation"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1.500"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Events</button>
+  <button type="button" data-tab-view="support" data-in="foundation"><svg viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg>Support Us</button>
   <button type="button" data-tab-menu><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button>
 </nav>
 
@@ -2812,12 +2852,12 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   <!-- Two doors, before anything else: the books, and the Foundation. -->
   <nav class="door-plates" aria-label="Start here">
     <a href="#books-catalog" class="nav-link" data-view="books-catalog">Buy a book</a>
-    <a href="#about" class="nav-link" data-view="about">About the Foundation</a>
+    <a href="#foundation" class="nav-link" data-view="foundation">The Foundation</a>
   </nav>
   <div class="doors">
     <div class="wrap">
       <section class="door door-books on-dark" aria-labelledby="doorBooks">
-        <h2 id="doorBooks">Books and publications</h2>
+        <h2 id="doorBooks"><a href="#books-catalog" class="nav-link" data-view="books-catalog">Books and publications</a></h2>
         <!-- The two books as they are today, so covers and Buy buttons are there at once; renderHomeBooks() keeps them current. -->
         <div class="hb-shelf" id="homeShelf">
           <article class="hb">
@@ -2835,11 +2875,11 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <div class="h-ctas"><a href="#books-catalog" class="btn btn-ghost nav-link" data-view="books-catalog">Explore Our Publications</a></div>
       </section>
       <section class="door door-found" aria-labelledby="doorFound">
-        <h2 id="doorFound">The Foundation</h2>
+        <h2 id="doorFound"><a href="#foundation" class="nav-link" data-view="foundation">The Foundation</a></h2>
         <div class="df-photo"><img src="art/together-960-v1.webp" srcset="art/together-480-v1.webp 480w, art/together-960-v1.webp 960w" sizes="(max-width: 900px) 92vw, 460px" width="960" height="504" alt="Guests talking and laughing together at the book launch in Nairobi"><h3>A Voice Beyond Borders</h3></div>
         <p>The Misfit Voice Foundation is an independent initiative committed to advancing human dignity, equality, social justice, peacebuilding, literature, cultural understanding and meaningful dialogue across societies.</p>
         <div class="h-ctas">
-          <a href="#home" class="btn btn-dark nav-link" data-view="home" data-anchor="our-work">Discover Our Work</a>
+          <a href="#foundation" class="btn btn-dark nav-link" data-view="foundation">Discover Our Work</a>
           <a href="#support" class="btn btn-outline-dark nav-link" data-view="support">Get Involved</a>
           <a href="#about" class="text-link nav-link" data-view="about" data-anchor="about-story">Our story</a>
         </div>
@@ -3349,6 +3389,37 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <a href="#contact" class="text-link nav-link" data-view="contact" data-reason="Partnership or sponsorship">Talk to us about working together</a>
         <p style="margin-top:22px;">The Foundation is independent. It is not affiliated with any political party.</p>
       </div>
+  </div></section>
+</div>
+
+<!-- ============ THE FOUNDATION: its own front page (canwetalkvoice.com/foundation) ============ -->
+<div class="view" id="view-foundation">
+  <section class="page-hero fd-hero"><div class="wrap">
+    <div>
+      <img class="fd-mark" src="art/logo-v1.svg" alt="" width="72" height="72">
+      <h1 data-no-i18n>The Misfit Voice <span>Foundation</span></h1>
+      <p class="fd-motto">One Humanity. Many Voices. A Shared Future.</p>
+      <p>The Misfit Voice Foundation is an independent initiative committed to advancing human dignity, equality, social justice, peacebuilding, literature, cultural understanding and meaningful dialogue across societies.</p>
+      <div class="h-ctas"><a href="#support" class="btn btn-primary nav-link" data-view="support">Get Involved</a><a href="#about" class="btn btn-ghost nav-link" data-view="about">About the Foundation</a></div>
+    </div>
+    <div class="df-photo"><img src="art/together-960-v1.webp" srcset="art/together-480-v1.webp 480w, art/together-960-v1.webp 960w" sizes="(max-width: 900px) 92vw, 520px" width="960" height="504" alt="Guests talking and laughing together at the book launch in Nairobi" loading="lazy"><h2>A Voice Beyond Borders</h2></div>
+  </div></section>
+  <section class="prog-section"><div class="wrap">
+    <div class="section-head"><h2>Our work</h2><p>Through independent thought, advocacy, publications and international engagement, we seek to amplify voices, challenge injustice, encourage accountability and contribute to a more inclusive and peaceful world.</p></div>
+    <div class="prog-grid three">
+      <a class="prog pat-rights nav-link" href="#human-rights" data-view="human-rights"><span class="p-in"><h3>Human Rights and Advocacy</h3><p>Dignity, equality and accountability, argued for in public.</p><span class="go">Read about our advocacy</span></span></a>
+      <a class="prog pat-peace nav-link" href="#peacebuilding" data-view="peacebuilding"><span class="p-in"><h3>Peacebuilding</h3><p>Preventing conflict, and helping people live together after it.</p><span class="go">See our peace work</span></span></a>
+      <a class="prog pat-culture nav-link" href="#arts-culture" data-view="arts-culture"><span class="p-in"><h3>Arts and Culture</h3><p>Stories, languages, food and memory, kept alive and shared.</p><span class="go">Explore arts and culture</span></span></a>
+    </div>
+  </div></section>
+  <section class="pad"><div class="wrap two-col">
+    <h2>One website, two places</h2>
+    <div class="fd-two">
+      <div><h3 data-no-i18n>The Misfit Voice Foundation</h3><p>The institution. It works for human rights, peace and culture, and brings people together at international events.</p>
+        <a href="#events" class="text-link nav-link" data-view="events">International Events</a></div>
+      <div><h3 data-no-i18n>Can We Talk?</h3><p>Alpha Amadu Jalloh's own books, essays, audiobooks and Book Club. Buying a book is an order for the book, not a donation to the Foundation.</p>
+        <a href="#books-catalog" class="text-link nav-link" data-view="books-catalog">See his books</a></div>
+    </div>
   </div></section>
 </div>
 
@@ -4752,7 +4823,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <div id="footerSocialLinks" style="display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:16px; font-size:0.95rem;"></div>
       </div>
       <div class="footer-col">
-        <h3>The Foundation</h3>
+        <h3><a href="#foundation" class="nav-link" data-view="foundation">The Foundation</a></h3>
         <a href="#about" class="nav-link" data-view="about">About Us</a>
         <a href="#human-rights" class="nav-link" data-view="human-rights">Human Rights &amp; Advocacy</a>
         <a href="#peacebuilding" class="nav-link" data-view="peacebuilding">Peacebuilding</a>
@@ -4760,7 +4831,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <a href="#events" class="nav-link" data-view="events">International Events</a>
       </div>
       <div class="footer-col">
-        <h3>Read and listen</h3>
+        <h3 data-no-i18n>Can We Talk?</h3>
         <a href="#essays" class="nav-link" data-view="essays">The Misfit Voice</a>
         <a href="#books-catalog" class="nav-link" data-view="books-catalog">Books &amp; Publications</a>
         <a href="#audio" class="nav-link" data-view="audio">Listen</a>
@@ -4900,7 +4971,12 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <script data-main>
   // GitHub Pages sends unknown addresses to this same page. A book or article opens; anything else goes home with a word.
   const LOST = location.protocol !== 'file:' && !/^\/(index\.html|app\.html)?$/.test(location.pathname);
-  if(LOST){ const m = location.pathname.match(/^\/(book|essay)\/([0-9a-f-]{36})/i); history.replaceState(null, '', m ? `/#${m[1]}-${m[2]}` : '/'); if(!m) addEventListener('load', () => showAdminToast('That page is not here. This is the home page.')); }
+  if(LOST){ const m = location.pathname.match(/^\/(book|essay)\/([0-9a-f-]{36})/i), own = /^\/foundation\/?$/i.test(location.pathname); history.replaceState(null, '', m ? `/#${m[1]}-${m[2]}` : own ? '/#foundation' : '/'); if(!m && !own) addEventListener('load', () => showAdminToast('That page is not here. This is the home page.')); }
+
+  // Which of the two places a page belongs to. Contact, the legal pages and search results stay in the place you came from.
+  const PLACE = { home:'', admin:'', foundation:'foundation', about:'foundation', 'human-rights':'foundation', peacebuilding:'foundation', 'arts-culture':'foundation',
+    events:'foundation', media:'foundation', gallery:'foundation', videos:'foundation', speaking:'foundation', support:'foundation',
+    contact:null, privacy:null, terms:null };
 
   // State for the Foundation pages (their code is at the end of this script).
   const FIRST_EVENT = { id: null, title: 'New York literary and cultural programme', starts_on: '2027-05-22', city: 'New York', country: 'United States',
@@ -5104,7 +5180,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     if(back) back.style.display = currentViewName === 'home' ? 'none' : '';
     document.body.classList.toggle('in-reader', currentViewName === 'reader');
     if(currentViewName !== 'reader' && typeof setReadAlong === 'function' && readAlong) setReadAlong(false);
-    const tabFor = { 'books-catalog':'books-catalog', 'book-mrp':'books-catalog', 'book-mono':'books-catalog', 'book-generic':'books-catalog',
+    const tabFor = { foundation:'foundation', about:'foundation', 'human-rights':'foundation', peacebuilding:'foundation', 'arts-culture':'foundation', events:'events', speaking:'events', support:'support', 'books-catalog':'books-catalog', 'book-mrp':'books-catalog', 'book-mono':'books-catalog', 'book-generic':'books-catalog',
       essays:'essays', 'essay-detail':'essays', audio:'audio', home:'home' };
     const activeTab = tabFor[currentViewName] || '';
     document.querySelectorAll('#tabbar [data-tab-view]').forEach(b => {
@@ -12479,6 +12555,10 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
   // Marks the open section, on every change of page.
   function paintSection(name){
     document.body.dataset.view = name;
+    const place = name in PLACE ? PLACE[name] ?? (document.body.dataset.place || 'foundation') : 'cwt';
+    document.body.dataset.place = place;
+    document.querySelectorAll('.places a').forEach(a => { if(a.dataset.place === place) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    queueMicrotask(paintTitle);
     document.querySelectorAll('.mainnav > ul > li').forEach(li => {
       const on = li.dataset.views.split(' ').includes(name);
       li.classList.toggle('active', on);
@@ -12486,6 +12566,14 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       if(on) a.setAttribute('aria-current', a.dataset.view === name ? 'page' : 'true'); else a.removeAttribute('aria-current');
     });
   }
+
+  // The browser tab, history and screen readers name the page that is open.
+  const SITE_TITLE = document.title;
+  function paintTitle(){
+    const h = document.querySelector('.view.active:not(#view-home):not(#view-reader) h1')?.textContent.replace(/\s+/g, ' ').trim();
+    document.title = h ? `${h} | canwetalkvoice.com` : SITE_TITLE;
+  }
+  window.addEventListener('cwt:lang', () => setTimeout(paintTitle, 50));
 
   // One visit per page opened. Only the page's name is sent. Staff and automated tests are not counted.
   function countVisit(name){

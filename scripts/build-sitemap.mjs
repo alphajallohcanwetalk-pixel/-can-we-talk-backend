@@ -11,6 +11,7 @@ const OUT = process.env.OUT_DIR || 'dist';
 const today = new Date().toISOString().slice(0, 10);
 const pages = [
   { loc: `${SITE}/`, priority: '1.0', changefreq: 'weekly' },
+  { loc: `${SITE}/foundation`, priority: '0.9', changefreq: 'weekly' },
   { loc: `${SITE}/privacy.html`, priority: '0.3', changefreq: 'yearly' },
   { loc: `${SITE}/account-deletion.html`, priority: '0.2', changefreq: 'yearly' },
 ];

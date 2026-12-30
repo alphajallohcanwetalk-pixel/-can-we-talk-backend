@@ -6,6 +6,7 @@ import { t } from './i18n.js';
 let resend = null;
 const mail = () => (resend ||= new Resend(process.env.RESEND_API_KEY));
 const FROM = fromAddress();
+const SHOP = fromAddress('cwt');   // books, essays and the Book Club write as Can We Talk?, everything else as the Foundation
 
 // Resend reports a refused email in its answer instead of throwing. Throw, so callers notice.
 async function send(message) {
@@ -35,22 +36,23 @@ const SITE = new URL(process.env.FRONTEND_APP_URL || 'https://canwetalkvoice.com
 
 // Readers' emails are written in their language (lang: the profile's language, 'en' by default):
 // every sentence goes through t(), from the same dictionaries as the site (backend/i18n).
-const wrapper = (bodyHtml, lang = 'en') => `
+// place: 'cwt' for Can We Talk? (midnight blue), otherwise the Foundation (forest green), as on the site.
+const wrapper = (bodyHtml, lang = 'en', place = '') => (place === 'cwt' ? (html) => html.replaceAll('#142923', '#202C39') : (html) => html)(`
   <div lang="${esc(lang)}" dir="${RTL.has(lang) ? 'rtl' : 'ltr'}" style="font-family: Georgia, serif; background:#F8F4EB; padding:40px 20px;">
     <div style="max-width:520px; margin:0 auto; background:#ffffff; border-radius:8px; overflow:hidden; border:1px solid #e5e2d8;">
       <div style="background:#142923; padding:20px 32px; border-bottom:4px solid #D7B16D; color:#F8F4EB;">
-        <div style="font-size:19px;">The Misfit Voice Foundation</div>
+        <div style="font-size:19px;">${place === 'cwt' ? 'Can We Talk?' : 'The Misfit Voice Foundation'}</div>
         <div style="font-size:13px; color:#D7B16D;">canwetalkvoice.com</div>
       </div>
       <div style="padding:36px 32px;">
         ${bodyHtml}
       </div>
       <div style="padding:20px 32px; background:#f0ede3; font-size:12px; color:#777; text-align:center;">
-        The Misfit Voice Foundation, canwetalkvoice.com<br>One Humanity. Many Voices. A Shared Future.
+        ${place === 'cwt' ? 'Can We Talk?, canwetalkvoice.com<br>Books and writing by Alpha Amadu Jalloh' : 'The Misfit Voice Foundation, canwetalkvoice.com<br>One Humanity. Many Voices. A Shared Future.'}
       </div>
     </div>
   </div>
-`;
+`);
 
 export function welcomeEmail(lang, name) {
   const html = wrapper(`
@@ -84,7 +86,7 @@ export function orderEmail(lang, order) {
         ? t(lang, 'Your eBook is ready. Sign in and open your account to read it.')
         : t(lang, "Your order will ship within 2 business days. We'll email tracking details once it's on its way."))}
     </p>
-  `, lang);
+  `, lang, 'cwt');
   return { subject: t(lang, 'Order confirmed: #{number}', { number: no }), html };
 }
 
@@ -95,7 +97,7 @@ export function orderSentEmail(lang, order, tracking) {
     <p style="color:#777; margin:0 0 20px; font-size:14px;">${esc(t(lang, 'Order #{number}', { number: no }))}</p>
     ${tracking ? `<p style="color:#444; line-height:1.6;">${esc(t(lang, 'Tracking details'))}: ${esc(tracking)}</p>` : ''}
     <p style="color:#444; line-height:1.6;">${esc(t(lang, 'If it has not reached you within four weeks, reply to this email and we will look into it.'))}</p>
-  `, lang);
+  `, lang, 'cwt');
   return { subject: `${t(lang, 'Your order is on its way')}: #${no}`, html };
 }
 
@@ -107,7 +109,7 @@ export function newEssayEmail(lang, essay, token) {
     <p style="color:#444; line-height:1.6;">${esc(essay.excerpt)}</p>
     <a href="${esc(SITE)}/essay/${esc(essay.id)}" style="display:inline-block; margin-top:18px; background:#142923; color:#fff; padding:12px 22px; border-radius:4px; text-decoration:none; font-size:14px;">${esc(t(lang, 'Read on the site'))}</a>
     ${leave ? `<p style="color:#777; font-size:12px; margin:26px 0 0;"><a href="${leave}" style="color:#777;">${esc(t(lang, 'Stop these emails'))}</a></p>` : ''}
-  `, lang);
+  `, lang, 'cwt');
   // Mail apps show their own "unsubscribe" button from these two headers.
   return { subject: t(lang, 'New essay: {title}', { title: essay.title }), html, ...(leave ? { headers: { 'List-Unsubscribe': `<${leave}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}) };
 }
@@ -118,7 +120,7 @@ export function bookClubWelcomeEmail(lang, name, plan) {
     <p style="color:#444; line-height:1.6;">
       ${esc(t(lang, 'Hi {name}, your {plan} membership is active. You can read books online as they are added, and every new essay will come to your inbox.', { name: plainFirst(name) || 'there', plan: t(lang, String(plan)) }))}
     </p>
-  `, lang);
+  `, lang, 'cwt');
   return { subject: t(lang, 'Welcome to the AJ Book Club'), html };
 }
 
@@ -136,7 +138,7 @@ export function newsletterConfirmEmail(lang, name, token) {
     <p style="color:#777; font-size:12px; margin-top:22px; line-height:1.6;">
       ${esc(t(lang, 'If this was not you, ignore this message. Nothing will be sent to you unless you confirm.'))}
     </p>
-  `, lang);
+  `, lang, 'cwt');
   return { subject: t(lang, 'Confirm your email'), html };
 }
 
@@ -145,11 +147,11 @@ export async function sendWelcomeEmail(toEmail, name, lang = 'en') {
 }
 
 export async function sendOrderConfirmationEmail(toEmail, order, lang = 'en') {
-  return send({ from: FROM, replyTo: MAILBOX.books, to: toEmail, ...orderEmail(lang, order) });
+  return send({ from: SHOP, replyTo: MAILBOX.books, to: toEmail, ...orderEmail(lang, order) });
 }
 
 export async function sendOrderSentEmail(toEmail, order, tracking, lang = 'en') {
-  return send({ from: FROM, replyTo: MAILBOX.books, to: toEmail, ...orderSentEmail(lang, order, tracking) });
+  return send({ from: SHOP, replyTo: MAILBOX.books, to: toEmail, ...orderSentEmail(lang, order, tracking) });
 }
 
 // A paid order, to the people who pack it: what to send, to whom and where.
@@ -161,9 +163,9 @@ export async function sendOrderToTeam(order) {
     <p style="color:#444; line-height:1.6;"><strong>Send to</strong><br>${esc(order.customer_name)}<br><span style="white-space:pre-line;">${esc(order.shipping_address)}</span></p>
     <p style="color:#444; line-height:1.6;">Phone: ${esc(order.customer_phone)}<br>Email: ${esc(order.profiles?.email || 'not known')}</p>
     <p style="color:#777; font-size:13px; line-height:1.6;">When the parcel has left, open the dashboard, Overview, Orders, and press Mark as sent. The buyer is then told by email.</p>
-  `);
+  `, 'en', 'cwt');
   return send({
-    from: FROM, to: [...new Set([MAILBOX.books, MAILBOX.author])], replyTo: order.profiles?.email || undefined,
+    from: SHOP, to: [...new Set([MAILBOX.books, MAILBOX.author])], replyTo: order.profiles?.email || undefined,
     subject: `New order #${order.id.slice(0, 8)}: ${String(order.customer_name || '').replace(/\s+/g, ' ').slice(0, 60)}`, html
   });
 }
@@ -171,7 +173,7 @@ export async function sendOrderToTeam(order) {
 // One email per person: a shared "to" list shows every member's address to all the others (and
 // Resend refuses more than 50). Resend takes 100 emails per batch.
 export async function sendNewEssayAlert(toEmails, essay, lang = 'en') {
-  const email = { from: FROM, replyTo: MAILBOX.general, ...newEssayEmail(lang, essay) };
+  const email = { from: SHOP, replyTo: MAILBOX.general, ...newEssayEmail(lang, essay) };
   for (let i = 0; i < toEmails.length; i += 100) {
     await send(toEmails.slice(i, i + 100).map((to) => ({ ...email, to })));
   }
@@ -180,16 +182,16 @@ export async function sendNewEssayAlert(toEmails, essay, lang = 'en') {
 // The same article to newsletter readers, each with their own link to leave: people = [{ email, token }].
 export async function sendEssayToNewsletter(people, essay) {
   for (let i = 0; i < people.length; i += 100) {
-    await send(people.slice(i, i + 100).map((p) => ({ from: FROM, replyTo: MAILBOX.general, to: p.email, ...newEssayEmail('en', essay, p.token) })));
+    await send(people.slice(i, i + 100).map((p) => ({ from: SHOP, replyTo: MAILBOX.general, to: p.email, ...newEssayEmail('en', essay, p.token) })));
   }
 }
 
 export async function sendBookClubWelcomeEmail(toEmail, name, plan, lang = 'en') {
-  return send({ from: FROM, replyTo: MAILBOX.books, to: toEmail, ...bookClubWelcomeEmail(lang, name, plan) });
+  return send({ from: SHOP, replyTo: MAILBOX.books, to: toEmail, ...bookClubWelcomeEmail(lang, name, plan) });
 }
 
 export async function sendNewsletterConfirmation(toEmail, name, token, lang = 'en') {
-  return send({ from: FROM, replyTo: MAILBOX.general, to: toEmail, ...newsletterConfirmEmail(lang, name, token) });
+  return send({ from: SHOP, replyTo: MAILBOX.general, to: toEmail, ...newsletterConfirmEmail(lang, name, token) });
 }
 
 // A message from the Contact page, to Alpha. Replying in the email app goes straight to the sender.

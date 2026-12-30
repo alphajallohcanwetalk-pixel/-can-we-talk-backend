@@ -83,7 +83,7 @@ function page(book) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(image)}">
 <meta property="og:url" content="${esc(here)}">
-<meta property="og:site_name" content="The Misfit Voice Foundation">
+<meta property="og:site_name" content="Can We Talk? canwetalkvoice.com">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
@@ -143,7 +143,7 @@ function essayPage(essay) {
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${esc(image)}">
 <meta property="og:url" content="${esc(here)}">
-<meta property="og:site_name" content="The Misfit Voice Foundation">
+<meta property="og:site_name" content="Can We Talk? canwetalkvoice.com">
 <meta property="article:author" content="Alpha Amadu Jalloh">
 
 <meta name="twitter:card" content="summary_large_image">
@@ -186,6 +186,45 @@ async function write(what, kind, make) {
   for (const row of rows) await fs.writeFile(path.join(dir, `${row.id}.html`), make(row), 'utf8');
   console.log(`${kind} share pages written: ${rows.length}`);
 }
+
+// The Foundation's own address, canwetalkvoice.com/foundation, with its own title and picture when shared.
+function foundationPage() {
+  const title = 'The Misfit Voice Foundation', target = `${SITE}/#foundation`, here = `${SITE}/foundation`, image = `${SITE}/icons/share-1200x630-v1.jpg`;
+  const description = 'An independent initiative for human dignity, equality, social justice, peacebuilding, literature and cultural understanding. One Humanity. Many Voices. A Shared Future.';
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${here}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="${image}">
+<meta property="og:url" content="${here}">
+<meta property="og:site_name" content="${title}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: title, slogan: 'One Humanity. Many Voices. A Shared Future.', description, url: here, logo: `${SITE}/icons/icon-512-v3.png`, founder: { '@type': 'Person', name: 'Alpha Amadu Jalloh' }, email: 'info@canwetalkvoice.com' }, null, 2)}
+</script>
+<meta http-equiv="refresh" content="0; url=${target}">
+<script>location.replace(${JSON.stringify(target)});</script>
+${LOOK}
+</head>
+<body>
+  <div>
+    ${LOGO}
+    <h1>${title}</h1>
+    <p>One Humanity. Many Voices. A Shared Future. <a href="${target}">Continue</a> if nothing happens.</p>
+  </div>
+</body>
+</html>
+`;
+}
+await fs.mkdir(OUT, { recursive: true });
+await fs.writeFile(path.join(OUT, 'foundation.html'), foundationPage(), 'utf8');
 
 await write('books', 'book', page);
 await write('essays', 'essay', essayPage);

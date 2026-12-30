@@ -11,7 +11,9 @@ export const MAILBOX = {
 
 // The sender for the site's emails. EMAIL_FROM on Render used questions@, which has no mailbox, so
 // replies bounced; that address is swapped for info@ (same domain, so Resend still accepts it).
-export function fromAddress() {
+// place 'cwt': the same address under the name Can We Talk? (book orders, essays, the Book Club).
+export function fromAddress(place) {
+  if (place === 'cwt') return fromAddress().replace(/^[^<]*</, '"Can We Talk?" <');
   const raw = (process.env.EMAIL_FROM || '').trim();
   if (!raw) return `The Misfit Voice Foundation <${MAILBOX.general}>`;
   // The name set on Render before the Foundation existed is brought up to date too.
