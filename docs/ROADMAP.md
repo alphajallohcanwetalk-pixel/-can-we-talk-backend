@@ -3,13 +3,11 @@
 What is next, what is waiting on someone, and ideas for later. Tick items off (or remove them) as they are done, and add new ones. Detail lives in the linked notes.
 Back to the [BRAIN](BRAIN.md) · [LOG](LOG.md)
 
-## Going live with the Foundation design (branch redesign/foundation)
-- [ ] Alpha approves the home page, the dashboard and the wording (review sheet: Desktop/can-we-talk-review).
-- [ ] Alpha confirms: which email is shown first on Contact, the New York programme details, and the text about his story on About Us.
-- [ ] Translate the 390 new English phrases into the 27 other languages (`node scripts/i18n-coverage.mjs`). Until then those phrases show in English.
-- [ ] Back up the database, then apply backend/migrations/018_foundation.sql, then merge into main (merging publishes the site and the API).
-- [ ] After: open the site, publish a draft, register for the event with a test address, check the email arrives, watch the PageSpeed run.
-- [ ] A private preview address needs Vercel: its account owner must turn on two step sign in first.
+## The Foundation site (live since 30 December 2026)
+- [x] Approved by Alpha, translated into 24 languages, database backed up, migration 018 applied, published.
+- [ ] Alpha signs in to the dashboard, publishes one draft, and registers once for the New York event to see that the email arrives.
+- [ ] Alpha checks the details: email shown first on Contact, the New York programme, the text about him on About Us.
+- [ ] Fula, Mende and Temne: a native speaker translates about 380 new phrases (`node scripts/i18n-coverage.mjs` lists the gaps).
 - [ ] Android app: new icon and name in a later release.
 
 ## Now and next (from the B&A owner area, 16 October 2026)
@@ -21,7 +19,7 @@ Back to the [BRAIN](BRAIN.md) · [LOG](LOG.md)
 - [x] Sideways scroll on computers (11 December 2026).
 - [ ] **Book Club members from before 11 December 2026:** compare the active subscriptions in Stripe with the table book_club_subscriptions. Add the missing rows (user_id, plan, stripe_subscription_id, status), and set book_club_active to false for anyone who already cancelled. See LOG.
 - [ ] Step 2: member chat (WhatsApp style: members, who is online, sharing thoughts). Brainstorm and design first, in all 28 languages.
-- [x] Database reachable from this laptop (18 October 2026) through the session pooler aws-1-eu-west-1.pooler.supabase.com, user postgres.ppojnjgzrolzjmtblgwf; DATABASE_URL is in backend/.env (git-ignored). Migrations can now be applied directly. The owner plans to rotate the database password: update backend/.env after.
+- [x] Database reachable from this laptop (18 October 2026) through the session pooler aws-1-eu-west-1.pooler.supabase.com, user postgres.ppojnjgzrolzjmtblgwf; the password is not in backend/.env (checked 30 December 2026), so migrations are run in the Supabase SQL editor.
 - [x] The Serv plan did not end (checked 30 December 2026): active, renews by itself on 3 March 2027. Mailboxes and DNS stay there.
 - [ ] Optional on Render: set EMAIL_FROM to "Can We Talk? <info@canwetalkvoice.com>" (the code already swaps the old questions@).
 - [x] Notifications switched on (18 October 2026): the VAPID keys are read from the private Storage file server-config/server.json (service role only) because Render had none. Owner, when rotating keys: make a new pair (npx web-push generate-vapid-keys), set all three on Render (Render always wins over the file), then delete server-config/server.json. Note: new keys mean devices must turn notifications on again.

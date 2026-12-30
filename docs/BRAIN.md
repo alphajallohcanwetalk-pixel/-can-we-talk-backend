@@ -6,7 +6,7 @@ The starting point for people and AI assistants working on this project. Read it
 Website and reading app of The Misfit Voice Foundation and its founder, Alpha Amadu Jalloh (canwetalkvoice.com) with its API on Render.
 
 ## Where it lives
-- Live: https://canwetalkvoice.com
+- Live: https://canwetalkvoice.com (foundation.canwetalkvoice.com forwards to it)
 - GitHub: https://github.com/alphajallohcanwetalk-pixel/-can-we-talk-backend (branch main)
 - Folder on the main laptop: Desktop/can-we-talk-project
 - How a change goes live: Push to main: GitHub Pages publishes the site and Render redeploys the API.

@@ -82,6 +82,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://canwetalkvoice.com/#website","url":"https://canwetalkvoice.com/","name":"canwetalkvoice.com","alternateName":["Can We Talk?","The Misfit Voice"],"publisher":{"@id":"https://canwetalkvoice.com/#foundation"}},{"@type":"Organization","@id":"https://canwetalkvoice.com/#foundation","name":"The Misfit Voice Foundation","slogan":"One Humanity. Many Voices. A Shared Future.","url":"https://canwetalkvoice.com/","logo":"https://canwetalkvoice.com/icons/icon-512-v3.png","email":"info@canwetalkvoice.com","founder":{"@id":"https://canwetalkvoice.com/#author"}},{"@type":"Person","@id":"https://canwetalkvoice.com/#author","name":"Alpha Amadu Jalloh","alternateName":"The Misfit Voice","url":"https://canwetalkvoice.com/","nationality":"Sierra Leonean","jobTitle":"Author and columnist"}]}</script>
 <link rel="icon" type="image/svg+xml" href="art/logo-v1.svg">
 <link rel="preload" as="image" href="art/banner-v1.webp" media="(min-width: 901px)">
+<link rel="preload" as="image" href="art/banner-phone-v1.webp" media="(max-width: 900px)">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#142923">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-v3.png">
@@ -2022,41 +2023,11 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 
   /* Views fade and lift slightly as they become active. */
 
-  /* Sections reveal as they scroll into range, and settle back when they leave,
-     so scrolling up is as alive as scrolling down.
-
-     The motion is deliberately restrained: a short travel, a small scale, and a
-     touch of blur clearing as it arrives. Blur is what makes an entrance read as
-     focus rather than as a slide, and it is cheap because it animates on the
-     compositor alongside opacity and transform. Nothing animates width, height,
-     top or left, so no frame costs a layout. */
-  :root{
-    --spring: linear(0, .006, .025 2.8%, .101 6.1%, .539 18.9%, .721 25.3%, .849 31.5%,
-      .937 38.1%, .968 41.8%, .991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 100%);
-    --glide: cubic-bezier(.16,.84,.44,1);
-  }
-
-  html.reveal-ready [data-reveal]{
-    opacity:0;
-    transition:opacity .62s var(--glide), transform .72s var(--spring);
-    transition-delay:var(--reveal-delay, 0ms);}
-  html.reveal-ready [data-reveal="up"]{transform:translate3d(0, 30px, 0) scale(.985);}
-  html.reveal-ready [data-reveal="fade"]{transform:scale(.99);}
-  html.reveal-ready [data-reveal="scale"]{transform:scale(.93);}
-  html.reveal-ready [data-reveal="left"]{transform:translate3d(-30px, 0, 0) scale(.99);}
-  html.reveal-ready [data-reveal="right"]{transform:translate3d(30px, 0, 0) scale(.99);}
-
-  html.reveal-ready [data-reveal].is-in{opacity:1; transform:none;}
-
-  /* Leaving is quicker and softer than arriving, so scrolling back does not
-     feel like the page is fighting you. */
-  html.reveal-ready [data-reveal].is-out{
-    transition:opacity .34s var(--glide), transform .34s var(--glide);}
-
-  html.reveal-ready [data-reveal-stagger] > *{
-    opacity:0; transform:translate3d(0, 22px, 0) scale(.985);
-    transition:opacity .55s var(--glide), transform .65s var(--spring);}
-  html.reveal-ready [data-reveal-stagger].is-in > *{opacity:1; transform:none;}
+  /* Page content is simply there when you scroll to it. Only the bookshelves and the photo
+     gallery arrive: each cover rises a little, one after another, once. */
+  html.reveal-ready [data-reveal-stagger]:not(.is-in) > *{opacity:0; transform:translate3d(0, 16px, 0);}
+  html.reveal-ready [data-reveal-stagger].is-arriving > *{
+    transition:opacity .45s cubic-bezier(.23,1,.32,1), transform .45s cubic-bezier(.23,1,.32,1);}
 
   .hero-content{will-change:transform;}
 
@@ -2124,7 +2095,6 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     *, *::before, *::after{
       animation-duration:.001ms !important; animation-iteration-count:1 !important;
       transition-duration:.001ms !important; scroll-behavior:auto !important;}
-    html.reveal-ready [data-reveal], html.reveal-ready [data-reveal-stagger] > *{opacity:1 !important; transform:none !important; filter:none !important;}
   }
 
   /* ---------- Hero install button ---------- */
@@ -2350,7 +2320,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   /* ---------- The institutional banner (home) ---------- */
   .masthead{display:none; position:relative; overflow:hidden; background:var(--forest); color:var(--ivory); text-align:center;}
   body[data-view="home"] .masthead{display:block;}
-  .mh-text{position:relative; z-index:1;}
+  .mh-text{position:relative; z-index:2;}
   .mh-domain{font:600 clamp(1.15rem, 2.3vw, 2.1rem)/1 'Alegreya',serif;}
   .masthead h1{color:var(--ivory); font-weight:700; text-transform:uppercase; font-size:clamp(1.9rem, 4.9vw, 4.7rem); line-height:1; margin-top:.36em; letter-spacing:.01em;}
   .masthead h1 span{display:flex; align-items:center; justify-content:center; gap:.7em; color:var(--gold); font-weight:600; font-size:.56em; letter-spacing:.24em; text-indent:.24em; margin-top:.28em;}
@@ -2364,10 +2334,37 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     .masthead{padding:22px 16px 0;}
     .mh-domain{display:none;}
     .masthead h1{font-size:clamp(1.75rem, 8.6vw, 3.4rem); margin-top:0;}
-    .masthead::before, .masthead::after{content:''; position:absolute; bottom:0; width:52%; height:clamp(150px, 42vw, 300px); background-repeat:no-repeat; background-size:auto 100%;}
-    .masthead::before{left:0; background-image:url('art/banner-left-v1.webp'); background-position:left bottom; -webkit-mask:linear-gradient(90deg, #000 62%, transparent); mask:linear-gradient(90deg, #000 62%, transparent);}
-    .masthead::after{right:0; background-image:url('art/banner-right-v1.webp'); background-position:right bottom; -webkit-mask:linear-gradient(270deg, #000 70%, transparent); mask:linear-gradient(270deg, #000 70%, transparent);}
-    .mh-text{padding-bottom:calc(clamp(150px, 42vw, 300px) + 12px);}
+    .masthead{--art-h:clamp(142px, 44vw, 390px);}
+    .masthead::after{content:''; position:absolute; left:0; right:0; bottom:0; height:var(--art-h); background:url('art/banner-phone-v1.webp') center/cover no-repeat;
+      -webkit-mask:linear-gradient(transparent, #000 24%); mask:linear-gradient(transparent, #000 24%);}
+    .mh-text{padding-bottom:calc(var(--art-h) + 6px);}
+  }
+
+  /* The opening moment, once per visit: the sun warms, its light runs along the gold ribbon
+     from the drum to the pen, and the motto is written as it passes. Decoration only: with
+     reduced motion, or without CSS animation, the finished banner is simply there. */
+  .mh-light{position:absolute; left:0; bottom:0; width:100%; height:100%; z-index:1; pointer-events:none; display:none;}
+  .mh-light path{fill:none; stroke-linecap:round; stroke-dasharray:var(--len) 300; stroke-dashoffset:var(--len);}
+  .mh-light .l1{--len:20; stroke:#ffb93d; stroke-opacity:.2; stroke-width:15;}
+  .mh-light .l2{--len:14; stroke:#ffe9b8; stroke-opacity:.75; stroke-width:8;}
+  .mh-light .l3{--len:7; stroke:#fffdf4; stroke-width:3.5;}
+  .mh-light circle{opacity:0;}
+  @media(prefers-reduced-motion: no-preference){
+    @media(min-width:901px){ .masthead:not(.mh-done) .mh-wide{display:block;} }
+    @media(max-width:900px){ .masthead:not(.mh-done) .mh-narrow{display:block; height:var(--art-h);} }
+    .masthead:not(.mh-done) .mh-light circle{animation:mhSun 1.9s cubic-bezier(.23,1,.32,1) both;}
+    .masthead:not(.mh-done) .mh-light path{animation:mhRun 1.6s cubic-bezier(.5,0,.2,1) .3s both;}
+    .masthead:not(.mh-done) .mh-motto{animation:mhWrite 1.15s cubic-bezier(.45,0,.2,1) .65s both;}
+    [dir="rtl"] .masthead:not(.mh-done) .mh-motto{animation-name:mhWriteRtl;}
+  }
+  @keyframes mhSun{0%{opacity:0;} 35%{opacity:.9;} 100%{opacity:0;}}
+  @keyframes mhRun{from{stroke-dashoffset:var(--len);} to{stroke-dashoffset:-101;}}
+  @keyframes mhWrite{from{clip-path:inset(-15% 102% -25% -2%);} to{clip-path:inset(-15% -2% -25% -2%);}}
+  @keyframes mhWriteRtl{from{clip-path:inset(-15% -2% -25% 102%);} to{clip-path:inset(-15% -2% -25% -2%);}}
+
+  /* Touch screens keep a "hover" after a tap, which left buttons and cards lifted. */
+  @media(hover:none){
+    .btn:not(:active):hover, .book-card:hover, .essay-card:hover, .writing-card:hover, .gallery-item:hover{transform:none;}
   }
 
   /* ---------- Home ---------- */
@@ -2662,12 +2659,15 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 </header>
 <div class="lang-draft-note" id="langDraftNote" role="note" hidden><span>Draft translation.</span> <a href="#contact" data-suggest>Suggest a better wording</a><button type="button" class="ldn-close" aria-label="Close">&times;</button></div>
 <section class="masthead" aria-label="The Misfit Voice Foundation">
+  <svg class="mh-light mh-wide" viewBox="0 0 1600 434" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><radialGradient id="mhg-wide"><stop offset="0" stop-color="#fff3c4"/><stop offset=".22" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient><circle cx="224" cy="242" r="165" fill="url(#mhg-wide)"/><path class="l1" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 480 398 540 410C620 425 710 435 820 436C930 436 1010 428 1080 415C1180 392 1260 362 1330 330C1365 313 1400 297 1436 285"/><path class="l2" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 480 398 540 410C620 425 710 435 820 436C930 436 1010 428 1080 415C1180 392 1260 362 1330 330C1365 313 1400 297 1436 285"/><path class="l3" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 480 398 540 410C620 425 710 435 820 436C930 436 1010 428 1080 415C1180 392 1260 362 1330 330C1365 313 1400 297 1436 285"/></svg>
+  <svg class="mh-light mh-narrow" viewBox="0 0 1100 434" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><radialGradient id="mhg-narrow"><stop offset="0" stop-color="#fff3c4"/><stop offset=".22" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient><circle cx="224" cy="242" r="165" fill="url(#mhg-narrow)"/><path class="l1" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 470 397 520 403C555 407 590 407 625 400C690 385 760 362 830 330C865 313 900 297 936 285"/><path class="l2" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 470 397 520 403C555 407 590 407 625 400C690 385 760 362 830 330C865 313 900 297 936 285"/><path class="l3" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 470 397 520 403C555 407 590 407 625 400C690 385 760 362 830 330C865 313 900 297 936 285"/></svg>
   <div class="mh-text">
     <p class="mh-domain dom" data-no-i18n>canwetalk<b>voice</b>.com</p>
     <h1 data-no-i18n>The Misfit Voice <span>Foundation</span></h1>
     <p class="mh-motto">One Humanity. Many Voices. A Shared Future.</p>
   </div>
 </section>
+<script>document.querySelector('.mh-motto').addEventListener('animationend',function(){var m=this.closest('.masthead');setTimeout(function(){m.classList.add('mh-done')},400)},{once:true});</script>
 <nav class="mainnav" aria-label="Main sections">
   <ul>
     <li data-views="home"><a href="#home" class="nav-link" data-view="home">Home</a></li>
@@ -7475,116 +7475,36 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     });
   })();
 
-  // ================= SCROLL REVEAL =================
-  // Elements arrive as they enter the viewport and settle back as they leave,
-  // so scrolling up is as alive as scrolling down. The observer is never
-  // detached, which is what made the first version a one way trip.
-  //
-  // Two safeguards, because content stuck invisible is far worse than no
-  // animation: the hiding CSS only applies once this code has set a flag on
-  // <html>, and anything still hidden after a few seconds is shown regardless.
-  (function scrollReveal(){
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduced || !('IntersectionObserver' in window)) return;
-
+  // ================= COVERS ARRIVE =================
+  // Bookshelves and the photo gallery only, once each. The hiding CSS applies only after this
+  // code has set a flag on <html>, and anything on screen after a few seconds is shown regardless.
+  (function coversArrive(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     document.documentElement.classList.add('reveal-ready');
-
-    const PLAN = [
-      ['.section-head',      'up'],
-      ['.book-grid',         'up'],
-      ['.essay-grid',        'up'],
-      ['.cross-grid',        'up'],
-      ['.video-grid-live',   'up'],
-      ['.gallery-grid',      'scale'],
-      ['.book-details',      'fade'],
-      ['.stat-grid',         'up'],
-      ['.identity-item',     'up'],
-      ['.writing-card',      'up'],
-      ['.as-inner',          'left'],
-      ['.install-copy',      'left'],
-      ['.install-mark',      'scale'],
-      ['.endorsement',       'up'],
-      ['.club-book',         'up'],
-      ['.pillar',            'up'],
-      ['.event-card',        'left'],
-      ['.speaking-card',     'up'],
-      ['.info-card',         'up'],
-      ['.bio-grid',          'fade'],
-      ['.cross-card',        'up']
-    ];
-    const STAGGER = ['.book-grid', '.essay-grid', '.cross-grid', '.video-grid-live', '.gallery-grid', '.stat-grid'];
-
-    // Alternating direction on repeated blocks, so a column of cards does not
-    // march in identically all the way down.
-    const BY_VIEW = {
-      'view-books-catalog': 'left', 'view-book-mrp': 'left', 'view-book-mono': 'left',
-      'view-book-generic': 'left', 'view-essays': 'fade', 'view-essay-detail': 'fade',
-      'view-about': 'scale', 'view-bookclub': 'scale', 'view-events': 'left',
-      'view-gallery': 'scale', 'view-speaking': 'fade'
-    };
-    const viewKindFor = (el) => {
-      const view = el.closest('.view');
-      return view ? BY_VIEW[view.id] : null;
-    };
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const el = entry.target;
-        if(entry.isIntersecting){
-          el.classList.remove('is-out');
-          el.classList.add('is-in');
-        } else if(el.classList.contains('is-in')) {
-          // Only reset once it is well clear, so a element sitting on the edge
-          // does not flicker in and out as the page settles.
-          const box = entry.boundingClientRect;
-          const past = box.top > window.innerHeight || box.bottom < 0;
-          if(past){
-            el.classList.add('is-out');
-            el.classList.remove('is-in');
-          }
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: [0, 0.08] });
-
-    let alternate = 0;
-    function mark(root){
-      PLAN.forEach(([selector, kind]) => {
-        root.querySelectorAll(selector).forEach((el) => {
-          if(el.dataset.reveal) return;
-          const isGrid = STAGGER.some(sel => el.matches(sel));
-          const override = viewKindFor(el);
-          let chosen = (override && !isGrid) ? override : kind;
-          // Cards in a long list alternate side, which reads as rhythm rather
-          // than repetition.
-          if(!isGrid && (el.matches('.cross-card') || el.matches('.identity-item') || el.matches('.writing-card'))){
-            chosen = (alternate++ % 2) ? 'right' : 'left';
-          }
-          el.dataset.reveal = chosen;
-          if(isGrid){
-            el.setAttribute('data-reveal-stagger', '');
-            [...el.children].forEach((child, i) => {
-              child.style.transitionDelay = Math.min(i * 65, 520) + 'ms';
-            });
-          }
-          io.observe(el);
-        });
-      });
+    const STEP = 45, MOST = 8;
+    function arrive(grid){
+      if(grid.classList.contains('is-in')) return;
+      io.unobserve(grid);
+      const kids = [...grid.children];
+      kids.forEach((c, i) => { c.style.transitionDelay = Math.min(i, MOST) * STEP + 'ms'; });
+      grid.classList.add('is-arriving', 'is-in');
+      // Clear up afterwards, or the wait would also slow each card's hover.
+      setTimeout(() => { grid.classList.remove('is-arriving'); kids.forEach(c => { c.style.transitionDelay = ''; }); }, 500 + MOST * STEP);
     }
-
-    mark(document);
-
-    const remark = () => mark(document);
-    window.addEventListener('load', remark);
-    window.addEventListener('hashchange', () => setTimeout(remark, 60));
-    document.addEventListener('click', () => setTimeout(remark, 120));
-
-    // Never leave anything invisible.
-    setTimeout(() => {
-      document.querySelectorAll('[data-reveal]:not(.is-in)').forEach(el => {
-        const box = el.getBoundingClientRect();
-        if(box.top < window.innerHeight && box.bottom > 0) el.classList.add('is-in');
-      });
-    }, 2500);
+    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) arrive(e.target); }), { rootMargin: '0px 0px -6% 0px' });
+    const mark = () => document.querySelectorAll('.book-grid, .shelf, .gallery-grid').forEach(g => {
+      if(g.hasAttribute('data-reveal-stagger')) return;
+      g.setAttribute('data-reveal-stagger', '');
+      io.observe(g);
+    });
+    mark();
+    window.addEventListener('load', mark);
+    window.addEventListener('hashchange', () => setTimeout(mark, 60));
+    document.addEventListener('click', () => setTimeout(mark, 120));
+    setTimeout(() => document.querySelectorAll('[data-reveal-stagger]:not(.is-in)').forEach(g => {
+      const box = g.getBoundingClientRect();
+      if(box.top < innerHeight && box.bottom > 0) arrive(g);
+    }), 2500);
   })();
 
   // ================= SCROLL PROGRESS =================

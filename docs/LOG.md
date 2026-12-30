@@ -3,6 +3,17 @@
 What was done, newest first. Every session adds one dated entry at the top: what changed, why, and where it stopped.
 Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 
+## 30 December 2026 (LIVE: the Foundation site, 24 languages, home page motion, short address)
+- **Live:** Alpha approved. `redesign/foundation` merged into `main`; site and API published. Migration 018 applied in the Supabase SQL editor.
+- **Way back:** tag `pre-foundation-2026-12-30`; Desktop/can-we-talk-backup-2026-12-30 holds the code and, in `database/`, all 23 tables as JSON with the schema.
+- **Languages:** the new wording is in 24 languages. Fula, Mende and Temne show the new phrases in English: they need a native speaker, not a guess. Old phrases in those three are still translated.
+- **Home banner:** one opening moment, once per visit: the sun warms, its light runs along the gold ribbon from the drum to the pen, and the motto is written as it passes (about 2 seconds, CSS only). Reduced motion shows the finished banner. Arabic writes from the right. Phones have their own picture, `art/banner-phone-v1.webp`, made from the same art; before, two cropped halves showed with a gap.
+- **Scroll motion:** sections no longer slide in from alternating sides and hide again. Only the book covers and gallery photos rise, once. This also fixed cards reacting up to half a second late to the mouse, and buttons staying lifted after a tap on phones.
+- **Menu:** wraps to two rows for longer languages; larger arrows for easier tapping.
+- **Short address:** foundation.canwetalkvoice.com (cPanel subdomain, A record 27.50.84.57, valid certificate) forwards to canwetalkvoice.com. Decision: the Foundation stays the main site; a second site would split visitors, search results and work.
+- **Not done:** no real event registration or email was sent, and the live dashboard was not opened (needs Alpha's sign in).
+- **Stopped at:** finished and live. What is left is at the top of ROADMAP.
+
 ## 30 December 2026 (The Misfit Voice Foundation: new design, on a branch, not live)
 - **Why:** people read the site as a Sierra Leone site. Alpha's brief makes it worldwide and puts The Misfit Voice Foundation at the head of it. His brief also says: nothing goes live before he approves the home page and the dashboard.
 - **Where:** branch `redesign/foundation`. `main` and the live site are unchanged. Tag `pre-foundation-2026-12-30` marks the state before; a full copy of the code history is in Desktop/can-we-talk-backup-2026-12-30.
