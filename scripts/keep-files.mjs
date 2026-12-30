@@ -45,11 +45,14 @@ async function get(url, options = {}, tries = 3) {
 async function main(dist) {
   const cache = process.env.FILES_CACHE || '.media-cache', out = path.join(dist, 'files');
   await fs.mkdir(cache, { recursive: true });
-  let text = '';
+  let text = '', away = false;
   for (const what of ['books', 'essays', 'gallery', 'events', 'posts', 'settings']) {
-    text += await get(`${API}/api/${what}`, {}, 10).then((r) => r.text()).catch((e) => (console.log(`${what}: ${e.message}`), ''));
+    text += await get(`${API}/api/${what}`, {}, 10).then((r) => r.text()).catch((e) => (console.log(`${what}: ${e.message}`), away = true, ''));
   }
-  const kept = [], wanted = new Set();
+  // The API did not answer (it restarts on the same push): the files of the last publishing stay.
+  const last = path.join(cache, 'list.json');
+  if (away) text += JSON.parse(await fs.readFile(last, 'utf8').catch(() => '[]')).map((p) => ` /storage/v1/object/public/${p} `).join('');
+  const kept = [], wanted = new Set(['list.json']);
   let total = 0, fetched = 0;
   const one = async (name, url, accept) => {
     wanted.add(name);
@@ -77,9 +80,9 @@ async function main(dist) {
     } catch (error) { console.log(`left at Supabase: ${p} (${error.message})`); }
   }
   // Files taken off the site leave the cache too, unless the API was away.
-  if (kept.length) for (const f of await fs.readdir(cache)) if (!wanted.has(f)) await fs.rm(path.join(cache, f), { force: true });
+  if (kept.length && !away) for (const f of await fs.readdir(cache)) if (!wanted.has(f)) await fs.rm(path.join(cache, f), { force: true });
   await fs.mkdir(out, { recursive: true });
-  await fs.writeFile(path.join(out, 'list.json'), JSON.stringify(kept.sort()), 'utf8');
+  for (const f of [path.join(out, 'list.json'), last]) await fs.writeFile(f, JSON.stringify(kept.sort()), 'utf8');
   if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `fetched=${fetched}\n`);
   console.log(`${kept.length} files kept with the site, ${Math.round(total / MB)} MB, ${fetched} fetched now`);
 }
