@@ -3,6 +3,17 @@
 What was done, newest first. Every session adds one dated entry at the top: what changed, why, and where it stopped.
 Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 
+## 30 December 2026, evening (LIVE: two places on one website, full audit)
+- **The Foundation as its own entity.** One website, two places. "Can We Talk?" is Alpha's books, essays, audio and Book Club: midnight blue header, its own name, order emails signed "Can We Talk?". "The Misfit Voice Foundation" is the institution: green header, logo, front page `#foundation`, own address canwetalkvoice.com/foundation with its own share picture. A strip above every inner page switches between them. Which page belongs where: the `PLACE` list near the top of the main script in app.html. Alpha still has to confirm the sentence "Buying a book is an order for the book, not a donation to the Foundation."
+- **Home page:** right under the banner a visitor chooses: buy a book, or go to the Foundation. No separate gate page.
+- **Own copies of files.** Supabase's free plan allows 5 GB of downloads a month and showed 103%, mostly from our own testing. One film is 20 to 40 MB, so visitors would have used it up too. `scripts/keep-files.mjs` now copies every published picture, film and sound into the site (/files) at each publishing; Supabase is only asked for uploads newer than the last publishing. In tests, block `/storage/v1/`.
+- **Audit by area (API, website security, buying, look, code review).** Main faults, all fixed: shared book links broke the page; staff-typed text could run as code; one visitor could use up everybody's request limit; paid orders told nobody; newsletter readers never got anything; Buy Now counted twice; members could not cancel; a waiting list place said "registered"; Arabic page titles sat on the wrong side.
+- **New:** content security policy on every page (`scripts/add-policy.mjs`), libraries served from the site, `POST /api/bookclub/cancel`, clearer cart and order messages, order status in words in the account.
+- **Database:** migrations 019 and 020 applied in the Supabase SQL editor and checked.
+- **Checked:** 57 API tests, 33 script tests; all pages at 390 and 1440 and the main ones at 320, 768, 844x390 and 1366: no sideways scroll, no errors; Arabic, German and French; buying, paying, payment return, membership join and cancel against a copy of the API; dashboard and security scripts.
+- **Known, small, left:** refunding a chapter does not close it; two Book Club payments opened at once can both charge; the last seats of an event can be taken twice in the same second; visit counts accept made up page names.
+- **Stopped at:** see the top of ROADMAP.
+
 ## 30 December 2026 (LIVE: the Foundation site, 24 languages, home page motion, short address)
 - **Live:** Alpha approved. `redesign/foundation` merged into `main`; site and API published. Migration 018 applied in the Supabase SQL editor.
 - **Way back:** tag `pre-foundation-2026-12-30`; Desktop/can-we-talk-backup-2026-12-30 holds the code and, in `database/`, all 23 tables as JSON with the schema.

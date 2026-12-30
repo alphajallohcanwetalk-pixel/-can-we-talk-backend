@@ -417,7 +417,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .essay-card .tag{font-family:'Inter',sans-serif; font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--terracotta); font-weight:500;}
   .essay-card h3{font-size:1.2rem; margin-top:12px; margin-bottom:10px;}
   .essay-card p{color:var(--ink-soft); font-size:0.9rem;}
-  .essay-card .meta{display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-size:0.78rem; color:#6d766f;}
+  .essay-card .meta{display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-size:0.78rem; color:var(--ink-soft);}
   .essay-card .meta a{font-weight:600; color:var(--forest);}
   .no-results{padding:60px 0; text-align:center; color:var(--ink-soft); display:none;}
 
@@ -975,7 +975,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   /* ---------- Comment reporting and moderation ---------- */
   .comment-report{margin-top:8px;}
   .report-btn{background:none; border:0; color:var(--ink-soft); font-size:0.74rem; cursor:pointer; padding:10px 0;
-    text-decoration:underline; opacity:0.6; transition:opacity .2s, color .2s;}
+    text-decoration:underline; transition:color .2s;}
   .report-btn:hover{opacity:1; color:#b3261e;}
   .report-btn:disabled{cursor:default; text-decoration:none;}
   .comment-report.done .report-btn{color:#2b4d42; opacity:1;}
@@ -1621,7 +1621,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     padding:22px 20px calc(20px + env(safe-area-inset-bottom, 0px)); transform:translateY(30px); transition:transform .3s cubic-bezier(.2,.8,.3,1);}
   .share-sheet.open .ss-inner{transform:none;}
   @media(min-width:700px){ .share-sheet{align-items:center;} .share-sheet .ss-inner{border-radius:14px;} }
-  .share-sheet h3{font-size:1.1rem; margin:6px 0 14px;}
+  .share-sheet .ss-title{font:600 1.1rem/1.2 'Alegreya',serif; color:var(--ink); margin:6px 0 14px;}
   .ss-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;}
   .ss-btn{display:block; text-align:center; padding:12px; border:1px solid var(--line); border-radius:8px; font-weight:600; color:var(--ink);}
   .ss-btn.ss-wa{background:#25d366; border-color:#25d366; color:#06311a;}
@@ -2854,7 +2854,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 </nav>
 
 <!-- ============ HOME VIEW ============ -->
-<div class="view active" id="view-home">
+<div class="view active" role="main" id="view-home">
 
   <!-- Two doors, before anything else: the books, and the Foundation. -->
   <nav class="door-plates" aria-label="Start here">
@@ -3879,7 +3879,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <button type="button" class="gx-next" aria-label="Next photo">&#8250;</button>
         <div class="gx-show-dots"></div>
       </div>
-      <div class="gal-filters" role="tablist" aria-label="Show">
+      <div class="gal-filters" role="group" aria-label="Show">
         <button type="button" class="active" data-gal="all">Everything <span class="n"></span></button>
         <button type="button" data-gal="photo">Photos <span class="n"></span></button>
         <button type="button" data-gal="document">Newspapers and letters <span class="n"></span></button>
@@ -4784,7 +4784,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <div class="share-sheet" id="shareSheet" role="dialog" aria-label="Share">
   <div class="ss-inner">
     <span class="eyebrow">Share</span>
-    <h3 id="shareTitle"></h3>
+    <p class="ss-title" id="shareTitle"></p>
     <div class="ss-grid">
       <a id="shareWhatsapp" target="_blank" rel="noopener" class="ss-btn ss-wa">WhatsApp</a>
       <a id="shareFacebook" target="_blank" rel="noopener" class="ss-btn">Facebook</a>
@@ -5172,7 +5172,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 
   function showView(name, opts = {}){
     document.documentElement.classList.add('view-switched');
-    views.forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+    views.forEach(v => { const on = v.id === 'view-' + name; v.classList.toggle('active', on); if(on) v.setAttribute('role', 'main'); else v.removeAttribute('role'); });
     paintSection(name);
     document.getElementById('mobileMenu').classList.remove('open');
     document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
@@ -10323,7 +10323,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
   }
   document.querySelectorAll('[data-gal]').forEach(btn => btn.addEventListener('click', () => {
     galleryFilter = btn.dataset.gal;
-    document.querySelectorAll('[data-gal]').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('[data-gal]').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
     renderGallery();
   }));
 

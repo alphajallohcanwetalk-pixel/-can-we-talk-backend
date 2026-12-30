@@ -5,6 +5,8 @@ The starting point for people and AI assistants working on this project. Read it
 ## What this is
 Website and reading app of The Misfit Voice Foundation and its founder, Alpha Amadu Jalloh (canwetalkvoice.com) with its API on Render.
 
+One website with two places: **Can We Talk?** (books, essays, audio, Book Club; midnight blue) and **The Misfit Voice Foundation** (the institution; green, front page canwetalkvoice.com/foundation). The `PLACE` list in frontend/app.html says which page belongs where.
+
 ## Where it lives
 - Live: https://canwetalkvoice.com (foundation.canwetalkvoice.com forwards to it)
 - GitHub: https://github.com/alphajallohcanwetalk-pixel/-can-we-talk-backend (branch main)

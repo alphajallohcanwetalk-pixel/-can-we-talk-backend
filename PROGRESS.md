@@ -86,6 +86,9 @@ Applied in order, by hand, in the Supabase SQL editor.
 | `010_book_metadata.sql` | yes | ISBN, publisher, publication date, pages, language, genre, edition |
 | `011` to `013` | yes | Reading progress, newsletter, shipping, samples, essay progress, storage author check |
 | `014_audio_essays_gallery_push.sql` | yes (11 Oct) | `essays.audio_url`, `gallery_items`, `push_subscriptions`, audio allowed in `media` bucket |
+| `015` to `017` | yes (Oct) | Contact messages, gallery fields, languages |
+| `018_foundation.sql` | yes (30 Dec) | Events and registrations, posts, team roles, scheduled essays |
+| `019_audit_hardening.sql`, `020_staff_activity_update.sql` | yes (30 Dec) | Storage: staff can only add files; sold chapters cannot be deleted; no negative prices; a newsletter goes out once |
 
 ---
 
