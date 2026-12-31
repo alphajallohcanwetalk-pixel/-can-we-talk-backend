@@ -118,6 +118,6 @@ test('a visit is counted by page name only', async () => {
   assert.deepEqual(calls.map((c) => [c.path, c.body]), [['rpc/count_page_view', { p_page: 'home' }]]);
   const { PAGES } = await import('../routes/staff.js');
   const app = readFileSync(new URL('../../frontend/app.html', import.meta.url), 'utf8');
-  const views = [...app.matchAll(/id="view-([\w-]+)"/g)].map((m) => m[1]).filter((v) => v !== 'admin');
+  const views = [...app.matchAll(/<div class="view[^>]* id="view-([\w-]+)"/g)].map((m) => m[1]).filter((v) => v !== 'admin');
   assert.deepEqual([...PAGES].sort(), [...new Set(views)].sort());
 });
