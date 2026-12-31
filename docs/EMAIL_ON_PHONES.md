@@ -1,6 +1,7 @@
 # Set up canwetalkvoice.com email on a phone
 
-Written for: anyone who uses info@, books@ or alpha.jalloh@canwetalkvoice.com.
+Written for: anyone who has a canwetalkvoice.com mailbox. Seven of the plan's ten are used: alpha.jalloh@, info@, books@, and since
+31 December 2026 naomi.moraa@, blair.macharia@, alvie.quill@ and fetaru.faith@. Set the password first, then add the phone.
 
 ## The settings
 | | Incoming (IMAP) | Outgoing (SMTP) |
