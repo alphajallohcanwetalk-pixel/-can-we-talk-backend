@@ -35,6 +35,11 @@ The iPhone's own short steps: https://support.apple.com/en-us/102619
 2. Type the whole email address, Next, then choose Personal (IMAP).
 3. Type the mailbox password. Check that both server names say mail.canwetalkvoice.com, ports 993 and 465, SSL/TLS.
 
+## Laptop
+The Gmail website on a laptop cannot open these mailboxes (Google stopped fetching mail from other addresses in 2026); only the phone app can.
+1. Open https://webmail.canwetalkvoice.com, sign in with the whole email address and the mailbox password, and bookmark the page.
+2. Or in Outlook, Apple Mail or Thunderbird: Add account, IMAP, and the settings from the table above.
+
 ## If it still refuses
 - Open https://webmail.canwetalkvoice.com with the same address and password. If that refuses too, the password is wrong:
   set a new one in cPanel, Email Accounts, Manage.

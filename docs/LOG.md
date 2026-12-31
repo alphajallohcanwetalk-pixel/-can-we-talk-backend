@@ -7,7 +7,7 @@ Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 - **Why:** Alpha could not finish the SMTP step in the Gmail app. The server itself was fine; the name many phones fill in for sending, smtp.canwetalkvoice.com, did not exist, and with any name except mail. the server showed the hosting company's certificate, which phones refuse.
 - **Changed (cPanel):** added smtp.canwetalkvoice.com as a subdomain, which gives it a DNS record and its own certificate (renewed by AutoSSL). Do not delete it. It covers alpha.jalloh@, books@ and info@.
 - **Checked:** mail. and smtp. answer on 465, 587 and 993 with a valid certificate; automatic setup answers correctly for the three mailboxes; website and foundation forwarding unchanged. Not checked: signing in with a real password, or on a real phone.
-- **Sent:** new Gmail app steps to Alpha's Hotmail address, at the owner's request. Steps kept in [EMAIL_ON_PHONES.md](EMAIL_ON_PHONES.md).
+- **Sent:** new Gmail app steps to Alpha's Hotmail address, at the owner's request. Sent again from Alvie's own Gmail with laptop steps added, copied to Alpha's webmail and B&A Developers. Steps kept in [EMAIL_ON_PHONES.md](EMAIL_ON_PHONES.md).
 - **Stopped at:** waiting to hear from Alpha that the phone accepted it.
 
 ## 31 December 2026, afternoon (LIVE: team roles)
