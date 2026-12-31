@@ -75,8 +75,8 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
 <link rel="canonical" href="https://canwetalkvoice.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://canwetalkvoice.com/#website","url":"https://canwetalkvoice.com/","name":"canwetalkvoice.com","alternateName":["Can We Talk?","The Misfit Voice"],"publisher":{"@id":"https://canwetalkvoice.com/#foundation"}},{"@type":"Organization","@id":"https://canwetalkvoice.com/#foundation","name":"The Misfit Voice Foundation","slogan":"One Humanity. Many Voices. A Shared Future.","url":"https://canwetalkvoice.com/foundation","logo":"https://canwetalkvoice.com/icons/icon-512-v3.png","email":"info@canwetalkvoice.com","founder":{"@id":"https://canwetalkvoice.com/#author"}},{"@type":"Person","@id":"https://canwetalkvoice.com/#author","name":"Alpha Amadu Jalloh","alternateName":"The Misfit Voice","url":"https://canwetalkvoice.com/","nationality":"Sierra Leonean","jobTitle":"Author and columnist"}]}</script>
 <link rel="icon" type="image/svg+xml" href="/art/logo-v1.svg">
-<link rel="preload" as="image" href="/art/banner-v1.webp" media="(min-width: 901px)">
-<link rel="preload" as="image" href="/art/banner-phone-v1.webp" media="(max-width: 900px)">
+<link rel="preload" as="image" fetchpriority="high" href="/art/banner-v2.webp" media="(min-width: 901px)">
+<link rel="preload" as="image" fetchpriority="high" href="/art/banner-phone-v2.webp" media="(max-width: 900px)">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#142923">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon-v3.png">
@@ -2389,7 +2389,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
   .mh-motto{font:italic 500 clamp(1.1rem, 2.4vw, 2.1rem)/1.3 'Alegreya',serif; margin-top:.7em; text-wrap:balance;}
   @media(min-width:901px){
     /* On a short laptop screen the banner gives way, so the doors under it are on the first screen too. */
-    .masthead{background:var(--forest) url('/art/banner-v1.webp') center bottom/cover no-repeat; aspect-ratio:1600/434; max-height:clamp(250px, calc(100vh - 400px), 520px); width:100%;}
+    .masthead{background:var(--forest) url('/art/banner-v2.webp') center bottom/cover no-repeat; aspect-ratio:1600/434; max-height:clamp(250px, calc(100vh - 400px), 520px); width:100%;}
     .mh-domain{font-size:clamp(1.05rem, min(2.3vw, 4.2vh), 2.1rem);} .masthead .mh-name{font-size:clamp(1.9rem, min(4.9vw, 9vh), 4.7rem);} .mh-motto{font-size:clamp(1.05rem, min(2.4vw, 4.4vh), 2.1rem);}
     .mh-text{position:absolute; inset:0 24% 12%; display:flex; flex-direction:column; align-items:center; justify-content:center; white-space:nowrap;}
   }
@@ -2398,7 +2398,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
     .mh-domain{display:none;}
     .masthead .mh-name{font-size:clamp(1.75rem, 8.6vw, 3.4rem); margin-top:0;}
     .masthead{--art-h:clamp(142px, 44vw, 390px);}
-    .masthead::after{content:''; position:absolute; left:0; right:0; bottom:0; height:var(--art-h); background:url('/art/banner-phone-v1.webp') center/cover no-repeat;
+    .masthead::after{content:''; position:absolute; left:0; right:0; bottom:0; height:var(--art-h); background:url('/art/banner-phone-v2.webp') center/cover no-repeat;
       -webkit-mask:linear-gradient(transparent, #000 24%); mask:linear-gradient(transparent, #000 24%);}
     .mh-text{padding-bottom:calc(var(--art-h) + 6px);}
   }
@@ -2471,6 +2471,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
   @media(min-width:600px) and (max-width:900px){ .cd .cd-text{margin-inline-start:28px; flex-basis:48%;} .cd-book{flex-basis:36%;} .cd-book + .cd-book{margin-inline-start:0;} .cd-book img{max-height:200px;} }
 
   /* The options of a place, always in reach while its front page scrolls. The gold line follows the reader. */
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
   .opts{position:sticky; top:var(--hdr-h); z-index:185; background:var(--ivory); border-bottom:1px solid #ddd2ba;}
   .opts-in{position:relative; display:flex; gap:4px; max-width:1180px; margin:0 auto; padding:0 20px; overflow-x:auto; scrollbar-width:none;}
   .opts-in::-webkit-scrollbar{display:none;}
@@ -2478,7 +2479,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
   .opts a:hover, .opts a[aria-current]{color:var(--ink);}
   .opts-line{position:absolute; bottom:0; left:0; width:1px; height:3px; background:var(--terracotta); transform-origin:0 50%; transition:transform .38s cubic-bezier(.2,.7,.3,1);}
   /* What is far below the screen is laid out when it comes near, so the first screen paints at once. */
-  .view.active > :is(section, aside, .install-band):nth-child(n+4):not(.opts), body > footer{content-visibility:auto; contain-intrinsic-size:auto 700px;}
+  .view.active > :is(section, aside, .install-band):nth-child(n+4):not(.opts){content-visibility:auto; contain-intrinsic-size:auto 700px;}
   .view.all-laid > *{content-visibility:visible !important;}
   .view:has(> .opts) > [id]{scroll-margin-top:calc(var(--hdr-h) + 50px);}
   @media(min-width:1200px){ body:is([data-view="books-catalog"], [data-view="foundation"]) .mainnav{position:relative; top:0;} }
@@ -3391,7 +3392,8 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
   </section>
   <section class="lib-body">
     <div class="wrap lib-layout">
-      <aside class="filter-panel">
+      <h2 class="sr-only">Essays</h2>
+      <div class="filter-panel">
         <h3>Subjects</h3>
         <div class="filter-list" id="filterList">
           <div class="filter-item active" role="button" tabindex="0" data-cat="all">All Essays <span class="n"></span></div>
@@ -3409,7 +3411,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
           <div class="filter-item" role="button" tabindex="0" data-cat="The Misfit Essays">The Misfit Essays <span class="n"></span></div>
           <div class="filter-item" role="button" tabindex="0" data-cat="Sierra Leone">Sierra Leone <span class="n"></span></div>
         </div>
-      </aside>
+      </div>
       <div>
         <div class="essay-grid" id="essayGrid"></div>
         <div class="no-results" id="noResults">Loading essays…</div>
@@ -4007,9 +4009,9 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
   <section style="padding:0 0 90px;">
     <div class="wrap">
       <div class="speaking-topics">
-        <div class="topic-chip"><h3>Leadership &amp; Accountability</h3><p>What citizens are owed by those in power, and how to ask for it without fear.</p></div>
-        <div class="topic-chip"><h3>Inequality and Opportunity</h3><p>Why opportunity stays with the few, and what ordinary people can do about it.</p></div>
-        <div class="topic-chip"><h3>Civic Courage &amp; Youth</h3><p>Helping young people find their voice, and use it in public life.</p></div>
+        <div class="topic-chip"><h3 aria-level="2">Leadership &amp; Accountability</h3><p>What citizens are owed by those in power, and how to ask for it without fear.</p></div>
+        <div class="topic-chip"><h3 aria-level="2">Inequality and Opportunity</h3><p>Why opportunity stays with the few, and what ordinary people can do about it.</p></div>
+        <div class="topic-chip"><h3 aria-level="2">Civic Courage &amp; Youth</h3><p>Helping young people find their voice, and use it in public life.</p></div>
       </div>
       <div class="speak-formats" aria-label="Formats">
         <span>Keynotes</span><span>Panels</span><span>University lectures</span><span>Book conversations</span><span>Interviews and podcasts</span>
@@ -4851,7 +4853,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
 </div>
 
 <!-- ============ ADMIN SUCCESS TOAST ============ -->
-<div class="admin-toast" id="adminToast">Saved successfully.</div>
+<div class="admin-toast" id="adminToast" role="status">Saved successfully.</div>
 
 <!-- ============ IMAGE LIGHTBOX ============ -->
 <div class="gx-viewer" id="gxViewer" role="dialog" aria-modal="true" aria-label="Gallery viewer" hidden>
