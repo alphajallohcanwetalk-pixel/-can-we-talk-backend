@@ -1071,7 +1071,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
 
   @media(max-width:700px){
     .cb-inner{padding:14px 16px 16px; gap:12px; flex-direction:column; align-items:stretch;}
-    #consentBanner .cb-text{flex:none;} .cb-text strong{font-size:1rem;}
+    #consentBanner :is(.cb-text, .cb-lang-part){flex:none;} .cb-text strong{font-size:1rem;}
     .cb-actions{width:100%;}
     .cb-actions .btn{flex:1;}
     .cb-text span{font-size:0.8rem;}
@@ -5041,7 +5041,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
     <div class="cb-text">
       <span>We keep your account details to run your orders and your reading, and nothing else.
       We show no adverts. We count visits to each page without recording who made them. See the
-      <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and
+      <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>,
       <a href="/terms" class="nav-link" data-view="terms" data-consent-close>Terms</a>.</span>
       <div class="cb-actions"><button class="btn btn-sm btn-primary" id="consentAccept">I agree</button><button class="btn btn-sm btn-outline-dark" id="consentReadMore">Read first</button></div>
     </div>
@@ -6017,10 +6017,12 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
     }
     function closeHelp(){ if(help.hidden) return; help.hidden = true; (helpFocus && document.contains(helpFocus) ? helpFocus : fab).focus(); }
     async function wordsToBetter(){
-      const here = I18N.onPage(document.querySelector('.view.active'));   // what is on the page being read comes first
-      const rest = await fetch('/i18n/en.json').then(r => r.json()).then(all => Object.keys(all)).catch(() => []);
-      const short = (s) => s.length > 2 && s.length < 90 && /[a-z]{2}/i.test(s) && !/[{}@]|https?:/.test(s);
-      const every = [...new Set([...here, ...rest])].filter(short);
+      // The words of the page being read come first, then the other public pages: only the site's own wording,
+      // never the titles of essays or books.
+      const pages = [...document.querySelectorAll('.view:not(#view-admin)')].sort((a, b) => b.classList.contains('active') - a.classList.contains('active'));
+      const own = await fetch('/i18n/en.json').then(r => r.json()).catch(() => null);
+      const short = (s) => s.length > 2 && s.length < 90 && /[a-z]{2}/i.test(s) && !/[{}@]|https?:/.test(s) && (!own || s in own);
+      const every = [...new Set(pages.flatMap(v => I18N.onPage(v)))].filter(short);
       return [...every.filter(s => !I18N.has(s)), ...every.filter(s => I18N.has(s))];
     }
     function showWords(){
