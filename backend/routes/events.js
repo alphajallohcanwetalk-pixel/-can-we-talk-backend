@@ -33,7 +33,7 @@ router.get('/', async (req, res) => {
 });
 
 // POST /api/events/:id/register { name, email, country, seats, note, website } ("website" is a hidden bot trap)
-router.post('/:id/register', limit(60, 10), async (req, res) => {
+router.post('/:id/register', limit(60, 60), async (req, res) => {
   const b = req.body || {};
   if (typeof b.website === 'string' && b.website.trim()) return res.status(201).json({ ok: true });
   const seats = Number(b.seats ?? 1);

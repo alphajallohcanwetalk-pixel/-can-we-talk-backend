@@ -87,9 +87,12 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 // for the signature check, so they come before express.json().
 app.use('/api/webhooks', express.raw({ type: 'application/json' }), webhookRoutes);
 
-app.use('/api', limit(15, 300), plainErrors);
-app.use('/api/auth/welcome', limit(60, 5));
-app.use('/api/orders/checkout', limit(15, 10));
+// One page load asks about 15 questions, and on a mobile network or an event's wifi many people share one
+// address. So reading has a wide limit; changing things a smaller one; and emails and payments their own.
+const reads = (req) => req.method === 'GET' || req.method === 'HEAD';
+app.use('/api', limit(15, 5000, { skip: (req) => !reads(req) }), limit(15, 1000, { skip: reads }), plainErrors);
+app.use('/api/auth/welcome', limit(60, 40));
+app.use('/api/orders/checkout', limit(15, 40));
 
 // A full book manuscript runs to several hundred kilobytes, so the book
 // routes take up to 5 MB, and a long article up to 1 MB. Everything else keeps the tight 100 KB
@@ -110,21 +113,21 @@ app.use('/api/settings', trackChanges('settings'), settingsRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/dev', devRoutes);
 app.use('/api/reading', readingRoutes);
-app.use('/api/newsletter/subscribe', limit(60, 8));
+app.use('/api/newsletter/subscribe', limit(60, 40));
 app.use('/api/newsletter', newsletterRoutes);
 // Public browser error reporting. Open on purpose, because the errors worth
 // knowing about happen to readers, not to the developer. Rate limited so it
 // cannot be used to flood the log.
-app.use('/api/telemetry', limit(1, 20), telemetryRoutes);
+app.use('/api/telemetry', limit(1, 60), telemetryRoutes);
 app.use('/api/shipping', shippingRoutes);
-app.use('/api/contact', limit(60, 8, { skip: (req) => req.method !== 'POST' || req.path !== '/' }), contactRoutes);
+app.use('/api/contact', limit(60, 25, { skip: (req) => req.method !== 'POST' || req.path !== '/' }), contactRoutes);
 app.use('/api/gallery', trackChanges('gallery'), galleryRoutes);
 app.use('/api/posts', trackChanges('posts'), postRoutes);
 app.use('/api/events', trackChanges('events'), eventRoutes);
 app.use('/api/staff', staffRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/narration', narrationRoutes);
-app.use('/api/push', limit(1, 30), pushRoutes);
+app.use('/api/push', limit(1, 90), pushRoutes);
 
 app.get('/', (req, res) => res.json({
 	name: 'The Misfit Voice Foundation API',

@@ -324,3 +324,9 @@ test('cancelling the Book Club stops the next payment and says until when it sta
     assert.equal((await press()).status, 502);
   } finally { stripe.subscriptions.update = real; s.close(); }
 });
+
+test('people who share one address (mobile network, event wifi) can all read the site', async () => {
+  const { readFileSync } = await import('node:fs');
+  const [, reads] = readFileSync(new URL('../server.js', import.meta.url), 'utf8').match(/app\.use\('\/api', limit\(15, (\d+), \{ skip: \(req\) => !reads\(req\) \}\)/);
+  assert.ok(Number(reads) >= 15 * 200, 'at least 200 people opening a page in 15 minutes');
+});

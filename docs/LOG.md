@@ -11,6 +11,9 @@ Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 - **New:** content security policy on every page (`scripts/add-policy.mjs`), libraries served from the site, `POST /api/bookclub/cancel`, clearer cart and order messages, order status in words in the account.
 - **Database:** migrations 019 and 020 applied in the Supabase SQL editor and checked.
 - **Checked:** 57 API tests, 33 script tests; all pages at 390 and 1440 and the main ones at 320, 768, 844x390 and 1366: no sideways scroll, no errors; Arabic, German and French; buying, paying, payment return, membership join and cancel against a copy of the API; dashboard and security scripts.
+- **Request limits:** 300 requests in 15 minutes per address is about 20 people opening a page, and people on one mobile network or event wifi share an address. Found on the live site right after publishing. Now 5,000 for reading and 1,000 for changes; emails, registrations and payments have their own smaller limits.
+- **Publishing was delayed** about two and a half hours by a GitHub Actions outage (30 December, 20:05 UTC), not by the site. `before-two-places-2026-12-30` marks the version before.
+- **Speed measured live:** phone 87 to 92, computer 99; accessibility, best practices and search 100 on both.
 - **Known, small, left:** refunding a chapter does not close it; two Book Club payments opened at once can both charge; the last seats of an event can be taken twice in the same second; visit counts accept made up page names.
 - **Stopped at:** see the top of ROADMAP.
 
