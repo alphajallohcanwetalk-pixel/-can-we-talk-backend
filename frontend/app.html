@@ -5356,6 +5356,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
     document.getElementById('mobileMenu').classList.remove('open');
     document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
     window.scrollTo({top:0, behavior:'instant'});
+    const before = currentViewName;
     currentViewName = name;
     countVisit(name);
     // A moment later: when a page is opened at #cart, this runs before the books and the cart exist.
@@ -5369,7 +5370,8 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
     if(!opts.fromHistory && !NON_VIEW_HASH.test(location.hash)){
       const target = opts.path || pathOf(name), state = { view: name };
       const here = (CLEAN ? location.pathname : '') + location.hash;
-      if(here !== target) history.pushState(state, '', target);
+      // An essay's page and the same essay opened as a book share an address: Back still goes from one to the other.
+      if(here !== target || (name === 'reader' && before !== 'reader')) history.pushState(state, '', target);
       else history.replaceState(state, '', target);
     }
     updateNavControls();

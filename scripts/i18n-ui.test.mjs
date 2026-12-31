@@ -113,7 +113,7 @@ test('right to left: the button moves to the left edge', async () => {
   await ctx.close();
 });
 
-test('first visit: the privacy banner has its own language button that opens the sheet', async () => {
+test('first visit: the welcome asks for the language, and one tap or the whole list switches the site', async () => {
   const c2 = await browser.newContext({ viewport: { width: 360, height: 760 } });
   await c2.route('**/*', async (route) => {
     const u = new URL(route.request().url());
@@ -128,10 +128,15 @@ test('first visit: the privacy banner has its own language button that opens the
   await pg.goto('http://t.local/');
   await pg.locator('#consentBanner.show').waitFor({ state: 'visible' });
   assert.equal(await pg.locator('#langFab').isVisible(), false, 'the floating button waits behind the banner');
+  assert.deepEqual(await pg.$$eval('#welcomeLangs [aria-pressed="true"]', (x) => x.map((n) => n.dataset.lang)), ['en']);
+  await pg.click('#welcomeLangs [data-lang="ar"]');
+  await pg.waitForFunction(() => document.documentElement.dir === 'rtl');
   await pg.click('#consentBanner [data-lang-open]');
   await pg.locator('#langSheet').waitFor({ state: 'visible' });
   await pg.click('#langList [data-lang="fr"]');
   await pg.waitForFunction(() => document.documentElement.lang === 'fr');
-  assert.equal((await pg.textContent('#consentBanner .cb-lang-name')).trim(), 'Français');
+  assert.equal(await pg.getAttribute('#welcomeLangs [data-lang="fr"]', 'aria-pressed'), 'true');
+  await pg.click('#consentAccept');
+  assert.equal(await pg.evaluate(() => localStorage.getItem('cwt.lang')), 'fr');
   await c2.close();
 });

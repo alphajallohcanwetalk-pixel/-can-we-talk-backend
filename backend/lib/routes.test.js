@@ -30,6 +30,7 @@ const { default: books } = await import('../routes/books.js');
 const { default: newsletter } = await import('../routes/newsletter.js');
 const { default: push } = await import('../routes/push.js');
 const { default: comments } = await import('../routes/comments.js');
+const { default: contact } = await import('../routes/contact.js');
 const { limit } = await import('./limit.js');
 const { plainErrors, finalError } = await import('./errors.js');
 const { sendNewEssayAlert, sendContactToAuthor, welcomeEmail, newEssayEmail, orderEmail } = await import('./email.js');
@@ -45,6 +46,7 @@ app.use('/orders', orders);
 app.use('/newsletter', newsletter);
 app.use('/push', push);
 app.use('/comments', comments);
+app.use('/contact', contact);
 app.use('/books', plainErrors, books);
 app.get('/limited', limit(1, 2), (req, res) => res.json({ ok: true }));
 app.use((err, req, res, next) => (/boom/.test(err.message) ? res.status(500).json({ error: err.message }) : finalError(err, req, res, next)));
@@ -382,4 +384,22 @@ test('people who share one address (mobile network, event wifi) can all read the
   const { readFileSync } = await import('node:fs');
   const [, reads] = readFileSync(new URL('../server.js', import.meta.url), 'utf8').match(/app\.use\('\/api', limit\(15, (\d+), \{ skip: \(req\) => !reads\(req\) \}\)/);
   assert.ok(Number(reads) >= 15 * 200, 'at least 200 people opening a page in 15 minutes');
+});
+
+test('better words from readers are kept and emailed, never more than twenty, only for our languages', async () => {
+  const words = Array.from({ length: 30 }, (_, i) => ({ en: `Word ${i}`, word: `Wɔd <b>${i}</b>` }));
+  const res = await call('POST', '/contact/words', { lang: 'kri', name: 'Fatmata', words: [{ en: 'Home', word: '  ' }, ...words] });
+  assert.equal(res.status, 201);
+  const kept = calls.find((c) => c.path === 'contact_messages');
+  assert.equal(kept.method, 'POST');
+  assert.equal(kept.body.reason, 'Translation');
+  assert.match(kept.body.message, /^Better words for kri\n\nWord 0\n= Wɔd/);
+  assert.doesNotMatch(kept.body.message, /Home|Word 19/);
+  const mail = calls.find((c) => c.url.hostname === 'api.resend.com');
+  assert.ok(mail && !mail.body.html.includes('<b>0</b>'), 'what readers type is never markup in the email');
+  for (const bad of [{ lang: 'kri', words: [] }, { lang: 'en', words }, { lang: 'xx', words }, { lang: 'kri', words: 'x' }, {}]) {
+    calls = [];
+    assert.equal((await call('POST', '/contact/words', bad)).status, 400);
+    assert.equal(calls.length, 0);
+  }
 });
