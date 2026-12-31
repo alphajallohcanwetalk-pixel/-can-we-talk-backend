@@ -87,6 +87,7 @@
     root.classList.toggle('lang-draft', !!(BY[code] && BY[code].draft));
   }
 
+  var known = {}, formats = {};
   window.I18N = {
     get lang() { return lang; },
     langs: LANGS,
@@ -106,11 +107,14 @@
     },
     locale: function () {
       var want = LOCALE[lang] || lang;
-      try { return Intl.DateTimeFormat.supportedLocalesOf([want]).length ? want : 'en'; } catch (e) { return 'en'; }
+      if (known[want]) return known[want];
+      try { return (known[want] = Intl.DateTimeFormat.supportedLocalesOf([want]).length ? want : 'en'); } catch (e) { return 'en'; }
     },
     fmtDate: function (d, opts) {
       var date = d instanceof Date ? d : new Date(d);
-      return isNaN(date) ? String(d) : date.toLocaleDateString(window.I18N.locale(), opts);
+      if (isNaN(date)) return String(d);
+      var at = window.I18N.locale() + JSON.stringify(opts || {});   // making a formatter is slow: one of each is kept
+      return (formats[at] = formats[at] || new Intl.DateTimeFormat(window.I18N.locale(), opts)).format(date);
     },
     /** Switch language. save:false keeps it to this device (used when the profile's choice arrives).
      *  Resolves true when switched. If the dictionary cannot load, nothing changes (the reader's choice

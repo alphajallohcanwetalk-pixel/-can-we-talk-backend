@@ -1,7 +1,8 @@
 name: Speed check
 
-# Lighthouse (the engine behind PageSpeed Insights) on the live site, phone and desktop, three runs
-# each, after every code deploy. Scores show as notes on the run (Actions tab). It never blocks a deploy.
+# Lighthouse (the engine behind PageSpeed Insights) on the live site, phone and desktop, after every code
+# deploy. Scores show as notes on the run (Actions tab). It never blocks a deploy.
+# Run by hand on another branch, it builds that branch and checks it here, before anything is published.
 on:
   workflow_run:
     workflows: ["Deploy frontend to GitHub Pages"]
@@ -16,35 +17,64 @@ jobs:
     # Skip the two hourly rebuilds; only check after a real change.
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'schedule')
     runs-on: ubuntu-latest
+    env:
+      SITE: ${{ (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') && 'http://localhost:5600' || 'https://canwetalkvoice.com' }}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Files from the last publishing
+        id: kept
+        if: env.SITE == 'http://localhost:5600'
+        uses: actions/cache/restore@v4
+        with:
+          path: .media-cache
+          key: media-${{ github.run_id }}
+          restore-keys: media-
+      - name: Build this branch
+        if: env.SITE == 'http://localhost:5600'
+        run: |
+          mkdir -p dist
+          # Only with the copies already kept: a check never downloads them all again from Supabase.
+          [ -n "${{ steps.kept.outputs.cache-matched-key }}" ] && node scripts/keep-files.mjs dist
+          cp -r frontend/{vendor,icons,art,fonts,i18n,manifest.webmanifest,sw.js,privacy.html,account-deletion.html} dist/
+          node scripts/build-pages.mjs frontend/app.html dist
+          node scripts/add-policy.mjs dist
+          nohup node scripts/preview.mjs dist 5600 > preview.log 2>&1 &
+          sleep 3
       - name: Run Lighthouse
         run: |
-          sleep 60   # let the new version reach the Pages CDN
+          [ "$SITE" = "https://canwetalkvoice.com" ] && sleep 60   # let the new version reach the Pages CDN
           # One unscored warm up: the first run on a fresh machine is slowed by the npx download.
-          npx -y lighthouse@12.8.2 https://canwetalkvoice.com/ --quiet --output=json --output-path=/dev/null --chrome-flags="--headless=new --no-sandbox" --only-categories=performance || true
+          npx -y lighthouse@12.8.2 "$SITE/" --quiet --output=json --output-path=/dev/null --chrome-flags="--headless=new --no-sandbox" --only-categories=performance || true
           for form in mobile desktop; do
-            for n in 1 2 3; do
-              flags=""; [ "$form" = desktop ] && flags="--preset=desktop"
-              npx -y lighthouse@12.8.2 "https://canwetalkvoice.com/?speed=$n" $flags --quiet \
-                --output=json --output-path="lh-$form-$n.json" \
-                --chrome-flags="--headless=new --no-sandbox" \
-                --only-categories=performance,accessibility,best-practices,seo || true
+            for page in home books foundation; do
+              for n in 1 2 3; do
+                [ "$form" = desktop ] && [ "$n" = 3 ] && continue
+                flags=""; [ "$form" = desktop ] && flags="--preset=desktop"
+                at="$page"; [ "$page" = home ] && at=""
+                npx -y lighthouse@12.8.2 "$SITE/$at?speed=$n" $flags --quiet \
+                  --output=json --output-path="lh-$form-$page-$n.json" \
+                  --chrome-flags="--headless=new --no-sandbox" \
+                  --only-categories=performance,accessibility,best-practices,seo || true
+              done
             done
           done
       - name: Report
         run: |
           node -e "
           const fs = require('fs');
-          for (const form of ['mobile', 'desktop']) {
-            for (let n = 1; n <= 3; n++) {
-              const f = 'lh-' + form + '-' + n + '.json';
-              if (!fs.existsSync(f)) { console.log('::warning title=' + form + ' run ' + n + '::no result'); continue; }
+          for (const form of ['mobile', 'desktop']) for (const page of ['home', 'books', 'foundation']) {
+            for (let n = 1; n <= (form === 'mobile' ? 3 : 2); n++) {
+              const f = 'lh-' + form + '-' + page + '-' + n + '.json', name = form + ' ' + page + ' run ' + n;
+              if (!fs.existsSync(f)) { console.log('::warning title=' + name + '::no result'); continue; }
               const r = JSON.parse(fs.readFileSync(f, 'utf8')), a = r.audits;
               const scores = Object.values(r.categories).map((c) => c.title + ' ' + Math.round(c.score * 100)).join(', ');
               const m = ['first-contentful-paint', 'largest-contentful-paint', 'speed-index', 'total-blocking-time', 'cumulative-layout-shift'].map((k) => a[k].title.replace(/ /g, '') + ' ' + a[k].displayValue).join(', ');
-              console.log('::notice title=' + form + ' run ' + n + '::' + scores + ' | ' + m);
+              const failed = Object.values(r.categories).flatMap((c) => c.auditRefs.filter((x) => x.weight && a[x.id].score !== null && a[x.id].score < 0.9 && c.id !== 'performance').map((x) => x.id));
+              const el = a['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0]?.node?.snippet || '';
+              console.log('::notice title=' + name + '::' + scores + ' | ' + m + (failed.length ? ' | to look at: ' + failed.join(', ') : ''));
+              if (n === 1) console.log('largest: ' + el.slice(0, 160) + '\n' + JSON.stringify(a['largest-contentful-paint-element']?.details?.items?.[1]?.items?.map((x) => x.phase + ' ' + Math.round(x.timing))) + '\nmain thread: ' + (a['mainthread-work-breakdown'].details?.items || []).map((x) => x.groupLabel + ' ' + Math.round(x.duration)).join(', ') + '\nlong tasks: ' + (a['long-tasks'].details?.items || []).map((x) => String(x.url).split('/').pop().slice(0, 24) + ' @' + Math.round(x.startTime) + ' ' + Math.round(x.duration)).join(', '));
             }
           }"
