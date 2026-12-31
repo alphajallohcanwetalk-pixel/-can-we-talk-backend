@@ -131,6 +131,13 @@ export function critical(css, html) {
   return out;
 }
 
+// Starts the script once the page can be seen: after the styles, and after the picture at the top (the one the
+// head asks for first) has been drawn, or a second and a half at most. Until then the phone has only the page to paint.
+const START = `(function(d){var on;function go(){if(on)return;on=1;['LIB','APP'].forEach(function(u){var s=d.createElement('script');s.src=u;s.async=false;d.head.appendChild(s)})}
+function next(){requestAnimationFrame(function(){setTimeout(go,0)})}
+var p=[].filter.call(d.querySelectorAll('link[rel=preload][as=image]'),function(l){return !l.media||matchMedia(l.media).matches})[0],i;
+if(p&&(i=new Image()).decode){i.src=p.href;i.decode().then(next,next)}else next();setTimeout(go,1500)})(document)`;
+
 // ---------- what the pages show ----------
 const money = (cents) => `$${(cents / 100).toFixed(2)}`;
 const formats = (book) => (book.book_formats || []).filter((f) => f.is_offered !== false && !/^audiobook$/i.test(f.format_name) && !(/^e-?book$/i.test(f.format_name) && !book.has_text));
@@ -229,10 +236,10 @@ export async function build(src, out) {
       .replace(/<link rel="canonical" href="[^"]*">/, robots ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url)}">`);
     if (view !== 'home') head = head.replace(/<link rel="preload" as="image"[^>]*>\n?/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ld({ '@context': 'https://schema.org', '@graph': data }));
     if (image) head = head.replace(/<meta property="og:image:(width|height)"[^>]*>\n?/g, '');
-    head = head.replace('</head>', `<style>${critical(css, doc)}</style>\n${extra}<script defer fetchpriority="low" src="${app.lib}"></script>\n<script defer fetchpriority="low" src="/${jsName}"></script>\n</head>`);
+    head = head.replace('</head>', `<style>${critical(css, doc)}</style>\n${extra}<link rel="preload" as="script" fetchpriority="low" href="${app.lib}">\n<link rel="preload" as="script" fetchpriority="low" href="/${jsName}">\n</head>`);
     // The words, fonts and the picture at the top come down the line first; then the script and the styles.
     // The whole stylesheet waits at the foot: it never holds back the first paint, and the script starts after it.
-    return head + doc.replace(/<\/body>/, `<link rel="stylesheet" fetchpriority="low" href="/${cssName}">\n</body>`);
+    return head + doc.replace(/<\/body>/, `<link rel="stylesheet" fetchpriority="low" href="/${cssName}">\n<script>${START.replace('LIB', app.lib).replace('APP', '/' + jsName)}</script>\n</body>`);
   };
   const write = (at, html) => { const f = path.join(out, at === '/' ? 'index.html' : at.slice(1) + '.html'); mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, html, 'utf8'); };
   const today = new Date().toISOString().slice(0, 10);

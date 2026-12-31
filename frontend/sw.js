@@ -54,7 +54,7 @@ self.addEventListener('install', (event) => {
         .then(() => cache.match('/index.html'))
         .then((page) => (page ? page.text() : ''))
         .then((html) => Promise.all(
-          [...html.matchAll(/<(?:script|link rel="stylesheet")[^>]* (?:src|href)="\/?([^":]+\.(?:js|css))"/g)].map((m) => cache.add('/' + m[1]).catch(() => null))
+          [...html.matchAll(/<(?:script|link rel="(?:stylesheet|preload)")[^>]* (?:src|href)="\/?([^":]+\.(?:js|css))"/g)].map((m) => cache.add('/' + m[1]).catch(() => null))
         )))
       .then(() => self.skipWaiting())
   );
