@@ -81,7 +81,8 @@ app.use(cors({ origin: (origin, callback) => {
 // before the general limit: many phones can share one address on a mobile network.
 app.get('/api/changes', (req, res) => { res.set('Cache-Control', 'no-store'); res.json(changes()); });
 
-app.get('/api/health', (req, res) => res.json({ ok: true }));
+// version: the commit Render runs, so anyone can see that a publishing has arrived.
+app.get('/api/health', (req, res) => res.json({ ok: true, version: (process.env.RENDER_GIT_COMMIT || '').slice(0, 7) }));
 
 // Stripe's own messages: never limited (every one of them is a payment), and they need the RAW body
 // for the signature check, so they come before express.json().

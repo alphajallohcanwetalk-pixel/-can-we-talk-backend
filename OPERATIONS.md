@@ -42,7 +42,7 @@ This backend now sends uncaught request errors to Sentry when `SENTRY_DSN` is se
 ## Recovery checklist
 
 1. Check Render service status and logs using the request ID.
-2. Check `/api/health`.
+2. Check `/api/health`. Its `version` is the Git commit the server runs; it should match the newest commit on main.
 3. Check Supabase status and database errors.
 4. Check Stripe webhook delivery attempts and response codes.
 5. Roll back the application to the last known-good Git commit if the issue started after deployment.

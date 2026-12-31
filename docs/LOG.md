@@ -11,7 +11,8 @@ Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 - **Developer** page is now Website health and also holds the content backup; sign in settings there stay with the Director and the developer.
 - **Stripe:** the webhook now also sends `charge.refunded`, `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` and `invoice.payment_failed`, so refunds and failed payments reach the orders. A second endpoint ("thin", pointing at the website itself) does nothing and can be deleted.
 - **Supabase "28 January":** the free plan does not end. That is the day the monthly allowance starts again. Only the downloads are over (5.6 of 5 GB), all from our own testing on 30 December; nothing since.
-- **Google Search Console:** the site is added under the project's Google account; proof file `frontend/google98d562deea58fa3f.html` must stay online.
+- **Google Search Console:** verified under the project's Google account; the proof file `frontend/google98d562deea58fa3f.html` must stay online. Sitemap sent again and read by Google the same day; /books and /foundation are in its priority queue. Before this Google listed 3 pages; the sitemap has 23.
+- `/api/health` now also says which commit the server runs.
 - **Checked:** 76 API tests (every address with every permission) and the script tests; the dashboard in a browser as each role, two merged roles, developer, Director and reader at 1280, 390 and 320.
 - **Way back:** tag `before-team-roles-2026-12-31`. The database change only adds and can stay.
 - **Stopped at:** finished. Alpha gives the first roles.
