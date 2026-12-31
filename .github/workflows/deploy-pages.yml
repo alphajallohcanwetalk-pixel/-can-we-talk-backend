@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Rebuild every two hours so new essays and books get their share pages
-  # (the WhatsApp preview with title and cover) without anyone pushing code.
+  # Rebuild every two hours so new essays and books get their own pages
+  # (for Google and the WhatsApp preview) without anyone pushing code.
   schedule:
     - cron: '17 */2 * * *'
 
@@ -51,8 +51,6 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p dist
-          # index.html and 404.html, with the main script moved into its own cached file.
-          node scripts/split-app.mjs frontend/app.html dist
           cp -r frontend/vendor dist/vendor
           cp frontend/manifest.webmanifest dist/manifest.webmanifest
           cp frontend/sw.js dist/sw.js
@@ -76,17 +74,11 @@ jobs:
           # Jekyll would otherwise strip the .well-known directory.
           touch dist/.nojekyll
 
-      - name: Build share pages
-        # One static page per book carrying its own Open Graph tags, so a link
-        # shared to WhatsApp or Facebook shows that book's cover rather than the
-        # generic site preview. Crawlers do not run JavaScript, so this cannot
-        # be done from the app itself. Waits for the API; if it stays away the
-        # deploy stops and the live site is left as it is.
-        run: node scripts/build-og-pages.mjs
-
-      - name: Sitemap and robots.txt
-        # For Google Search Console: lists the pages and tells crawlers where the sitemap is.
-        run: node scripts/build-sitemap.mjs
+      - name: Build the pages
+        # A page of its own for every address (/, /books, /foundation, /book/<id>, /essay/<id> ...) with its own
+        # words, title, preview picture and structured data, 404.html, the sitemap and robots.txt. Waits for the
+        # API; if it stays away the deploy stops and the live site is left as it is.
+        run: node scripts/build-pages.mjs frontend/app.html dist
 
       - name: Content security policy
         # Every page only runs the site's own scripts, so text typed into a title can never run as one.
@@ -95,7 +87,7 @@ jobs:
       - name: Check before publishing
         run: |
           for f in dist/app-*.js; do node --check "$f"; done
-          node --test scripts/i18n-{admin,content,coverage,extract}.test.mjs scripts/site.test.mjs scripts/keep-files.test.mjs
+          node --test scripts/i18n-{admin,content,coverage,extract}.test.mjs scripts/site.test.mjs scripts/build-pages.test.mjs scripts/keep-files.test.mjs
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

@@ -9,9 +9,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => readFileSync(path.join(root, f), 'utf8');
 const app = read('frontend/app.html');
 
-test('a shared book link is opened after the whole script has run', () => {
-  assert.match(app, /queueMicrotask\(openBookFromHash\)/);
-  assert.doesNotMatch(app, /^\s*openBookFromHash\(\);/m);
+test('the page an address asks for is opened after the whole script has run', () => {
+  assert.match(app, /queueMicrotask\(openFromAddress\)/);
+  assert.doesNotMatch(app, /^\s*openFromAddress\(\);/m);
 });
 
 test('every picture, font and script the page names is in the folder', () => {
@@ -22,7 +22,7 @@ test('every picture, font and script the page names is in the folder', () => {
 
 test('published wording has no dashes and every dictionary is sound', () => {
   const dash = /[\u2010-\u2015\u2212]/;
-  assert.doesNotMatch(app.replace(/<script data-main>[\s\S]*?<\/script>|<style>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ''), dash);
+  assert.doesNotMatch(app.replace(/<script data-main>[\s\S]*?<\/script>|<style[^>]*>[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ''), dash);
   const slots = (s) => (s.match(/\{\w+\}/g) || []).sort().join();
   for (const f of readdirSync(path.join(root, 'frontend/i18n')).filter((n) => /^[a-z]{2,3}\.json$/.test(n))) {
     for (const [k, v] of Object.entries(JSON.parse(read('frontend/i18n/' + f)))) {
@@ -39,5 +39,5 @@ test('every page belongs to a place, and the Foundation has its own front page a
   const views = new Set([...app.matchAll(/id="view-([\w-]+)"/g)].map((m) => m[1]));
   for (const [, quoted, bare] of place.matchAll(/(?:'([\w-]+)'|(\w+)):/g)) assert.ok(views.has(quoted || bare), 'no such page: ' + (quoted || bare));
   assert.ok(app.indexOf('const PLACE =') < app.indexOf('PLACE['), 'the place list is read before it exists');
-  assert.match(read('scripts/build-og-pages.mjs'), /foundation\.html/);
+  assert.match(app, /"foundation": ?"\/foundation"/);
 });

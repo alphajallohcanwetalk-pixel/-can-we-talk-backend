@@ -5,7 +5,7 @@
  * GitHub Pages has room for this (100 GB a month, a site of up to 1 GB), so each published file is
  * fetched from Supabase once, kept in a cache between publishings, and served from /files/.
  *
- * Writes <dist>/files/... and the list <dist>/files/list.json that split-app.mjs puts into the page.
+ * Writes <dist>/files/... and the list <dist>/files/list.json that build-pages.mjs puts into the page.
  * A file that is not on the list (uploaded since the last publishing) is still read from Supabase, so a
  * failure here never breaks a picture.
  *

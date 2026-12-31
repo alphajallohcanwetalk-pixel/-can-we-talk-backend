@@ -9,7 +9,7 @@
  *    with the cached shell as the offline fallback.
  */
 
-const VERSION = 'cwt-v7';
+const VERSION = 'cwt-v8';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 // Photos are kept across versions (their URLs never change), up to IMAGE_LIMIT files.
@@ -49,12 +49,12 @@ self.addEventListener('install', (event) => {
       .then((cache) => Promise.all(
         SHELL_ASSETS.map((url) => cache.add(url).catch(() => null))
       )
-        // The page's own scripts too (app-<hash>.js changes name at every deploy, so read it from the
-        // page). Without them, going offline after one visit opened a page where nothing worked.
+        // The page's own scripts and styles too (app-<hash>.js and site-<hash>.css change name at every
+        // deploy, so read them from the page). Without them, going offline after one visit opened a page where nothing worked.
         .then(() => cache.match('/index.html'))
         .then((page) => (page ? page.text() : ''))
         .then((html) => Promise.all(
-          [...html.matchAll(/<script[^>]* src="\/?([^":]+\.js)"/g)].map((m) => cache.add('/' + m[1]).catch(() => null))
+          [...html.matchAll(/<(?:script|link rel="stylesheet")[^>]* (?:src|href)="\/?([^":]+\.(?:js|css))"/g)].map((m) => cache.add('/' + m[1]).catch(() => null))
         )))
       .then(() => self.skipWaiting())
   );
@@ -122,8 +122,9 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          // Only the site itself is the offline page, never the legal pages or an error page.
-          const copy = response.ok && (url.pathname === '/' || url.pathname === '/index.html') && response.clone();
+          // Any page of the site can stand in for all of them offline (the script opens what the address asks
+          // for), so the newest one is kept: never the legal pages or an error page.
+          const copy = response.ok && (!url.pathname.endsWith('.html') || url.pathname === '/index.html') && response.clone();
           if (copy) caches.open(SHELL_CACHE).then((cache) => cache.put('/index.html', copy)).catch(() => {});
           return response;
         })
@@ -142,10 +143,11 @@ self.addEventListener('fetch', (event) => {
           if (response && (response.ok || response.type === 'opaque')) {
             const copy = response.clone();
             caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy).then(() => {
-              // The main script is named after its content (app-<hash>.js); keep only the newest.
-              if (!/^\/app-[0-9a-f]+\.js$/.test(url.pathname)) return;
+              // The script and the styles are named after their content; keep only the newest of each.
+              const own = url.pathname.match(/^\/(app|site)-[0-9a-f]+\.(js|css)$/);
+              if (!own) return;
               return cache.keys().then((keys) => Promise.all(keys
-                .filter((k) => { const p = new URL(k.url).pathname; return /^\/app-[0-9a-f]+\.js$/.test(p) && p !== url.pathname; })
+                .filter((k) => { const p = new URL(k.url).pathname; return p.startsWith(`/${own[1]}-`) && p.endsWith(own[2]) && p !== url.pathname; })
                 .map((k) => cache.delete(k))));
             })).catch(() => {});
           }

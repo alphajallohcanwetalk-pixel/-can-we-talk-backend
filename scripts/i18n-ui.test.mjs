@@ -1,5 +1,5 @@
 // Browser test of the language controls in the real app: the floating translator button, its sheet,
-// the sign up choice and the draft note. Builds the site like the publish step (split-app) into a temp
+// the sign up choice and the draft note. Builds the site like the publish step (build-pages) into a temp
 // folder and serves it through Playwright; the API and sign in service are stubbed (nothing leaves the PC).
 // Needs Playwright: PLAYWRIGHT_DIR (default Desktop/katyo/node_modules). Usage: node --test scripts/i18n-ui.test.mjs
 import { test, before, after } from 'node:test';
@@ -24,14 +24,14 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applic
 let dist, browser;
 before(async () => {
   dist = mkdtempSync(path.join(os.tmpdir(), 'cwt-'));
-  execFileSync(process.execPath, [path.join(root, 'scripts/split-app.mjs'), path.join(root, 'frontend/app.html'), dist]);
+  execFileSync(process.execPath, [path.join(root, 'scripts/build-pages.mjs'), path.join(root, 'frontend/app.html'), dist], { env: { ...process.env, NO_MINIFY: '1' } });
   browser = await chromium.launch();
 });
 after(async () => { await browser?.close(); });
 
 function fileFor(p) {
   if (p === '/' || p === '/index.html') return path.join(dist, 'index.html');
-  if (/^\/app-[0-9a-f]+\.js$/.test(p)) return path.join(dist, p);
+  if (/^\/(?:app|site)-[0-9a-f]+\.(?:js|css)$/.test(p)) return path.join(dist, p);
   return path.join(root, 'frontend', p);
 }
 async function open({ lang, width = 360 } = {}) {
