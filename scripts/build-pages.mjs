@@ -237,7 +237,7 @@ export async function build(src, out) {
       .replace(/<link rel="canonical" href="[^"]*">/, robots ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url)}">`);
     if (view !== 'home') head = head.replace(/<link rel="preload" as="image"[^>]*>\n?/g, '').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ld({ '@context': 'https://schema.org', '@graph': data }));
     if (image) head = head.replace(/<meta property="og:image:(width|height)"[^>]*>\n?/g, '');
-    head = head.replace('</head>', `<style>${critical(css, doc)}</style>\n${extra}<link rel="preload" as="script" fetchpriority="low" href="${app.lib}">\n<link rel="preload" as="script" fetchpriority="low" href="/${jsName}">\n</head>`);
+    head = head.replace('</head>', `<style>${critical(css, doc)}</style>\n${extra}</head>`);
     // The words, fonts and the picture at the top come down the line first; then the script and the styles.
     // The whole stylesheet waits at the foot: it never holds back the first paint, and the script starts after it.
     return head + doc.replace(/<\/body>/, `<link rel="stylesheet" fetchpriority="low" href="/${cssName}">\n<script>${START.replace('LIB', app.lib).replace('APP', '/' + jsName)}</script>\n</body>`);
