@@ -1,4 +1,5 @@
 // The Foundation's routes (events, posts, team, scheduling) against a fake Supabase and Resend.
+import { readFileSync } from 'node:fs';
 import { test, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import express from 'express';
@@ -113,5 +114,10 @@ test('each due article is announced once', async () => {
 test('a visit is counted by page name only', async () => {
   await call('POST', '/staff/view', { page: 'home' });
   await call('POST', '/staff/view', { page: '<script>' });
+  await call('POST', '/staff/view', { page: 'made-up' });
   assert.deepEqual(calls.map((c) => [c.path, c.body]), [['rpc/count_page_view', { p_page: 'home' }]]);
+  const { PAGES } = await import('../routes/staff.js');
+  const app = readFileSync(new URL('../../frontend/app.html', import.meta.url), 'utf8');
+  const views = [...app.matchAll(/id="view-([\w-]+)"/g)].map((m) => m[1]).filter((v) => v !== 'admin');
+  assert.deepEqual([...PAGES].sort(), [...new Set(views)].sort());
 });

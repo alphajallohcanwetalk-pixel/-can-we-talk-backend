@@ -7,9 +7,12 @@ import { ROLES } from '../lib/staff.js';
 const router = express.Router();
 
 // POST /api/staff/view { page }  (public) counts one visit to a page. Nothing about the visitor is read or kept.
-const PAGE = /^[a-z][a-z0-9-]{0,40}$/;
+// Only pages the site has (the view-<name> blocks in frontend/app.html; a test compares the two).
+export const PAGES = new Set(['home', 'book-mrp', 'book-mono', 'book-generic', 'books-catalog', 'essays', 'essay-detail', 'about', 'foundation',
+  'human-rights', 'peacebuilding', 'arts-culture', 'media', 'support', 'contact', 'bookclub', 'reader', 'cart', 'checkout', 'order-confirm',
+  'events', 'audio', 'videos', 'gallery', 'speaking', 'privacy', 'terms', 'account']);
 router.post('/view', async (req, res) => {
-  if (PAGE.test(req.body?.page || '')) await supabaseAdmin.rpc('count_page_view', { p_page: req.body.page });
+  if (PAGES.has(req.body?.page)) await supabaseAdmin.rpc('count_page_view', { p_page: req.body.page });
   res.status(204).send();
 });
 

@@ -3,6 +3,18 @@
 What was done, newest first. Every session adds one dated entry at the top: what changed, why, and where it stopped.
 Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 
+## 31 December 2026 (LIVE: choose the Book Store or the Foundation, an address for every page, language welcome)
+- **Home:** under the banner a visitor chooses The Book Store or The Foundation. Each front page (/books and /foundation) shows all its options as the visitor scrolls, with a bar of options that stays in reach and marks where you are, going down and coming back up.
+- **First visit:** the site asks for the language first, in the visitor's own language. All 28 are published. Words we are not sure of stay in English. Unfinished languages (Fula, Mende, Temne, and the drafts) show a friendly note: send us better words, or skip and read on. Suggestions go to `POST /api/contact/words`; a person checks them before anything changes on the site.
+- **Motion:** sections rise when scrolling down and settle when scrolling up; buttons answer to touch and mouse. Nothing moves for people who ask their device for less motion.
+- **An address for every page** (canwetalkvoice.com/books, /essays, /events and so on), each a real page with its own title, description, main heading and data for search engines. Old # links still work. `scripts/build-pages.mjs` writes them all (it replaces split-app, build-og-pages and build-sitemap). Look at a build on this laptop with `node scripts/preview.mjs dist 5600`.
+- **The faults left on 30 December are fixed:** a refunded chapter locks again, one Book Club payment page at a time, the last seats of an event cannot be taken twice (migration 021, applied). Visit counts only take real page names.
+- **Speed, live, middle of three runs:** phone home 95, books 99, Foundation 95; computer 100. Accessibility, best practices and search 100 on all. A single phone run can dip into the 80s: the test machine varies. The page paints first and the script starts after the top picture.
+- **Found just before publishing:** because the script now starts late, the offline worker was no longer registered for new visitors. Fixed, with a test. Anything in app.html that waits for the `load` event must also check `document.readyState`.
+- **Checked:** 62 API tests, 39 script tests; every address at 390 and 1440 on the live site: no errors, no sideways scroll; buying, signed copies, Book Club, sign in with code, sign out, hostile text and links, offline use of a page never opened before.
+- **Way back:** tag `before-store-front-2026-12-31`.
+- **Stopped at:** finished and live. What is left needs Alpha or a native speaker: top of ROADMAP.
+
 ## 30 December 2026, evening (LIVE: two places on one website, full audit)
 - **The Foundation as its own entity.** One website, two places. "Can We Talk?" is Alpha's books, essays, audio and Book Club: midnight blue header, its own name, order emails signed "Can We Talk?". "The Misfit Voice Foundation" is the institution: green header, logo, front page `#foundation`, own address canwetalkvoice.com/foundation with its own share picture. A strip above every inner page switches between them. Which page belongs where: the `PLACE` list near the top of the main script in app.html. Alpha still has to confirm the sentence "Buying a book is an order for the book, not a donation to the Foundation."
 - **Home page:** right under the banner a visitor chooses: buy a book, or go to the Foundation. No separate gate page.

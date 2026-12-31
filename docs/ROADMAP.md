@@ -14,7 +14,10 @@ Back to the [BRAIN](BRAIN.md) · [LOG](LOG.md)
 - [ ] cPanel (optional): `_dmarc` TXT, point foundation.canwetalkvoice.com to /foundation, transfer lock on the domain.
 - [ ] Fix titles in the gallery ("PlO lumumba speech", "Sierra leone right advocate", items called only "Article" or "Video").
 - [ ] Later: buying without an account; mobile money needs another provider than Stripe.
-- [ ] Fula, Mende and Temne: a native speaker translates about 380 new phrases (`node scripts/i18n-coverage.mjs` lists the gaps).
+- [x] Book Store or Foundation choice, options while scrolling, language welcome, an address for every page, small faults closed (31 December 2026, see LOG).
+- [ ] Google Search Console: send in https://canwetalkvoice.com/sitemap.xml again, so Google finds the new addresses sooner.
+- [ ] Read the words visitors send in for their language, have a speaker confirm them, then add them to frontend/i18n/<code>.json.
+- [ ] Fula, Mende and Temne: a native speaker translates about 500 phrases still in English (`node scripts/i18n-coverage.mjs` lists the gaps).
 - [ ] Android app: new icon and name in a later release.
 
 ## Now and next (from the B&A owner area, 16 October 2026)
@@ -40,8 +43,8 @@ Back to the [BRAIN](BRAIN.md) · [LOG](LOG.md)
 - Decided 16 Oct 2026: the website stays on GitHub Pages, so the repository stays public (GitHub Pages on a free account needs it). The Serv cPanel plan (cpanel.canwetalkvoice.com) is not used for the website.
 - [ ] Optional, only if the plan is ever cancelled: move the domain's DNS to Cloudflare (free) so the website stays online without the plan. Ready to do: [DNS_MOVE.md](DNS_MOVE.md) and the import file [dns/canwetalkvoice.com.zone](dns/canwetalkvoice.com.zone). Needs the Serv client area login (to change nameservers) and a Cloudflare account. Also move the mailboxes (for example Zoho Mail) or they stop with the plan. Domain paid until 3 September 2027.
 - [x] Speed (16 Oct 2026): stopped the constant repainting on phones (install pulse, flag filter, first view fade). See LOG.
-- [ ] Speed, next step: split the dashboard and reader code out of the 500 KB page so the startup script stops blocking about half a second on slow phones. Re-check PageSpeed (mobile) after the deploy.
-- [ ] Tidy the first visit privacy notice (very tall on phones, its I agree button looks like plain text).
+- [x] Speed: pages carry only their own content, the script comes after the first picture (31 December 2026).
+- [x] First visit notice tidied and joined with the language choice (31 December 2026).
 
 ## Open items
 _From [PROGRESS.md](../PROGRESS.md)_

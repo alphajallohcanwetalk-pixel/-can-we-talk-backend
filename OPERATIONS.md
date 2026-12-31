@@ -28,6 +28,11 @@ The backend writes one JSON request log per response and includes an `x-request-
 
 When reporting a failure, capture the URL, UTC time, HTTP status, and `x-request-id`. Never include access tokens, API keys, or full request bodies.
 
+## Publishing and speed
+
+- A push to `main` runs `scripts/build-pages.mjs` (a page for every address) and `scripts/keep-files.mjs` (own copies of pictures and films), then publishes. See a build locally: `node scripts/preview.mjs dist 5600`.
+- `Speed check` in GitHub Actions measures home, /books and /foundation after each publishing. Started by hand on another branch, it builds and measures that branch before it goes live.
+
 ## Error monitoring
 
 For stack traces and crash notifications, add a server-side monitoring provider such as Sentry to the backend. Configure its DSN only as a Render secret. Do not put a server DSN or service credentials in `frontend/app.html`.

@@ -7,6 +7,8 @@ Website and reading app of The Misfit Voice Foundation and its founder, Alpha Am
 
 One website with two places: **Can We Talk?** (books, essays, audio, Book Club; midnight blue) and **The Misfit Voice Foundation** (the institution; green, front page canwetalkvoice.com/foundation). The `PLACE` list in frontend/app.html says which page belongs where.
 
+The home page asks which place: The Book Store (/books) or The Foundation (/foundation). Every page has its own address; `scripts/build-pages.mjs` writes them from frontend/app.html.
+
 ## Where it lives
 - Live: https://canwetalkvoice.com (foundation.canwetalkvoice.com forwards to it)
 - GitHub: https://github.com/alphajallohcanwetalk-pixel/-can-we-talk-backend (branch main)
