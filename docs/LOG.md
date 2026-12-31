@@ -8,7 +8,8 @@ Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 - **Changed (cPanel):** added smtp.canwetalkvoice.com as a subdomain, which gives it a DNS record and its own certificate (renewed by AutoSSL). Do not delete it. It covers alpha.jalloh@, books@ and info@.
 - **Checked:** mail. and smtp. answer on 465, 587 and 993 with a valid certificate; automatic setup answers correctly for the three mailboxes; website and foundation forwarding unchanged. Not checked: signing in with a real password, or on a real phone.
 - **Sent:** new Gmail app steps to Alpha's Hotmail address, at the owner's request. Sent again from Alvie's own Gmail with laptop steps added, copied to Alpha's webmail and B&A Developers. Steps kept in [EMAIL_ON_PHONES.md](EMAIL_ON_PHONES.md).
-- **Stopped at:** waiting to hear from Alpha that the phone accepted it.
+- **Alpha's answer:** the phone says "Couldn't open connection to server". Tested again: ports 993 and 465 answer from most of about 35 test points abroad, full certificate chain, TLS 1.2 and 1.3. Nothing found wrong on the server; canwetalkvoice.com without mail. gives no connection, which fits the message.
+- **Stopped at:** waiting for a photo of Alpha's server screen and whether webmail opens on the same phone.
 
 ## 31 December 2026, afternoon (LIVE: team roles)
 - **Team and roles** in the dashboard (it was "Team and backup"). The Director gives a person one or several roles, and creates, changes and deletes roles himself. Eight are ready: Events Manager, Social Media and Publications, Secretariat, Website and IT, Sales Manager, Books and Articles Editor, Finance, Readers and Community. Guide: [TEAM_ROLES.md](TEAM_ROLES.md).

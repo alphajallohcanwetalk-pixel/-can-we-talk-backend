@@ -40,6 +40,15 @@ The Gmail website on a laptop cannot open these mailboxes (Google stopped fetchi
 1. Open https://webmail.canwetalkvoice.com, sign in with the whole email address and the mailbox password, and bookmark the page.
 2. Or in Outlook, Apple Mail or Thunderbird: Add account, IMAP, and the settings from the table above.
 
+## "Couldn't open connection to server"
+The phone did not reach the mail server at all; the password was not checked yet. In this order:
+1. The server box says canwetalkvoice.com without `mail.` in front (that is the website, no mail there), or has a typing mistake or a space.
+2. Port and security do not match: 993 with SSL/TLS incoming, 465 with SSL/TLS outgoing. Not STARTTLS, not None.
+3. The network blocks mail, or the server has blocked that connection after wrong passwords. Open https://webmail.canwetalkvoice.com on the
+   same phone and network: if that page does not open either, switch between Wi-Fi and mobile data, or ask Registry Australia (1300 070 000) to unblock the address.
+A message about security or a certificate means a server name other than mail. or smtp. was used.
+Works at once on any phone: open webmail.canwetalkvoice.com in the browser, sign in, then Add to Home screen.
+
 ## If it still refuses
 - Open https://webmail.canwetalkvoice.com with the same address and password. If that refuses too, the password is wrong:
   set a new one in cPanel, Email Accounts, Manage.
