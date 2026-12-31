@@ -51,19 +51,22 @@ router.post('/:id/register', limit(60, 60), async (req, res) => {
     if (e2) return res.status(500).json({ error: 'Your registration could not be saved. Please try again.' });
     if (taken.reduce((n, r) => n + r.seats, 0) + seats > event.capacity) row.status = 'waitlist';
   }
-  let { error: saveError } = await supabaseAdmin.from('event_registrations').insert(row);
+  // The database counts again as it saves (migration 021), so two people taking the last seat in the
+  // same second cannot both get it. Its answer is the one that counts.
+  let { data: saved, error: saveError } = await supabaseAdmin.from('event_registrations').insert(row).select('status');
   // Already registered: the same answer, so the form cannot be used to find out who is coming.
   // Someone who cancelled and changed their mind gets their place back.
   if (saveError?.code === '23505') {
     const again = await supabaseAdmin.from('event_registrations').update({ ...row, status: row.status || 'new' })
-      .eq('event_id', event.id).eq('email', row.email).eq('status', 'cancelled').select('id');
+      .eq('event_id', event.id).eq('email', row.email).eq('status', 'cancelled').select('status');
     if (!again.error && !again.data?.length) return res.status(201).json({ ok: true, waitlist: row.status === 'waitlist' });
-    saveError = again.error;
+    saveError = again.error; saved = again.data;
   }
   if (saveError) return res.status(500).json({ error: 'Your registration could not be saved. Please try again.' });
-  sendEventRegistration(row.email, row.name, event, row.status === 'waitlist').catch((err) =>
+  const waitlist = (saved?.[0]?.status || row.status) === 'waitlist';
+  sendEventRegistration(row.email, row.name, event, waitlist).catch((err) =>
     console.error(JSON.stringify({ type: 'error', scope: 'event_email', message: err.message })));
-  res.status(201).json({ ok: true, waitlist: row.status === 'waitlist' });
+  res.status(201).json({ ok: true, waitlist });
 });
 
 router.get('/manage', requireAuth, can('events'), async (req, res) => {

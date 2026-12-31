@@ -175,10 +175,23 @@ router.post('/stripe', async (req, res) => {
     if (error) return res.status(500).json({ error: 'Could not update membership' });
   }
 
-  // Refunded in full in Stripe: the order leaves the sales figures and its eBook closes.
-  if (event.type === 'charge.refunded' && event.data.object.refunded && event.data.object.metadata?.order_id) {
-    const { error } = await supabaseAdmin.from('orders').update({ status: 'refunded' }).eq('id', event.data.object.metadata.order_id).in('status', ['paid', 'shipped']);
-    if (error) return res.status(500).json({ error: 'Could not update the order' });
+  // Refunded in full in Stripe: an order leaves the sales figures and its eBook closes; an audio chapter locks again.
+  if (event.type === 'charge.refunded' && event.data.object.refunded) {
+    const charge = event.data.object;
+    let about = charge.metadata || {};
+    // Chapters sold before the payment carried these details: ask the Checkout session it came from.
+    if (!about.order_id && !about.chapter_id && charge.payment_intent) {
+      try { about = (await stripe.checkout.sessions.list({ payment_intent: charge.payment_intent, limit: 1 })).data[0]?.metadata || {}; }
+      catch (err) { return res.status(500).json({ error: 'Could not look up the payment' }); }
+    }
+    if (about.order_id) {
+      const { error } = await supabaseAdmin.from('orders').update({ status: 'refunded' }).eq('id', about.order_id).in('status', ['paid', 'shipped']);
+      if (error) return res.status(500).json({ error: 'Could not update the order' });
+    }
+    if (about.chapter_id && about.chapter_purchase_user_id) {
+      const { error } = await supabaseAdmin.from('chapter_purchases').delete().eq('user_id', about.chapter_purchase_user_id).eq('chapter_id', about.chapter_id);
+      if (error) return res.status(500).json({ error: 'Could not lock the chapter' });
+    }
   }
 
   // A delayed payment (bank debit) that never arrived: the order was never paid.

@@ -4,6 +4,7 @@ import { stripe } from '../lib/stripe.js';
 import { requireAuth, can } from '../middleware/auth.js';
 import { stripDashes } from '../lib/validate.js';
 import { isOwnerAccount, optionalUser, ownedChapterIds } from '../lib/entitlements.js';
+import { oneCheckout } from '../lib/checkout.js';
 
 const router = express.Router();
 
@@ -54,19 +55,34 @@ router.post('/chapters/:chapterId/buy', requireAuth, async (req, res) => {
   if (owned) return res.status(409).json({ error: 'You already own this chapter' });
 
   try {
-    const session = await stripe.checkout.sessions.create({
-      mode: 'payment',
-      line_items: [{
-        price_data: { currency: 'usd', product_data: { name: chapter.title }, unit_amount: chapter.price_cents },
-        quantity: 1
-      }],
-      customer_email: req.user.email,
-      metadata: { chapter_purchase_user_id: req.user.id, chapter_id: chapter.id },
-      // Back to the listening room, which waits for the payment to land and
-      // then opens the chapter.
-      success_url: `${process.env.FRONTEND_APP_URL}#audio?chapter_unlocked=${chapter.id}`,
-      cancel_url: `${process.env.FRONTEND_APP_URL}#audio`
+    const bought = { chapter_purchase_user_id: req.user.id, chapter_id: chapter.id };
+    const { wait, session } = await oneCheckout(stripe, {
+      key: `chapter:${req.user.id}:${chapter.id}`,
+      mine: (m) => m.chapter_purchase_user_id === req.user.id && m.chapter_id === chapter.id,
+      // Not owned (checked above) although a payment page was finished: the money is on its way,
+      // unless it was refunded or the payment failed since.
+      saved: async (s) => {
+        if (!s.payment_intent) return false;
+        const pay = await stripe.paymentIntents.retrieve(s.payment_intent, { expand: ['latest_charge'] });
+        return pay.latest_charge?.refunded === true || !['succeeded', 'processing'].includes(pay.status);
+      },
+      open: () => stripe.checkout.sessions.create({
+        mode: 'payment',
+        line_items: [{
+          price_data: { currency: 'usd', product_data: { name: chapter.title }, unit_amount: chapter.price_cents },
+          quantity: 1
+        }],
+        customer_email: req.user.email,
+        metadata: bought,
+        // On the payment too, so a refund knows which chapter to lock again (webhooks.js).
+        payment_intent_data: { metadata: bought },
+        // Back to the listening room, which waits for the payment to land and
+        // then opens the chapter.
+        success_url: `${process.env.FRONTEND_APP_URL}#audio?chapter_unlocked=${chapter.id}`,
+        cancel_url: `${process.env.FRONTEND_APP_URL}#audio`
+      }),
     });
+    if (wait) return res.status(409).json({ error: wait });
     res.json({ checkout_url: session.url });
   } catch (error) {
     console.error('Chapter checkout failed:', JSON.stringify({ type: error.type, code: error.code, message: error.message }));

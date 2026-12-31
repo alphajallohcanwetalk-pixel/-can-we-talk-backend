@@ -4,6 +4,7 @@ import { stripe } from '../lib/stripe.js';
 import { requireAuth } from '../middleware/auth.js';
 import { isOwnerAccount, optionalUser, ebookBookIds } from '../lib/entitlements.js';
 import { bookPreview } from '../lib/preview.js';
+import { oneCheckout } from '../lib/checkout.js';
 
 const router = express.Router();
 
@@ -29,15 +30,25 @@ router.post('/subscribe', requireAuth, async (req, res) => {
   if (profile?.book_club_active) return res.status(409).json({ error: 'You are already a Book Club member' });
 
   try {
-    const session = await stripe.checkout.sessions.create({
-      mode: 'subscription',
-      // Omitting payment_method_types lets Stripe use the methods enabled in Dashboard.
-      line_items: [{ price: priceId, quantity: 1 }],
-      customer_email: req.user.email,
-      metadata: { book_club_user_id: req.user.id, plan },
-      success_url: `${process.env.FRONTEND_APP_URL}#bookclub?joined=1`,
-      cancel_url: `${process.env.FRONTEND_APP_URL}#bookclub`
+    const { wait, session } = await oneCheckout(stripe, {
+      key: `club:${req.user.id}`,
+      mine: (m) => m.book_club_user_id === req.user.id,
+      saved: async (s) => {
+        const { data, error } = await supabaseAdmin.from('book_club_subscriptions').select('id').eq('stripe_subscription_id', s.subscription).maybeSingle();
+        if (error) throw error;
+        return Boolean(data);
+      },
+      open: () => stripe.checkout.sessions.create({
+        mode: 'subscription',
+        // Omitting payment_method_types lets Stripe use the methods enabled in Dashboard.
+        line_items: [{ price: priceId, quantity: 1 }],
+        customer_email: req.user.email,
+        metadata: { book_club_user_id: req.user.id, plan },
+        success_url: `${process.env.FRONTEND_APP_URL}#bookclub?joined=1`,
+        cancel_url: `${process.env.FRONTEND_APP_URL}#bookclub`
+      }),
     });
+    if (wait) return res.status(409).json({ error: wait });
 
     res.json({ checkout_url: session.url });
   } catch (error) {

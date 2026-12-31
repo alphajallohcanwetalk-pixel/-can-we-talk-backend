@@ -70,6 +70,12 @@ test('a full event puts people on the waiting list; a closed or past one refuses
   }
 });
 
+test('when the last seat goes in the same second, the answer of the database counts', async () => {
+  answer = (c) => (c.path === 'events' ? [200, { ...event, capacity: 3 }] : c.path === 'event_registrations' ? [c.method === 'POST' ? 201 : 200, c.method === 'POST' ? [{ status: 'waitlist' }] : []] : undefined);
+  const res = await call('POST', '/events/ev1/register', { name: 'Ada', email: 'a@x.co', seats: 2 });
+  assert.deepEqual(await res.json(), { ok: true, waitlist: true });
+});
+
 test('bad registrations are refused, and registering twice looks the same as once', async () => {
   for (const b of [{ name: '', email: 'a@x.co' }, { name: 'A', email: 'nope' }, { name: 'A', email: 'a@x.co', seats: 99 }, { name: 'A', email: 'a@x.co', seats: 1.5 }]) assert.equal((await call('POST', '/events/ev1/register', b)).status, 400);
   answer = (c) => (c.path === 'events' ? [200, event] : c.path === 'event_registrations' ? (c.method === 'POST' ? [409, { code: '23505', message: 'duplicate' }] : [200, []]) : undefined);

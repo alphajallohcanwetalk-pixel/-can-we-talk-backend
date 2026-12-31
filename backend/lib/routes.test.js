@@ -325,6 +325,59 @@ test('cancelling the Book Club stops the next payment and says until when it sta
   } finally { stripe.subscriptions.update = real; s.close(); }
 });
 
+test('a chapter refunded in full locks again; a part refund changes nothing', async () => {
+  const about = { chapter_purchase_user_id: 'u1', chapter_id: 'c1' };
+  const gone = () => calls.filter((c) => c.path === 'chapter_purchases' && c.method === 'DELETE');
+  assert.equal((await stripeEvent('charge.refunded', { refunded: false, metadata: about })).status, 200);
+  assert.equal(gone().length, 0);
+  assert.equal((await stripeEvent('charge.refunded', { refunded: true, metadata: about })).status, 200);
+  assert.equal(gone()[0].url.searchParams.get('user_id'), 'eq.u1'); assert.equal(gone()[0].url.searchParams.get('chapter_id'), 'eq.c1');
+  // Bought before the payment itself carried the details.
+  const real = stripe.checkout.sessions.list; calls = [];
+  stripe.checkout.sessions.list = async (q) => (assert.equal(q.payment_intent, 'pi_1'), { data: [{ metadata: about }] });
+  try { assert.equal((await stripeEvent('charge.refunded', { refunded: true, metadata: {}, payment_intent: 'pi_1' })).status, 200); assert.equal(gone().length, 1); }
+  finally { stripe.checkout.sessions.list = real; }
+  answer = (c) => (c.path === 'chapter_purchases' ? [500, { message: 'down' }] : undefined);
+  assert.equal((await stripeEvent('charge.refunded', { refunded: true, metadata: about })).status, 500);
+});
+
+test('only one payment page can be open for the same membership or chapter', async () => {
+  const [{ default: bookclub }, { default: audiobook }] = await Promise.all([import('../routes/bookclub.js'), import('../routes/audiobook.js')]);
+  Object.assign(process.env, { STRIPE_PRICE_BOOKCLUB_MONTHLY: 'price_1', FRONTEND_APP_URL: 'https://x.test/' });
+  const s = express().use(express.json()).use('/bookclub', bookclub).use('/audiobook', audiobook).listen(0, '127.0.0.1');
+  await new Promise((ok) => s.once('listening', ok));
+  const post = (path, body) => realFetch(`http://127.0.0.1:${s.address().port}${path}`, { method: 'POST', headers: { 'content-type': 'application/json', ...signedIn }, body: JSON.stringify(body || {}) });
+  const join = () => post('/bookclub/subscribe', { plan: 'monthly' }), buy = () => post('/audiobook/chapters/c1/buy');
+  const api = stripe.checkout.sessions, real = { ...api, list: api.list, create: api.create, expire: api.expire, retrieve: api.retrieve }, pay = stripe.paymentIntents.retrieve;
+  const me = '11111111-1111-4111-8111-111111111111';
+  let recent = [], made = 0, closed = [];
+  api.list = () => ({ autoPagingToArray: async () => recent });
+  api.create = async (o) => { made += 1; await new Promise((r) => setTimeout(r, 30)); return { url: `https://pay.test/${made}`, o }; };
+  api.expire = async (id) => { closed.push(id); };
+  try {
+    answer = (c) => asUser(c) || (c.path === 'profiles' ? [200, { book_club_active: false, is_author: false }] : c.path === 'audiobook_chapters' ? [200, { id: 'c1', title: 'One', price_cents: 300 }] : undefined);
+    // Two presses in the same second: one page.
+    assert.deepEqual((await Promise.all([join(), join()])).map((r) => r.status).sort(), [200, 409]); assert.equal(made, 1);
+    // An older page still open is closed first; other people's pages are left alone.
+    recent = [{ id: 'cs_mine', status: 'open', metadata: { book_club_user_id: me } }, { id: 'cs_other', status: 'open', metadata: { book_club_user_id: 'x' } }, { id: 'cs_ch', status: 'open', metadata: { chapter_purchase_user_id: me, chapter_id: 'c1' } }];
+    assert.equal((await join()).status, 200); assert.deepEqual(closed, ['cs_mine']);
+    assert.equal((await buy()).status, 200); assert.deepEqual(closed, ['cs_mine', 'cs_ch']);
+    // Paid, but the news from Stripe has not arrived yet.
+    recent = [{ id: 'cs_paid', status: 'complete', subscription: 'sub_9', metadata: { book_club_user_id: me } }]; made = 0;
+    assert.equal((await join()).status, 409); assert.equal(made, 0);
+    // Paid in the moment it is being closed.
+    recent = [{ id: 'cs_mine', status: 'open', metadata: { book_club_user_id: me } }];
+    api.expire = async () => { throw new Error('not open'); }; api.retrieve = async () => ({ status: 'complete' });
+    assert.equal((await join()).status, 409); assert.equal(made, 0);
+    // A chapter bought, refunded, and wanted again.
+    recent = [{ id: 'cs_ch', status: 'complete', payment_intent: 'pi_1', metadata: { chapter_purchase_user_id: me, chapter_id: 'c1' } }];
+    stripe.paymentIntents.retrieve = async () => ({ status: 'succeeded', latest_charge: { refunded: false } });
+    assert.equal((await buy()).status, 409);
+    stripe.paymentIntents.retrieve = async () => ({ status: 'succeeded', latest_charge: { refunded: true } });
+    assert.equal((await buy()).status, 200);
+  } finally { Object.assign(api, real); stripe.paymentIntents.retrieve = pay; s.close(); }
+});
+
 test('people who share one address (mobile network, event wifi) can all read the site', async () => {
   const { readFileSync } = await import('node:fs');
   const [, reads] = readFileSync(new URL('../server.js', import.meta.url), 'utf8').match(/app\.use\('\/api', limit\(15, (\d+), \{ skip: \(req\) => !reads\(req\) \}\)/);
