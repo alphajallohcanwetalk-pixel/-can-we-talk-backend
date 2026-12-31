@@ -120,7 +120,7 @@ app.use('/api/newsletter', newsletterRoutes);
 // cannot be used to flood the log.
 app.use('/api/telemetry', limit(1, 60), telemetryRoutes);
 app.use('/api/shipping', shippingRoutes);
-app.use('/api/contact', limit(60, 25, { skip: (req) => req.method !== 'POST' || req.path !== '/' }), contactRoutes);
+app.use('/api/contact', limit(60, 25, { skip: (req) => req.method !== 'POST' || !['/', '/words'].includes(req.path) }), contactRoutes);
 app.use('/api/gallery', trackChanges('gallery'), galleryRoutes);
 app.use('/api/posts', trackChanges('posts'), postRoutes);
 app.use('/api/events', trackChanges('events'), eventRoutes);

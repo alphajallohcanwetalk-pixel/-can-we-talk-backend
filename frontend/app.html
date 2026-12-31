@@ -28,12 +28,6 @@
 <style id="i18n-wait">html.i18n-wait body{visibility:hidden}
 html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){unicode-bidi:plaintext}</style>
 <script>
-  (function(){
-    var m = location.pathname.match(/^\/(essay|book)\/([0-9a-f-]{36})(?:\.html)?\/?$/i);
-    if(m) location.replace('/' + location.search + '#' + m[1].toLowerCase() + '-' + m[2]);
-  })();
-</script>
-<script>
   // Google Play build. Inside the app distributed through the Play Store,
   // Google requires its own billing for digital goods, so that build sells
   // printed books only and hides eBook, audiobook and Book Club purchases.
@@ -80,12 +74,12 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <meta name="twitter:image" content="https://canwetalkvoice.com/icons/share-1200x630-v1.jpg">
 <link rel="canonical" href="https://canwetalkvoice.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://canwetalkvoice.com/#website","url":"https://canwetalkvoice.com/","name":"canwetalkvoice.com","alternateName":["Can We Talk?","The Misfit Voice"],"publisher":{"@id":"https://canwetalkvoice.com/#foundation"}},{"@type":"Organization","@id":"https://canwetalkvoice.com/#foundation","name":"The Misfit Voice Foundation","slogan":"One Humanity. Many Voices. A Shared Future.","url":"https://canwetalkvoice.com/foundation","logo":"https://canwetalkvoice.com/icons/icon-512-v3.png","email":"info@canwetalkvoice.com","founder":{"@id":"https://canwetalkvoice.com/#author"}},{"@type":"Person","@id":"https://canwetalkvoice.com/#author","name":"Alpha Amadu Jalloh","alternateName":"The Misfit Voice","url":"https://canwetalkvoice.com/","nationality":"Sierra Leonean","jobTitle":"Author and columnist"}]}</script>
-<link rel="icon" type="image/svg+xml" href="art/logo-v1.svg">
-<link rel="preload" as="image" href="art/banner-v1.webp" media="(min-width: 901px)">
-<link rel="preload" as="image" href="art/banner-phone-v1.webp" media="(max-width: 900px)">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/art/logo-v1.svg">
+<link rel="preload" as="image" href="/art/banner-v1.webp" media="(min-width: 901px)">
+<link rel="preload" as="image" href="/art/banner-phone-v1.webp" media="(max-width: 900px)">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#142923">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon-v3.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-v3.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -96,19 +90,19 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <link rel="dns-prefetch" href="https://ppojnjgzrolzjmtblgwf.supabase.co">
 <link rel="preconnect" href="https://can-we-talk-backend.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://can-we-talk-backend.onrender.com">
-<link rel="preload" as="font" type="font/woff2" href="fonts/inter-normal-ucc73fwr.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/alegreya-normal-v41.woff2" crossorigin>
-<style>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-normal-ucc73fwr.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/alegreya-normal-v41.woff2" crossorigin>
+<style data-site>
   /* Fonts are served from this site (one request less, no third party). Latin only. */
-  @font-face{font-family:'Caveat'; font-style:normal; font-weight:600; font-display:swap; src:url('fonts/caveat-normal-wnznhac5.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-  @font-face{font-family:'Alegreya'; font-style:normal; font-weight:400 900; font-display:swap; src:url('fonts/alegreya-normal-v41.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-  @font-face{font-family:'Alegreya'; font-style:italic; font-weight:400 900; font-display:swap; src:url('fonts/alegreya-italic-v41.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-  @font-face{font-family:'Alegreya'; font-style:normal; font-weight:400 900; font-display:swap; src:url('fonts/alegreya-normal-ext-v41.woff2') format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-  @font-face{font-family:'Alegreya'; font-style:normal; font-weight:400 900; font-display:swap; src:url('fonts/alegreya-normal-cyr-v41.woff2') format('woff2'); unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
-  @font-face{font-family:'Inter'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-  @font-face{font-family:'Inter'; font-style:normal; font-weight:500; font-display:swap; src:url('fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-  @font-face{font-family:'Inter'; font-style:normal; font-weight:600; font-display:swap; src:url('fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-  @font-face{font-family:'Inter'; font-style:normal; font-weight:700; font-display:swap; src:url('fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Caveat'; font-style:normal; font-weight:600; font-display:swap; src:url('/fonts/caveat-normal-wnznhac5.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Alegreya'; font-style:normal; font-weight:400 900; font-display:swap; src:url('/fonts/alegreya-normal-v41.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Alegreya'; font-style:italic; font-weight:400 900; font-display:swap; src:url('/fonts/alegreya-italic-v41.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Alegreya'; font-style:normal; font-weight:400 900; font-display:swap; src:url('/fonts/alegreya-normal-ext-v41.woff2') format('woff2'); unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+  @font-face{font-family:'Alegreya'; font-style:normal; font-weight:400 900; font-display:swap; src:url('/fonts/alegreya-normal-cyr-v41.woff2') format('woff2'); unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+  @font-face{font-family:'Inter'; font-style:normal; font-weight:400; font-display:swap; src:url('/fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Inter'; font-style:normal; font-weight:500; font-display:swap; src:url('/fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Inter'; font-style:normal; font-weight:600; font-display:swap; src:url('/fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+  @font-face{font-family:'Inter'; font-style:normal; font-weight:700; font-display:swap; src:url('/fonts/inter-normal-ucc73fwr.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
   :root{
     /* The Foundation's palette. */
     --forest:#142923; --forest-mid:#2b4d42; --gold:#D7B16D; --terracotta:#9B4F32; --midnight:#202C39; --ivory:#F8F4EB;
@@ -2001,7 +1995,11 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .lang-sheet .ls-note a, .lang-draft-note a{color:var(--forest-mid); text-decoration:underline; font-weight:600;}
   .lang-draft-note{display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; padding:6px 44px 6px 16px; position:relative;
     background:#fff6dd; color:#5c4300; font-size:0.84rem; border-bottom:1px solid rgba(138,90,0,0.18);}
-  .lang-draft-note[hidden]{display:none;}
+  .lang-draft-note[hidden]{display:none;} .lang-draft-note .text-link, .lang-sheet .ls-note .text-link{font-size:inherit; padding:4px 0; color:#7a3d25;}
+  .wh-panel{overflow:auto;} .wh-panel p{line-height:1.6;} .wh-hello p + p{margin-top:10px;} .wh-panel .h-ctas{margin-top:18px;}
+  .wh-list{display:grid; gap:18px;} .wh-item{display:grid; gap:6px;} .wh-item b{font:700 1.15rem/1.3 'Alegreya',serif;} .wh-item small{font-size:.92rem; color:var(--ink-soft);}
+  .wh-panel input{width:100%; min-height:46px; padding:10px 14px; border:1px solid #b9ae96; border-radius:6px; background:#fff; font:1rem 'Inter',sans-serif; color:var(--ink);} .wh-name{display:block; margin-top:20px;} .wh-name span{display:block; font-size:.92rem; margin-bottom:6px; color:var(--ink-soft);}
+  .wh-say{margin-top:12px; font-weight:600;} .wh-say:empty{display:none;}
   .lang-draft-note .ldn-close{position:absolute; right:4px; top:50%; transform:translateY(-50%); width:36px; height:36px; border:0; background:none; color:inherit; font-size:1.1rem; cursor:pointer;}
   html[dir="rtl"] .lang-draft-note{padding:6px 16px 6px 44px;} html[dir="rtl"] .lang-draft-note .ldn-close{right:auto; left:4px;}
   #consentBanner{position:fixed; left:0; right:0; bottom:0; z-index:5500; display:none;
@@ -2012,6 +2010,11 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   @keyframes cbUp{from{transform:translateY(100%);} to{transform:none;}}
   .cb-inner{max-width:1100px; margin:0 auto; padding:18px 22px; display:flex; gap:20px;
     align-items:center; justify-content:space-between; flex-wrap:wrap;}
+  .cb-lang-part{flex:1 1 480px; min-width:0;} #welcomeTitle{font:700 1.35rem/1.2 'Alegreya',serif; color:var(--ivory);}
+  .cb-langs{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .cb-langs button{min-height:44px; padding:8px 15px; border:1px solid rgba(248,244,235,.42); border-radius:6px; background:none; color:var(--ivory); font:600 .98rem/1.2 'Inter',sans-serif; cursor:pointer; transition:background .2s, border-color .2s, transform .18s;}
+  .cb-langs button:hover{border-color:var(--gold);} .cb-langs button:active{transform:scale(.96);} .cb-langs button[aria-pressed="true"]{background:var(--ivory); color:#142923; border-color:var(--ivory);} .cb-langs .cb-all{color:var(--gold); border-color:transparent; text-decoration:underline; text-underline-offset:4px;}
+  .cb-text .cb-actions{margin-top:12px;}
   .cb-text{flex:1 1 420px; min-width:0;}
   .cb-text strong{display:block; font-size:0.95rem; margin-bottom:4px;}
   .cb-text span{font-size:0.83rem; color:rgba(255,255,255,0.78); line-height:1.6;}
@@ -2048,13 +2051,6 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 
   /* Views fade and lift slightly as they become active. */
 
-  /* Page content is simply there when you scroll to it. Only the bookshelves and the photo
-     gallery arrive: each cover rises a little, one after another, once. */
-  html.reveal-ready [data-reveal-stagger]:not(.is-in) > *{opacity:0; transform:translate3d(0, 16px, 0);}
-  html.reveal-ready [data-reveal-stagger].is-arriving > *{
-    transition:opacity .45s cubic-bezier(.23,1,.32,1), transform .45s cubic-bezier(.23,1,.32,1);}
-
-
   /* ---------- Scrollbar ----------
      The default bar is a grey system artefact sitting against a warm page. This
      is the same width, so nothing reflows, but it belongs to the site. */
@@ -2081,6 +2077,28 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
        box-shadow var(--dur) var(--ease-soft), opacity var(--dur-fast);}
   .btn:hover{transform:translateY(-2px);}
   .btn:active{transform:translateY(0) scale(.97);}
+  /* A gold button catches the light once when pointed at. Links that lead on lengthen their line. */
+  .btn-primary{position:relative; overflow:hidden;}
+  .btn-primary::before{content:''; position:absolute; inset:-2px auto -2px 0; width:42%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform:translateX(-120%) skewX(-18deg); pointer-events:none;}
+  @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    .btn-primary:hover::before{transform:translateX(340%) skewX(-18deg); transition:transform .75s var(--ease-out);}
+    .text-link, .read-more, .prog .go{text-decoration-color:color-mix(in srgb, currentColor 45%, transparent); transition:text-underline-offset .22s var(--ease-out), text-decoration-color .22s;}
+    .text-link:hover, .read-more:hover, .prog:hover .go{text-underline-offset:7px; text-decoration-color:currentColor;}
+    .prog::before{transition:background-position .9s var(--ease-out);} .prog:hover::before{background-position:calc(50% + 30px) 50%;}
+    .opts a{transition:color .2s;}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    #tabbar button.active svg{animation:tabPop .38s var(--ease-out);}
+    .cart-badge{animation:tabPop .38s var(--ease-out);}
+    /* The ink line writes itself as the page goes down and goes back into the pen on the way up. The banner drifts a little behind the page. */
+    @supports (animation-timeline:view()){
+      .ink path{animation:inkWrite linear both; animation-timeline:view(); animation-range:entry 30% cover 58%;}
+      .band.big{animation:bandWalk linear both; animation-timeline:view();}
+    }
+  }
+  @keyframes tabPop{0%{transform:scale(.8);} 60%{transform:scale(1.14);} 100%{transform:none;}}
+  @keyframes inkWrite{from{stroke-dashoffset:1;} to{stroke-dashoffset:0;}}
+  @keyframes bandWalk{from{background-position:0 0;} to{background-position:96px 0;}}
   .btn:disabled{opacity:.55; transform:none; cursor:not-allowed;}
   .icon-btn{transition:transform var(--dur-fast) var(--ease-out), background var(--dur);}
   .icon-btn:active{transform:scale(.9);}
@@ -2365,27 +2383,27 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   body[data-view="home"] .masthead{display:block;}
   .mh-text{position:relative; z-index:2;}
   .mh-domain{font:600 clamp(1.15rem, 2.3vw, 2.1rem)/1 'Alegreya',serif;}
-  .masthead h1{color:var(--ivory); font-weight:700; text-transform:uppercase; font-size:clamp(1.9rem, 4.9vw, 4.7rem); line-height:1; margin-top:.36em; letter-spacing:.01em;}
-  .masthead h1 span{display:flex; align-items:center; justify-content:center; gap:.7em; color:var(--gold); font-weight:600; font-size:.56em; letter-spacing:.24em; text-indent:.24em; margin-top:.28em;}
-  .masthead h1 span::before, .masthead h1 span::after{content:''; height:1px; width:1.7em; background:var(--gold);}
+  .masthead .mh-name{color:var(--ivory); font-weight:700; text-transform:uppercase; font-size:clamp(1.9rem, 4.9vw, 4.7rem); line-height:1; margin-top:.36em; letter-spacing:.01em;}
+  .masthead .mh-name span{display:flex; align-items:center; justify-content:center; gap:.7em; color:var(--gold); font-weight:600; font-size:.56em; letter-spacing:.24em; text-indent:.24em; margin-top:.28em;}
+  .masthead .mh-name span::before, .masthead .mh-name span::after{content:''; height:1px; width:1.7em; background:var(--gold);}
   .mh-motto{font:italic 500 clamp(1.1rem, 2.4vw, 2.1rem)/1.3 'Alegreya',serif; margin-top:.7em; text-wrap:balance;}
   @media(min-width:901px){
     /* On a short laptop screen the banner gives way, so the doors under it are on the first screen too. */
-    .masthead{background:var(--forest) url('art/banner-v1.webp') center bottom/cover no-repeat; aspect-ratio:1600/434; max-height:clamp(250px, calc(100vh - 400px), 520px); width:100%;}
-    .mh-domain{font-size:clamp(1.05rem, min(2.3vw, 4.2vh), 2.1rem);} .masthead h1{font-size:clamp(1.9rem, min(4.9vw, 9vh), 4.7rem);} .mh-motto{font-size:clamp(1.05rem, min(2.4vw, 4.4vh), 2.1rem);}
+    .masthead{background:var(--forest) url('/art/banner-v1.webp') center bottom/cover no-repeat; aspect-ratio:1600/434; max-height:clamp(250px, calc(100vh - 400px), 520px); width:100%;}
+    .mh-domain{font-size:clamp(1.05rem, min(2.3vw, 4.2vh), 2.1rem);} .masthead .mh-name{font-size:clamp(1.9rem, min(4.9vw, 9vh), 4.7rem);} .mh-motto{font-size:clamp(1.05rem, min(2.4vw, 4.4vh), 2.1rem);}
     .mh-text{position:absolute; inset:0 24% 12%; display:flex; flex-direction:column; align-items:center; justify-content:center; white-space:nowrap;}
   }
   @media(max-width:900px){
     .masthead{padding:22px 16px 0;}
     .mh-domain{display:none;}
-    .masthead h1{font-size:clamp(1.75rem, 8.6vw, 3.4rem); margin-top:0;}
+    .masthead .mh-name{font-size:clamp(1.75rem, 8.6vw, 3.4rem); margin-top:0;}
     .masthead{--art-h:clamp(142px, 44vw, 390px);}
-    .masthead::after{content:''; position:absolute; left:0; right:0; bottom:0; height:var(--art-h); background:url('art/banner-phone-v1.webp') center/cover no-repeat;
+    .masthead::after{content:''; position:absolute; left:0; right:0; bottom:0; height:var(--art-h); background:url('/art/banner-phone-v1.webp') center/cover no-repeat;
       -webkit-mask:linear-gradient(transparent, #000 24%); mask:linear-gradient(transparent, #000 24%);}
     .mh-text{padding-bottom:calc(var(--art-h) + 6px);}
   }
   /* A phone on its side: keep the two doors on the first screen. */
-  @media(max-width:900px) and (max-height:500px){ .masthead{--art-h:84px; padding-top:8px;} .masthead h1{font-size:2.1rem;} .door-plates a{min-height:48px;} }
+  @media(max-width:900px) and (max-height:500px){ .masthead{--art-h:84px; padding-top:8px;} .masthead .mh-name{font-size:2.1rem;} }
 
   /* The opening moment, once per visit: the sun warms, its light runs along the gold ribbon
      from the drum to the pen, and the motto is written as it passes. Decoration only: with
@@ -2415,41 +2433,86 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   }
 
   /* ---------- Home ---------- */
-  /* Two doors, straight under the banner: take a book, or come in and meet the Foundation. */
-  .doors{position:relative; overflow:hidden; isolation:isolate;}
-  .doors > .wrap{display:grid; grid-template-columns:minmax(0, 1.28fr) minmax(0, 1fr);}
-  .door{position:relative; display:flex; flex-direction:column; padding:30px 0 42px;}
-  .door::before{content:''; position:absolute; z-index:-1; inset-block:0;}
-  .door-books{color:var(--ivory); padding-inline-end:46px;} .door-books::before{background:var(--forest); inset-inline:-50vw 0;}
-  .door-found{padding-inline-start:46px;} .door-found::before{background:var(--ivory); inset-inline:0 -50vw;}
-  .door h2{font-size:clamp(1.65rem, 2.4vw, 2.1rem); line-height:1.1;} .door-books h2{color:var(--ivory);}
+  /* The choice, straight under the banner: the book store, or the Foundation. */
+  .choose{background:var(--ivory);}
+  .choose > h2{text-align:center; padding:16px 20px 15px; font-size:clamp(1.45rem, 2.1vw, 1.9rem); line-height:1.15;}
+  .cd-row{display:grid; grid-template-columns:1fr 1fr;}
+  .cd{position:relative; isolation:isolate; overflow:hidden; display:flex; min-height:clamp(290px, calc(100vh - 590px), 440px); color:var(--ivory);}
+  .cd-books{background:#202C39;} .cd-found{background:#142923;}
+  .cd-text{display:flex; flex-direction:column; justify-content:center; align-items:flex-start; width:min(350px, 52%); padding:30px 0;}
+  .cd-books .cd-text{margin-inline-start:max(28px, calc(50vw - 562px));} .cd-found .cd-text{margin-inline-start:46px;}
+  .cd h3{color:var(--ivory); font-size:clamp(1.9rem, 2.9vw, 2.7rem); line-height:1.02;}
+  .cd p{margin:12px 0 22px; font-size:1.05rem; line-height:1.5; color:#dfe5e0;}
+  .btn.cd-link{position:static; overflow:visible;} .btn.cd-link::before{display:none;} .cd-link::after{content:''; position:absolute; z-index:1; inset:0;}
+  .btn-ivory{background:var(--ivory); color:#142923;} .btn-ivory:hover{background:#fff;}
+  .cd-art{position:absolute; z-index:0; inset-inline-end:clamp(18px, 3vw, 48px); bottom:0; height:100%; width:44%; display:flex; align-items:flex-end; justify-content:center; gap:14px;}
+  .cd-art::before{content:''; position:absolute; bottom:0; inset-inline:-60px; height:34px; background:linear-gradient(#e2c083, #8e6c34 24%, #6c5023);}
+  .cd-book{position:relative; z-index:2; margin-bottom:33px; flex:0 1 40%; border-radius:2px 5px 5px 2px; overflow:hidden; box-shadow:14px 6px 22px -8px rgba(0,0,0,.7); transform-origin:50% 100%; transition:transform .45s cubic-bezier(.2,.7,.3,1);}
+  .cd-book img{width:100%; height:auto; max-height:min(300px, calc(100vh - 620px + 140px)); object-fit:cover;}
+  .cd-book + .cd-book{margin-inline-start:-6px;}
+  .cd-photo{position:absolute; z-index:-2; inset-block:0; inset-inline-end:0; width:68%; height:100%; object-fit:cover; object-position:50% 20%; transition:transform 1.1s cubic-bezier(.2,.7,.3,1);}
+  .cd-found::before{content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg, #142923 34%, rgba(20,41,35,.72) 56%, rgba(20,41,35,.08) 88%);} [dir="rtl"] .cd-found::before{transform:scaleX(-1);}
+  @media(hover:hover) and (pointer:fine){
+    .cd:hover .cd-book:first-child{transform:rotate(-3deg) translateY(-5px);} .cd:hover .cd-book + .cd-book{transform:rotate(3deg) translateY(-5px);}
+    .cd .cd-book.cd-book:hover{transform:translateY(-12px);} .cd:hover .cd-photo{transform:scale(1.045);}
+  }
+  @media(max-width:900px){
+    .choose > h2{padding:12px 16px 11px; font-size:1.32rem;}
+    .cd-row{grid-template-columns:minmax(0, 1fr);}
+    .cd{min-height:clamp(178px, calc((100svh - 480px) / 2), 250px);}
+    .cd .cd-text{width:58%; margin-inline-start:18px; padding:16px 0;}
+    .cd h3{font-size:1.62rem;} .cd p{margin:6px 0 12px; font-size:.94rem; line-height:1.38;}
+    .cd .btn{padding:11px 16px; font-size:.92rem;}
+    .cd-art{width:38%; inset-inline-end:12px; gap:0;} .cd-art::before{height:20px; inset-inline:-10px -20px;} .cd-book{margin-bottom:19px; flex-basis:60%;} .cd-book + .cd-book{margin-inline-start:-22%;}
+    .cd-book img{max-height:150px;}
+    .cd-photo{width:72%;}
+  }
+  @media(min-width:600px) and (max-width:900px){ .cd .cd-text{margin-inline-start:28px; width:48%;} .cd-book{flex-basis:36%;} .cd-book + .cd-book{margin-inline-start:0;} .cd-book img{max-height:200px;} }
+
+  /* The options of a place, always in reach while its front page scrolls. The gold line follows the reader. */
+  .opts{position:sticky; top:var(--hdr-h); z-index:185; background:var(--ivory); border-bottom:1px solid #ddd2ba;}
+  .opts-in{position:relative; display:flex; gap:4px; max-width:1180px; margin:0 auto; padding:0 20px; overflow-x:auto; scrollbar-width:none;}
+  .opts-in::-webkit-scrollbar{display:none;}
+  .opts a{flex:none; padding:15px 12px 14px; font-size:.95rem; font-weight:600; line-height:1.3; white-space:nowrap; color:var(--ink-soft);}
+  .opts a:hover, .opts a[aria-current]{color:var(--ink);}
+  .opts-line{position:absolute; bottom:0; left:0; width:1px; height:3px; background:var(--terracotta); transform-origin:0 50%; transition:transform .38s cubic-bezier(.2,.7,.3,1);}
+  .view:has(> .opts) > [id]{scroll-margin-top:calc(var(--hdr-h) + 50px);}
+  @media(min-width:1200px){ body:is([data-view="books-catalog"], [data-view="foundation"]) .mainnav{position:relative; top:0;} }
+
+  /* The book store */
+  .st-hero{padding:44px 0 40px;} .st-hero p{margin-top:12px;}
+  .page-hero.st-hero + .opts + .st-books{padding:52px 0 84px;}
+  .st-signed{background:#202C39; color:var(--ivory); padding:64px 0;}
+  .st-signed .wrap{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:20px 56px; align-items:center;}
+  .st-signed h2, .st-club h2{color:var(--ivory); font-size:clamp(2rem, 3.6vw, 2.9rem);} .st-signed p, .st-club p{margin-top:14px; font-size:1.08rem; line-height:1.6; color:#d5dbe0; max-width:52ch;}
+  .ink{grid-column:1; width:100%; height:74px; overflow:visible;} .ink path{fill:none; stroke:var(--gold); stroke-width:3.5; stroke-linecap:round; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:0;}
+  .st-sign{grid-column:2; grid-row:1 / 3; display:grid; grid-template-columns:1fr 1fr; gap:26px;}
+  .st-sign a{display:block; font:700 1.15rem/1.2 'Alegreya',serif;} .st-sign img{width:100%; aspect-ratio:3/4.3; object-fit:cover; border-radius:2px 5px 5px 2px; box-shadow:0 20px 30px -14px rgba(0,0,0,.7); margin-bottom:14px; transition:transform .3s cubic-bezier(.2,.7,.3,1);}
+  .st-sign a:hover span{text-decoration:underline; text-underline-offset:4px;} @media(hover:hover){ .st-sign a:hover img{transform:translateY(-6px);} }
+  .st-club{background:var(--terracotta); color:var(--ivory); padding:64px 0;} .st-club p{color:#f6e6dc;}
+  .st-club .wrap{display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:36px 64px; align-items:center;} .st-club .btn, .involve .btn{margin-top:24px;}
+  .st-plans{list-style:none;} .st-plans li{display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:4px 20px; padding:20px 0; border-top:1px solid rgba(248,244,235,.4);} .st-plans li:last-child{border-bottom:1px solid rgba(248,244,235,.4);}
+  .st-plans b{font:700 1.5rem/1.2 'Alegreya',serif;} .st-plans span{font:700 1.9rem/1 'Alegreya',serif;} .st-plans small{font:500 1rem 'Inter',sans-serif;} .st-plans em{grid-column:1 / -1; font-style:normal; font-size:.98rem; color:#f6e6dc;}
+  .st-help{font-size:1.08rem; line-height:1.65; margin-bottom:22px; max-width:62ch;}
+  .fo-bio{margin-top:16px; font-size:1.08rem; line-height:1.7; max-width:62ch;} .founder h2{font-size:clamp(2rem, 4vw, 3rem);}
+  .fd-events{background:var(--midnight); color:var(--ivory);} .fd-events .next-event .wrap{padding-top:56px; padding-bottom:22px;} .fd-more{display:flex; flex-wrap:wrap; gap:4px 28px; padding-bottom:40px;} .fd-more .text-link{color:var(--gold);}
+  .fd-values{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2fr); gap:20px 56px; padding:52px 0 64px;} .fd-values h2{font-size:clamp(1.8rem, 3vw, 2.4rem);}
+  .next-door{padding:46px 0; color:var(--ivory);} .next-door .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px 40px;} .next-door h2{color:var(--ivory); font-size:clamp(1.8rem, 3.2vw, 2.6rem);} .next-door p{margin-top:8px; font-size:1.05rem; color:#dfe5e0; max-width:56ch;}
+  .nd-found{background:#142923;} .nd-books{background:#202C39;}
+  @media(max-width:900px){ .st-signed .wrap, .st-club .wrap, .fd-values{grid-template-columns:minmax(0, 1fr);} .ink{height:52px;} .st-sign{grid-column:1; grid-row:auto; max-width:420px;} .st-signed, .st-club{padding:48px 0;} .opts-in{padding:0 8px;} .page-hero.st-hero + .opts + .st-books{padding:34px 0 60px;} .st-hero{padding:28px 0 26px;} }
+
+  /* An essay at its own address: a plain page to read. */
+  .ea-hero h1{max-width:18em;} .ea-crumb{display:flex; flex-wrap:wrap; gap:4px 10px; font-size:.92rem; color:#c8d2cc; margin-bottom:26px;} .ea-crumb a{text-decoration:underline; text-underline-offset:3px;}
+  .ea-cat{display:block; margin-bottom:10px; font-weight:600; color:var(--gold);} .ea-hero .ea-by{margin-top:14px;}
+  .ea-body{max-width:calc(68ch + 56px); padding-top:44px; padding-bottom:84px;} .ea-cover{width:100%; max-height:520px; object-fit:contain; background:#e9e1cf; border-radius:6px; margin-bottom:34px;}
+  .ea-body .essay-page{font-family:'Alegreya',serif; font-size:1.24rem; line-height:1.72; min-height:40vh;} .ea-body .essay-page p{margin-bottom:1.1em;} .ea-more{display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; margin-top:44px;}
+
   .h-ctas{display:flex; flex-wrap:wrap; align-items:center; gap:12px 14px; margin-top:24px;}
-  .door .h-ctas{margin-top:auto; padding-top:24px;}
-  .door-plates{display:none;}
-
-  /* The shelf: real covers standing on it, each with its price and its Buy button beside it. */
-  .hb-shelf{--bk:180px; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:26px; margin-top:20px; border-bottom:10px solid; border-image:linear-gradient(#e2c083, #8e6c34) 1;}
-  .hb{display:flex; align-items:flex-end; gap:14px; min-width:0;}
-  .hb-cover{flex:none; display:block; height:var(--bk); border-radius:2px 4px 4px 2px; overflow:hidden; background:#21443a; box-shadow:12px 0 18px -10px rgba(0,0,0,.65); transform-origin:50% 100%; transition:transform .22s cubic-bezier(.23,1,.32,1);}
-  .hb-cover img{height:100%; width:auto; max-width:calc(var(--bk) * .8); object-fit:cover;}
-  .hb-cover span{display:grid; place-items:center; height:100%; width:calc(var(--bk) * .67); padding:10px; text-align:center; font:700 1rem/1.15 'Alegreya',serif; color:var(--gold);}
-  .hb-body{flex:1; min-width:0; align-self:center; padding-bottom:4px;}
-  .hb h3{font-size:1.22rem; line-height:1.14; color:var(--ivory);} .hb h3 a:hover{text-decoration:underline; text-underline-offset:4px;}
-  .hb-price{margin-top:6px; min-height:1.6em; font-size:.95rem; color:#cfd8d2;}
-  .hb .btn{margin-top:10px; padding:11px 14px; width:max-content; max-width:100%; text-align:center;}
-  .hb-sign{display:block; width:fit-content; margin-top:10px; font-size:.92rem; line-height:1.35; color:var(--gold); text-decoration:underline; text-underline-offset:4px;}
-  .hb-by{display:flex; align-items:center; gap:14px; margin-top:22px; font-size:1rem; line-height:1.5; color:#dfe5e0;}
-  .hb-by img, .hb-by i{flex:none; width:56px; height:56px; border-radius:50%; background:#21443a center/cover no-repeat;}
-  .door-books .btn-ghost{border-color:rgba(248,244,235,.45); color:var(--ivory);}
-  @media(hover:hover) and (pointer:fine){ .hb-cover:hover{transform:translateY(-5px);} }
-
   /* The Foundation: people first, then what it stands for. */
   .df-photo{position:relative; height:200px; margin-top:20px; border-radius:6px; overflow:hidden; background:#2f3a33;}
   .df-photo img{width:100%; height:100%; object-fit:cover; object-position:50% 22%;}
   .df-photo::after{content:''; position:absolute; inset:0; background:linear-gradient(transparent 38%, rgba(15,31,26,.88));}
   .df-photo h3{position:absolute; z-index:1; inset-inline:18px; bottom:14px; color:var(--ivory); font-size:clamp(1.7rem, 2.7vw, 2.25rem); line-height:1.02;}
-  .door-found > p{margin-top:18px; font-size:1.05rem; line-height:1.62;}
-  .door-found .text-link{padding:8px 0;}
 
   .next-event{background:var(--midnight); color:var(--ivory);}
   .next-event .wrap{display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:36px; padding-top:28px; padding-bottom:28px;}
@@ -2459,29 +2522,11 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .next-event h2{color:var(--ivory); font-size:1.5rem;}
   .next-event .ne-body p{margin-top:6px; font-size:.98rem; line-height:1.55; color:#d5d9dc; max-width:66ch;}
 
-  @media(max-width:1080px) and (min-width:901px){ .hb-shelf{--bk:160px; column-gap:18px;} .hb{gap:13px;} .hb h3{font-size:1.08rem;} .door-books{padding-inline-end:32px;} .door-found{padding-inline-start:32px;} }
   @media(max-width:900px){
-    /* On a phone the doors are two plates side by side, so both are one tap away, then each opens below. */
-    .door-plates{display:grid; grid-template-columns:1fr 1fr;}
-    .door-plates a{display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:58px; padding:8px 16px; font:700 1.16rem/1.12 'Alegreya',serif; background:var(--gold); color:var(--forest);}
-    .door-plates a + a{background:var(--ivory);}
-    .door-plates a::after{content:''; flex:none; width:8px; height:8px; border:solid; border-width:2px 2px 0 0; transform:rotate(45deg);} [dir="rtl"] .door-plates a::after{transform:rotate(-135deg);}
-    .doors > .wrap{display:block; padding:0;}
-    .door{padding:24px 16px 30px;} .door::before{inset-inline:0;}
-    .hb-shelf{--bk:172px; margin-top:16px;} .hb-by{margin-top:20px;}
     .df-photo{height:clamp(190px, 52vw, 380px); margin-top:16px;}
     .next-event .wrap{grid-template-columns:minmax(0, 1fr); gap:14px; padding-top:26px; padding-bottom:30px;} .next-event .btn{justify-self:start;}
   }
-  @media(min-width:600px) and (max-width:900px){ .door{padding-inline:28px;} .door-plates a{padding-inline:28px;} }
   @media(min-width:701px) and (max-width:1000px){ #homeNewsGrid{grid-template-columns:repeat(3, minmax(0, 1fr));} }
-  @media(max-width:620px){
-    .hb-shelf{grid-template-columns:minmax(0, 1fr); border:0;}
-    .hb{border-bottom:10px solid; border-image:linear-gradient(#e2c083, #8e6c34) 1;} .hb + .hb{margin-top:24px;}
-    .hb h3{font-size:1.36rem;}
-    .door .h-ctas .btn{flex:1 1 auto; text-align:center;}
-  }
-
-  .door h2 a{color:inherit;} .door h2 a:hover{text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px;}
   /* The Foundation's front page */
   .fd-hero > .wrap{display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr); gap:56px; align-items:center;}
   .fd-mark{margin:0 0 18px -5px;}
@@ -2489,10 +2534,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .fd-hero .fd-motto{font:italic 500 1.35rem/1.35 'Alegreya',serif; color:var(--gold);}
   .fd-hero .df-photo{height:clamp(230px, 28vw, 360px); margin:0;} .fd-hero .df-photo h2{position:absolute; z-index:1; inset-inline:20px; bottom:18px; color:var(--ivory); font-size:clamp(1.7rem, 2.7vw, 2.4rem); line-height:1.05;}
   .prog-grid.three{grid-template-columns:repeat(3, minmax(0, 1fr));}
-  .fd-two{display:grid; grid-template-columns:1fr 1fr; gap:36px;} .fd-two > div{border-top:4px solid #142923; padding-top:18px;} .fd-two > div + div{border-color:#202C39;}
-  .fd-two h3{font-size:1.4rem;} .fd-two p{margin:10px 0 14px;}
   @media(max-width:900px){ .fd-hero > .wrap{grid-template-columns:minmax(0, 1fr); gap:28px;} .prog-grid.three{grid-template-columns:minmax(0, 1fr);} }
-  @media(max-width:620px){ .fd-two{grid-template-columns:minmax(0, 1fr);} }
 
   .prog-section{background:#efe8d9; padding:84px 0;}
   .prog-grid{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0; border-radius:8px; overflow:hidden; background:var(--ivory);}
@@ -2516,7 +2558,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   .head-row{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:36px;}
   .head-row .section-head{margin-bottom:0;} .head-more{display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px;}
   .text-link{font-weight:600; color:var(--terracotta); text-decoration:underline; text-underline-offset:4px; background:none; border:0; font-size:1rem; cursor:pointer; padding:8px 0;}
-  #homeEssayGrid{grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));}
+  [data-latest-essays]{grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));}
   .writing-card{padding:0; border:0; background:none; border-radius:0;}
   .writing-card:hover{box-shadow:none; transform:none;}
   .writing-card .wc-cover{position:relative; overflow:hidden; border-radius:6px; margin:0 0 18px;}
@@ -2736,7 +2778,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     .reader-bar .rb-controls{gap:6px;} .reader-bar button{padding:8px 9px;}
   }
 </style>
-<script defer src="i18n/layer.js"></script>
+<script defer src="/i18n/layer.js"></script>
 </head>
 <body data-view="home">
 <!-- The icons, drawn once: <svg class="ico"><use href="#i-name"/></svg> -->
@@ -2749,7 +2791,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     <div class="ls-head"><h2 id="langSheetTitle">Choose your language</h2><button type="button" class="ls-close" aria-label="Close">&times;</button></div>
     <input type="search" id="langSearch" placeholder="Search languages" autocomplete="off" aria-label="Search languages">
     <div class="ls-list" id="langList" role="listbox" aria-labelledby="langSheetTitle"></div>
-    <p class="ls-note">Languages marked draft are our own translation, waiting for a native speaker to check them. <a href="#contact" data-suggest>Suggest a better wording</a></p>
+    <p class="ls-note">Languages marked draft are our own translation, waiting for a native speaker to check them. <button type="button" class="text-link" data-suggest>Help with a few words</button></p>
   </div>
 </div>
 <div class="acct-menu" id="acctMenu" role="menu" aria-label="Your account" hidden>
@@ -2765,15 +2807,15 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <!-- canwetalkvoice.com holds two places: Can We Talk? (Alpha's books and writing) and The Misfit Voice Foundation.
      This strip says which one a page belongs to and leads to the other. paintSection() sets body[data-place]. -->
 <nav class="places" aria-label="One website, two places">
-  <a href="#books-catalog" class="nav-link" data-view="books-catalog" data-place="cwt"><b data-no-i18n>Can We Talk?</b> <span>Books and writing</span></a>
-  <a href="#foundation" class="nav-link" data-view="foundation" data-place="foundation"><b class="pl-long" data-no-i18n>The Misfit Voice Foundation</b><b class="pl-short">The Foundation</b> <span>Human rights, peace and culture</span></a>
+  <a href="/books" class="nav-link" data-view="books-catalog" data-place="cwt"><b data-no-i18n>Can We Talk?</b> <span>Books and writing</span></a>
+  <a href="/foundation" class="nav-link" data-view="foundation" data-place="foundation"><b class="pl-long" data-no-i18n>The Misfit Voice Foundation</b><b class="pl-short">The Foundation</b> <span>Human rights, peace and culture</span></a>
 </nav>
 <header class="site-nav">
   <div class="net-bar" id="netBar" aria-hidden="true"></div>
   <div class="nav-inner">
     <div class="nav-left">
       <button class="icon-btn nav-ctrl" id="navBack" aria-label="Go back" title="Back" style="display:none;">&#8592;</button>
-      <a href="#home" class="brand nav-link" data-view="home" aria-label="canwetalkvoice.com, home page"><img src="art/logo-v1.svg" alt="" width="40" height="40"><span class="b-name" data-no-i18n><span class="b-org">The Misfit Voice Foundation</span><span class="b-org b-cwt">Can We Talk?</span><small class="dom">canwetalk<b>voice</b>.com</small></span></a>
+      <a href="/" class="brand nav-link" data-view="home" aria-label="canwetalkvoice.com, home page"><img src="/art/logo-v1.svg" alt="" width="40" height="40"><span class="b-name" data-no-i18n><span class="b-org">The Misfit Voice Foundation</span><span class="b-org b-cwt">Can We Talk?</span><small class="dom">canwetalk<b>voice</b>.com</small></span></a>
     </div>
     <div class="nav-right">
       <button class="icon-btn" id="searchBtn" aria-label="Search the site" title="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><span class="sb-txt">Search</span></button>
@@ -2796,47 +2838,47 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       <div><button type="button" class="btn btn-dark btn-sm" data-am="account">Your account</button><button type="button" class="btn btn-outline-dark btn-sm" data-am="signout">Sign out</button></div>
     </div>
     <button type="button" class="mm-search" data-open-search><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg> Search books, essays, news, help…</button>
-    <a href="#home" class="nav-link" data-view="home">Home</a>
-    <details><summary>About Us</summary><a href="#foundation" class="nav-link" data-view="foundation">The Foundation</a><a href="#about" class="nav-link" data-view="about">Overview</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-story">Our story</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-mission">Vision, mission and values</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-founder">Founder and Director</a><a href="#about" class="nav-link" data-view="about" data-anchor="about-team">Team and partners</a></details>
-    <details><summary>The Misfit Voice</summary><a href="#essays" class="nav-link" data-view="essays" data-section="all">All articles</a><a href="#essays" class="nav-link" data-view="essays" data-section="Mr. President, Can We Talk?">Mr. President, Can We Talk?</a><a href="#essays" class="nav-link" data-view="essays" data-section="Editorials and opinion">Editorials and opinion</a><a href="#essays" class="nav-link" data-view="essays" data-section="Investigative reports">Investigative reports</a><a href="#essays" class="nav-link" data-view="essays" data-section="Political and social commentary">Political and social commentary</a><a href="#essays" class="nav-link" data-view="essays" data-section="Satire and creative writing">Satire and creative writing</a><a href="#essays" class="nav-link" data-view="essays" data-section="International affairs">International affairs</a><a href="#audio" class="nav-link" data-view="audio">Audio editorials</a><a href="#videos" class="nav-link" data-view="videos">Video presentations</a></details>
-    <details><summary>Books &amp; Publications</summary><a href="#books-catalog" class="nav-link" data-view="books-catalog">The bookshelf</a><a href="#book-mrp" class="nav-link" data-view="book-mrp">Mr. President, Can We Talk?</a><a href="#book-mono" class="nav-link" data-view="book-mono">Monopoly of Happiness</a><a href="#audio" class="nav-link" data-view="audio">Audiobooks</a><a href="#bookclub" class="nav-link" data-view="bookclub">AJ Book Club</a></details>
-    <a href="#human-rights" class="nav-link" data-view="human-rights">Human Rights &amp; Advocacy</a>
-    <a href="#peacebuilding" class="nav-link" data-view="peacebuilding">Peacebuilding</a>
-    <a href="#arts-culture" class="nav-link" data-view="arts-culture">Arts &amp; Culture</a>
-    <details><summary>International Events</summary><a href="#events" class="nav-link" data-view="events">Overview</a><a href="#events" class="nav-link" data-view="events" data-anchor="events-upcoming">Coming up</a><a href="#events" class="nav-link" data-view="events" data-anchor="events-past">Past events</a><a href="#speaking" class="nav-link" data-view="speaking">Invite a speaker</a></details>
-    <details><summary>Media Centre</summary><a href="#media" class="nav-link" data-view="media">Press and interviews</a><a href="#gallery" class="nav-link" data-view="gallery">Photo and press gallery</a><a href="#videos" class="nav-link" data-view="videos">Videos</a><a href="#audio" class="nav-link" data-view="audio">Listen</a></details>
-    <a href="#support" class="nav-link" data-view="support">Support Us</a>
-    <a href="#contact" class="nav-link" data-view="contact">Contact Us</a>
+    <a href="/" class="nav-link" data-view="home">Home</a>
+    <details><summary>About Us</summary><a href="/foundation" class="nav-link" data-view="foundation">The Foundation</a><a href="/about" class="nav-link" data-view="about">Overview</a><a href="/about" class="nav-link" data-view="about" data-anchor="about-story">Our story</a><a href="/about" class="nav-link" data-view="about" data-anchor="about-mission">Vision, mission and values</a><a href="/about" class="nav-link" data-view="about" data-anchor="about-founder">Founder and Director</a><a href="/about" class="nav-link" data-view="about" data-anchor="about-team">Team and partners</a></details>
+    <details><summary>The Misfit Voice</summary><a href="/essays" class="nav-link" data-view="essays" data-section="all">All articles</a><a href="/essays" class="nav-link" data-view="essays" data-section="Mr. President, Can We Talk?">Mr. President, Can We Talk?</a><a href="/essays" class="nav-link" data-view="essays" data-section="Editorials and opinion">Editorials and opinion</a><a href="/essays" class="nav-link" data-view="essays" data-section="Investigative reports">Investigative reports</a><a href="/essays" class="nav-link" data-view="essays" data-section="Political and social commentary">Political and social commentary</a><a href="/essays" class="nav-link" data-view="essays" data-section="Satire and creative writing">Satire and creative writing</a><a href="/essays" class="nav-link" data-view="essays" data-section="International affairs">International affairs</a><a href="/listen" class="nav-link" data-view="audio">Audio editorials</a><a href="/videos" class="nav-link" data-view="videos">Video presentations</a></details>
+    <details><summary>Books &amp; Publications</summary><a href="/books" class="nav-link" data-view="books-catalog">The bookshelf</a><a href="/book/1f5366e9-a7c8-42e0-8fa7-3295352b5d5b" class="nav-link" data-view="book-mrp">Mr. President, Can We Talk?</a><a href="/book/95ba6f6d-9cbc-49ac-ad6f-a00fdf8317cd" class="nav-link" data-view="book-mono">Monopoly of Happiness</a><a href="/listen" class="nav-link" data-view="audio">Audiobooks</a><a href="/book-club" class="nav-link" data-view="bookclub">AJ Book Club</a></details>
+    <a href="/human-rights" class="nav-link" data-view="human-rights">Human Rights &amp; Advocacy</a>
+    <a href="/peacebuilding" class="nav-link" data-view="peacebuilding">Peacebuilding</a>
+    <a href="/arts-and-culture" class="nav-link" data-view="arts-culture">Arts &amp; Culture</a>
+    <details><summary>International Events</summary><a href="/events" class="nav-link" data-view="events">Overview</a><a href="/events" class="nav-link" data-view="events" data-anchor="events-upcoming">Coming up</a><a href="/events" class="nav-link" data-view="events" data-anchor="events-past">Past events</a><a href="/speaking" class="nav-link" data-view="speaking">Invite a speaker</a></details>
+    <details><summary>Media Centre</summary><a href="/media" class="nav-link" data-view="media">Press and interviews</a><a href="/gallery" class="nav-link" data-view="gallery">Photo and press gallery</a><a href="/videos" class="nav-link" data-view="videos">Videos</a><a href="/listen" class="nav-link" data-view="audio">Listen</a></details>
+    <a href="/support" class="nav-link" data-view="support">Support Us</a>
+    <a href="/contact" class="nav-link" data-view="contact">Contact Us</a>
     <a href="#admin" class="nav-link staff-only" data-view="admin">Dashboard</a>
     <a href="#install" data-install-app class="install-first-visit">Get the App</a>
     <a href="#notifications" data-push-toggle><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg> <span class="pt-label">Notify me of new releases</span></a>
     <a id="signInBtnMobile">Sign In / Sign Up</a>
   </div>
 </header>
-<div class="lang-draft-note" id="langDraftNote" role="note" hidden><span>Draft translation.</span> <a href="#contact" data-suggest>Suggest a better wording</a><button type="button" class="ldn-close" aria-label="Close">&times;</button></div>
+<div class="lang-draft-note" id="langDraftNote" role="note" hidden><span class="ldn-text"></span> <button type="button" class="text-link" data-suggest>Help with a few words</button><button type="button" class="ldn-close" aria-label="Close">&times;</button></div>
 <section class="masthead" aria-label="The Misfit Voice Foundation">
   <svg class="mh-light mh-wide" viewBox="0 0 1600 434" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><radialGradient id="mhg-wide"><stop offset="0" stop-color="#fff3c4"/><stop offset=".22" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient><circle cx="224" cy="242" r="165" fill="url(#mhg-wide)"/><path class="l1" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 480 398 540 410C620 425 710 435 820 436C930 436 1010 428 1080 415C1180 392 1260 362 1330 330C1365 313 1400 297 1436 285"/><path class="l2" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 480 398 540 410C620 425 710 435 820 436C930 436 1010 428 1080 415C1180 392 1260 362 1330 330C1365 313 1400 297 1436 285"/><path class="l3" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 480 398 540 410C620 425 710 435 820 436C930 436 1010 428 1080 415C1180 392 1260 362 1330 330C1365 313 1400 297 1436 285"/></svg>
   <svg class="mh-light mh-narrow" viewBox="0 0 1100 434" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><radialGradient id="mhg-narrow"><stop offset="0" stop-color="#fff3c4"/><stop offset=".22" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient><circle cx="224" cy="242" r="165" fill="url(#mhg-narrow)"/><path class="l1" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 470 397 520 403C555 407 590 407 625 400C690 385 760 362 830 330C865 313 900 297 936 285"/><path class="l2" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 470 397 520 403C555 407 590 407 625 400C690 385 760 362 830 330C865 313 900 297 936 285"/><path class="l3" pathLength="100" d="M125 347C190 341 250 350 300 359C400 380 470 397 520 403C555 407 590 407 625 400C690 385 760 362 830 330C865 313 900 297 936 285"/></svg>
   <div class="mh-text">
     <p class="mh-domain dom" data-no-i18n>canwetalk<b>voice</b>.com</p>
-    <h1 data-no-i18n>The Misfit Voice <span>Foundation</span></h1>
+    <h1 class="mh-name" data-no-i18n>The Misfit Voice <span>Foundation</span></h1>
     <p class="mh-motto">One Humanity. Many Voices. A Shared Future.</p>
   </div>
 </section>
 <script>document.querySelector('.mh-motto').addEventListener('animationend',function(){var m=this.closest('.masthead');setTimeout(function(){m.classList.add('mh-done')},400)},{once:true});</script>
 <nav class="mainnav" aria-label="Main sections">
   <ul>
-    <li data-views="home"><a href="#home" class="nav-link" data-view="home">Home</a></li>
-    <li data-views="foundation about"><a href="#about" class="nav-link" data-view="about">About Us</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in About Us"></button><ul class="dd"><li><a href="#foundation" class="nav-link" data-view="foundation">The Foundation</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-story">Our story</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-mission">Vision, mission and values</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-founder">Founder and Director</a></li><li><a href="#about" class="nav-link" data-view="about" data-anchor="about-team">Team and partners</a></li></ul></li>
-    <li data-views="essays reader"><a href="#essays" class="nav-link" data-view="essays">The Misfit Voice</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in The Misfit Voice"></button><ul class="dd"><li><a href="#essays" class="nav-link" data-view="essays" data-section="all">All articles</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="Mr. President, Can We Talk?">Mr. President, Can We Talk?</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="Editorials and opinion">Editorials and opinion</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="Investigative reports">Investigative reports</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="Political and social commentary">Political and social commentary</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="Satire and creative writing">Satire and creative writing</a></li><li><a href="#essays" class="nav-link" data-view="essays" data-section="International affairs">International affairs</a></li><li><a href="#audio" class="nav-link" data-view="audio">Audio editorials</a></li><li><a href="#videos" class="nav-link" data-view="videos">Video presentations</a></li></ul></li>
-    <li data-views="books-catalog book-mrp book-mono book-generic bookclub"><a href="#books-catalog" class="nav-link" data-view="books-catalog">Books &amp; Publications</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in Books &amp; Publications"></button><ul class="dd"><li><a href="#books-catalog" class="nav-link" data-view="books-catalog">The bookshelf</a></li><li><a href="#book-mrp" class="nav-link" data-view="book-mrp">Mr. President, Can We Talk?</a></li><li><a href="#book-mono" class="nav-link" data-view="book-mono">Monopoly of Happiness</a></li><li><a href="#audio" class="nav-link" data-view="audio">Audiobooks</a></li><li><a href="#bookclub" class="nav-link" data-view="bookclub">AJ Book Club</a></li></ul></li>
-    <li data-views="human-rights"><a href="#human-rights" class="nav-link" data-view="human-rights">Human Rights &amp; Advocacy</a></li>
-    <li data-views="peacebuilding"><a href="#peacebuilding" class="nav-link" data-view="peacebuilding">Peacebuilding</a></li>
-    <li data-views="arts-culture"><a href="#arts-culture" class="nav-link" data-view="arts-culture">Arts &amp; Culture</a></li>
-    <li data-views="events speaking"><a href="#events" class="nav-link" data-view="events">International Events</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in International Events"></button><ul class="dd"><li><a href="#events" class="nav-link" data-view="events" data-anchor="events-upcoming">Coming up</a></li><li><a href="#events" class="nav-link" data-view="events" data-anchor="events-past">Past events</a></li><li><a href="#speaking" class="nav-link" data-view="speaking">Invite a speaker</a></li></ul></li>
-    <li data-views="media gallery videos audio"><a href="#media" class="nav-link" data-view="media">Media Centre</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in Media Centre"></button><ul class="dd"><li><a href="#media" class="nav-link" data-view="media">Press and interviews</a></li><li><a href="#gallery" class="nav-link" data-view="gallery">Photo and press gallery</a></li><li><a href="#videos" class="nav-link" data-view="videos">Videos</a></li><li><a href="#audio" class="nav-link" data-view="audio">Listen</a></li></ul></li>
-    <li data-views="support"><a href="#support" class="nav-link" data-view="support">Support Us</a></li>
-    <li data-views="contact"><a href="#contact" class="nav-link" data-view="contact">Contact Us</a></li>
+    <li data-views="home"><a href="/" class="nav-link" data-view="home">Home</a></li>
+    <li data-views="foundation about"><a href="/about" class="nav-link" data-view="about">About Us</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in About Us"></button><ul class="dd"><li><a href="/foundation" class="nav-link" data-view="foundation">The Foundation</a></li><li><a href="/about" class="nav-link" data-view="about" data-anchor="about-story">Our story</a></li><li><a href="/about" class="nav-link" data-view="about" data-anchor="about-mission">Vision, mission and values</a></li><li><a href="/about" class="nav-link" data-view="about" data-anchor="about-founder">Founder and Director</a></li><li><a href="/about" class="nav-link" data-view="about" data-anchor="about-team">Team and partners</a></li></ul></li>
+    <li data-views="essays reader"><a href="/essays" class="nav-link" data-view="essays">The Misfit Voice</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in The Misfit Voice"></button><ul class="dd"><li><a href="/essays" class="nav-link" data-view="essays" data-section="all">All articles</a></li><li><a href="/essays" class="nav-link" data-view="essays" data-section="Mr. President, Can We Talk?">Mr. President, Can We Talk?</a></li><li><a href="/essays" class="nav-link" data-view="essays" data-section="Editorials and opinion">Editorials and opinion</a></li><li><a href="/essays" class="nav-link" data-view="essays" data-section="Investigative reports">Investigative reports</a></li><li><a href="/essays" class="nav-link" data-view="essays" data-section="Political and social commentary">Political and social commentary</a></li><li><a href="/essays" class="nav-link" data-view="essays" data-section="Satire and creative writing">Satire and creative writing</a></li><li><a href="/essays" class="nav-link" data-view="essays" data-section="International affairs">International affairs</a></li><li><a href="/listen" class="nav-link" data-view="audio">Audio editorials</a></li><li><a href="/videos" class="nav-link" data-view="videos">Video presentations</a></li></ul></li>
+    <li data-views="books-catalog book-mrp book-mono book-generic bookclub"><a href="/books" class="nav-link" data-view="books-catalog">Books &amp; Publications</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in Books &amp; Publications"></button><ul class="dd"><li><a href="/books" class="nav-link" data-view="books-catalog">The bookshelf</a></li><li><a href="/book/1f5366e9-a7c8-42e0-8fa7-3295352b5d5b" class="nav-link" data-view="book-mrp">Mr. President, Can We Talk?</a></li><li><a href="/book/95ba6f6d-9cbc-49ac-ad6f-a00fdf8317cd" class="nav-link" data-view="book-mono">Monopoly of Happiness</a></li><li><a href="/listen" class="nav-link" data-view="audio">Audiobooks</a></li><li><a href="/book-club" class="nav-link" data-view="bookclub">AJ Book Club</a></li></ul></li>
+    <li data-views="human-rights"><a href="/human-rights" class="nav-link" data-view="human-rights">Human Rights &amp; Advocacy</a></li>
+    <li data-views="peacebuilding"><a href="/peacebuilding" class="nav-link" data-view="peacebuilding">Peacebuilding</a></li>
+    <li data-views="arts-culture"><a href="/arts-and-culture" class="nav-link" data-view="arts-culture">Arts &amp; Culture</a></li>
+    <li data-views="events speaking"><a href="/events" class="nav-link" data-view="events">International Events</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in International Events"></button><ul class="dd"><li><a href="/events" class="nav-link" data-view="events" data-anchor="events-upcoming">Coming up</a></li><li><a href="/events" class="nav-link" data-view="events" data-anchor="events-past">Past events</a></li><li><a href="/speaking" class="nav-link" data-view="speaking">Invite a speaker</a></li></ul></li>
+    <li data-views="media gallery videos audio"><a href="/media" class="nav-link" data-view="media">Media Centre</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="More in Media Centre"></button><ul class="dd"><li><a href="/media" class="nav-link" data-view="media">Press and interviews</a></li><li><a href="/gallery" class="nav-link" data-view="gallery">Photo and press gallery</a></li><li><a href="/videos" class="nav-link" data-view="videos">Videos</a></li><li><a href="/listen" class="nav-link" data-view="audio">Listen</a></li></ul></li>
+    <li data-views="support"><a href="/support" class="nav-link" data-view="support">Support Us</a></li>
+    <li data-views="contact"><a href="/contact" class="nav-link" data-view="contact">Contact Us</a></li>
   </ul>
 </nav>
 <div class="band top" aria-hidden="true"></div>
@@ -2856,49 +2898,31 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <!-- ============ HOME VIEW ============ -->
 <div class="view active" role="main" id="view-home">
 
-  <!-- Two doors, before anything else: the books, and the Foundation. -->
-  <nav class="door-plates" aria-label="Start here">
-    <a href="#books-catalog" class="nav-link" data-view="books-catalog">Buy a book</a>
-    <a href="#foundation" class="nav-link" data-view="foundation">The Foundation</a>
-  </nav>
-  <div class="doors">
-    <div class="wrap">
-      <section class="door door-books on-dark" aria-labelledby="doorBooks">
-        <h2 id="doorBooks"><a href="#books-catalog" class="nav-link" data-view="books-catalog">Books and publications</a></h2>
-        <!-- The two books as they are today, so covers and Buy buttons are there at once; renderHomeBooks() keeps them current. -->
-        <div class="hb-shelf" id="homeShelf">
-          <article class="hb">
-            <a class="hb-cover" href="#book-mrp" data-home-book="mrp" tabindex="-1" aria-hidden="true"><img src="art/cover-mrp-320-v1.webp" width="320" height="429" alt=""></a>
-            <div class="hb-body"><h3 data-no-i18n><a href="#book-mrp" data-home-book="mrp">Mr. President, Can We Talk?</a></h3><p class="hb-price"></p>
-              <a href="#book-mrp" class="btn btn-sm btn-primary" data-home-buy="mrp">Buy the Book</a><a href="#book-mrp" class="hb-sign" data-home-buy="mrp" data-signed>Order a Signed Copy</a></div>
-          </article>
-          <article class="hb">
-            <a class="hb-cover" href="#book-mono" data-home-book="mono" tabindex="-1" aria-hidden="true"><img src="art/cover-mono-320-v1.webp" width="320" height="477" alt=""></a>
-            <div class="hb-body"><h3 data-no-i18n><a href="#book-mono" data-home-book="mono">Monopoly of Happiness</a></h3><p class="hb-price"></p>
-              <a href="#book-mono" class="btn btn-sm btn-primary" data-home-buy="mono">Buy the Book</a><a href="#book-mono" class="hb-sign" data-home-buy="mono" data-signed>Order a Signed Copy</a></div>
-          </article>
+  <!-- The first thing asked: the book store, or the Foundation. Each opens a page that shows everything it has. -->
+  <section class="choose" aria-labelledby="chooseTitle">
+    <h2 id="chooseTitle">Where would you like to go?</h2>
+    <div class="cd-row">
+      <article class="cd cd-books on-dark">
+        <div class="cd-text"><h3>The Book Store</h3><p>Buy the books, have a copy signed, listen, read the essays or join the Book Club.</p>
+          <a href="/books" class="btn btn-primary cd-link nav-link" data-view="books-catalog">Explore Our Publications</a></div>
+        <div class="cd-art">
+          <a href="/book/1f5366e9-a7c8-42e0-8fa7-3295352b5d5b" class="cd-book nav-link" data-view="book-mrp" aria-label="Mr. President, Can We Talk?" data-no-i18n><img src="/art/cover-mrp-320-v1.webp" width="320" height="429" alt=""></a>
+          <a href="/book/95ba6f6d-9cbc-49ac-ad6f-a00fdf8317cd" class="cd-book nav-link" data-view="book-mono" aria-label="Monopoly of Happiness" data-no-i18n><img src="/art/cover-mono-320-v1.webp" width="320" height="477" alt=""></a>
         </div>
-        <div class="hb-by"><img src="art/alpha-144-v1.webp" id="homeAuthorFace" width="56" height="56" alt=""><p><span>Written by Alpha Amadu Jalloh.</span> <span data-book-kinds>Printed and signed copies, sent to readers in any country.</span></p></div>
-        <div class="h-ctas"><a href="#books-catalog" class="btn btn-ghost nav-link" data-view="books-catalog">Explore Our Publications</a></div>
-      </section>
-      <section class="door door-found" aria-labelledby="doorFound">
-        <h2 id="doorFound"><a href="#foundation" class="nav-link" data-view="foundation">The Foundation</a></h2>
-        <div class="df-photo"><img src="art/together-960-v1.webp" srcset="art/together-480-v1.webp 480w, art/together-960-v1.webp 960w" sizes="(max-width: 900px) 92vw, 460px" width="960" height="504" alt="Guests talking and laughing together at the book launch in Nairobi"><h3>A Voice Beyond Borders</h3></div>
-        <p>The Misfit Voice Foundation is an independent initiative committed to advancing human dignity, equality, social justice, peacebuilding, literature, cultural understanding and meaningful dialogue across societies.</p>
-        <div class="h-ctas">
-          <a href="#foundation" class="btn btn-dark nav-link" data-view="foundation">Discover Our Work</a>
-          <a href="#support" class="btn btn-outline-dark nav-link" data-view="support">Get Involved</a>
-          <a href="#about" class="text-link nav-link" data-view="about" data-anchor="about-story">Our story</a>
-        </div>
-      </section>
+      </article>
+      <article class="cd cd-found on-dark">
+        <img class="cd-photo" src="/art/together-960-v1.webp" srcset="/art/together-480-v1.webp 480w, /art/together-960-v1.webp 960w" width="960" height="504" sizes="(max-width: 900px) 60vw, 480px" alt="Guests talking and laughing together at the book launch in Nairobi">
+        <div class="cd-text"><h3>The Foundation</h3><p>Human rights, peacebuilding, arts and culture, and international events.</p>
+          <a href="/foundation" class="btn btn-ivory cd-link nav-link" data-view="foundation">Discover Our Work</a></div>
+      </article>
     </div>
-  </div>
+  </section>
 
-  <aside class="next-event on-dark" id="nextEvent" aria-label="Next international event">
+  <aside class="next-event on-dark" data-next-event aria-label="Next international event">
     <div class="wrap">
       <div class="ne-date"><span class="ne-day">22</span><span class="ne-mon">May 2027<br>New York</span></div>
       <div class="ne-body"><h2>New York literary and cultural programme</h2><p>Two books in conversation, a Fulbe Cultural Evening, and time to meet readers and partners from around the world.</p></div>
-      <a href="#events" class="btn btn-primary nav-link" data-view="events">See the programme</a>
+      <a href="/events" class="btn btn-primary nav-link" data-view="events">See the programme</a>
     </div>
   </aside>
 
@@ -2906,10 +2930,10 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     <div class="wrap">
       <div class="section-head"><h2>Our work</h2><p>Through independent thought, advocacy, publications and international engagement, we seek to amplify voices, challenge injustice, encourage accountability and contribute to a more inclusive and peaceful world.</p></div>
       <div class="prog-grid">
-        <a class="prog pat-rights nav-link" href="#human-rights" data-view="human-rights"><span class="p-in"><h3>Human Rights and Advocacy</h3><p>Dignity, equality and accountability, argued for in public.</p><span class="go">Read about our advocacy</span></span></a>
-        <a class="prog pat-peace nav-link" href="#peacebuilding" data-view="peacebuilding"><span class="p-in"><h3>Peacebuilding</h3><p>Preventing conflict, and helping people live together after it.</p><span class="go">See our peace work</span></span></a>
-        <a class="prog pat-culture nav-link" href="#arts-culture" data-view="arts-culture"><span class="p-in"><h3>Arts and Culture</h3><p>Stories, languages, food and memory, kept alive and shared.</p><span class="go">Explore arts and culture</span></span></a>
-        <a class="prog pat-voice nav-link" href="#essays" data-view="essays"><span class="p-in"><h3>The Misfit Voice</h3><p>Independent commentary on power, society and ourselves.</p><span class="go">Read the latest</span></span></a>
+        <a class="prog pat-rights nav-link" href="/human-rights" data-view="human-rights"><span class="p-in"><h3>Human Rights and Advocacy</h3><p>Dignity, equality and accountability, argued for in public.</p><span class="go">Read about our advocacy</span></span></a>
+        <a class="prog pat-peace nav-link" href="/peacebuilding" data-view="peacebuilding"><span class="p-in"><h3>Peacebuilding</h3><p>Preventing conflict, and helping people live together after it.</p><span class="go">See our peace work</span></span></a>
+        <a class="prog pat-culture nav-link" href="/arts-and-culture" data-view="arts-culture"><span class="p-in"><h3>Arts and Culture</h3><p>Stories, languages, food and memory, kept alive and shared.</p><span class="go">Explore arts and culture</span></span></a>
+        <a class="prog pat-voice nav-link" href="/essays" data-view="essays"><span class="p-in"><h3>The Misfit Voice</h3><p>Independent commentary on power, society and ourselves.</p><span class="go">Read the latest</span></span></a>
       </div>
     </div>
   </section>
@@ -2918,9 +2942,9 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     <div class="wrap">
       <div class="head-row">
         <div class="section-head"><h2>Latest from The Misfit Voice</h2></div>
-        <div class="head-more"><button type="button" class="push-toggle" data-push-toggle><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg> <span class="pt-label">Notify me of new releases</span></button> <a href="#essays" class="text-link nav-link" data-view="essays">All articles</a></div>
+        <div class="head-more"><button type="button" class="push-toggle" data-push-toggle><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg> <span class="pt-label">Notify me of new releases</span></button> <a href="/essays" class="text-link nav-link" data-view="essays">All articles</a></div>
       </div>
-      <div class="writings-grid" id="homeEssayGrid"></div>
+      <div class="writings-grid" data-latest-essays></div>
     </div>
   </section>
 
@@ -2928,7 +2952,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     <div class="wrap">
       <div class="head-row">
         <div class="section-head"><h2>Events, articles and news</h2></div>
-        <a href="#media" class="text-link nav-link" data-view="media">Media Centre</a>
+        <a href="/media" class="text-link nav-link" data-view="media">Media Centre</a>
       </div>
       <div class="gal-grid" id="homeNewsGrid"></div>
     </div>
@@ -2943,12 +2967,12 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 
   <section class="involve on-dark">
     <div class="wrap">
-      <div><h2>Take part, wherever you are</h2><p class="lead">The Foundation works through people: readers, writers, researchers, organisers and partner institutions.</p></div>
+      <div><h2>Take part, wherever you are</h2><p class="lead">The Foundation works through people: readers, writers, researchers, organisers and partner institutions.</p><a href="/support" class="btn btn-primary nav-link" data-view="support">Get Involved</a></div>
       <ul>
-        <li><a href="#contact" class="nav-link" data-view="contact" data-reason="Partnership or sponsorship"><strong>Partner with us</strong><span>Universities, cultural institutions, publishers and human rights organisations.</span></a></li>
-        <li><a href="#contact" class="nav-link" data-view="contact" data-reason="Volunteering"><strong>Volunteer</strong><span>Offer your time, language or skills from any country.</span></a></li>
-        <li><a href="#speaking" class="nav-link" data-view="speaking"><strong>Invite a speaker</strong><span>Lectures, panels, interviews and book conversations.</span></a></li>
-        <li><a href="#contact" data-to-news><strong>Get the newsletter</strong><span>New writing and events, by email.</span></a></li>
+        <li><a href="/contact" class="nav-link" data-view="contact" data-reason="Partnership or sponsorship"><strong>Partner with us</strong><span>Universities, cultural institutions, publishers and human rights organisations.</span></a></li>
+        <li><a href="/contact" class="nav-link" data-view="contact" data-reason="Volunteering"><strong>Volunteer</strong><span>Offer your time, language or skills from any country.</span></a></li>
+        <li><a href="/speaking" class="nav-link" data-view="speaking"><strong>Invite a speaker</strong><span>Lectures, panels, interviews and book conversations.</span></a></li>
+        <li><a href="/contact" data-to-news><strong>Get the newsletter</strong><span>New writing and events, by email.</span></a></li>
       </ul>
     </div>
   </section>
@@ -2961,7 +2985,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <div class="install-actions"><button class="btn btn-primary" data-install-app>Install the App</button></div>
       </div>
       <div class="install-mark">
-        <img src="icons/icon-192-v3.png" alt="App icon" width="92" height="92">
+        <img src="/icons/icon-192-v3.png" alt="App icon" width="92" height="92">
         <div class="im-meta"><strong>Can We Talk?</strong> The Misfit Voice<br>Works on Android, iPhone and desktop</div>
       </div>
     </div>
@@ -2972,12 +2996,12 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <!-- ============ BOOK: MR PRESIDENT VIEW ============ -->
 <div class="view" id="view-book-mrp">
   <div class="wrap breadcrumb">
-    <a href="#home" class="nav-link" data-view="home">Home</a><span>/</span><a href="#books-catalog" class="nav-link" data-view="books-catalog">Books</a><span>/</span>Mr. President, Can We Talk?
+    <a href="/" class="nav-link" data-view="home">Home</a><span>/</span><a href="/books" class="nav-link" data-view="books-catalog">Books</a><span>/</span>Mr. President, Can We Talk?
   </div>
   <section class="book-hero">
     <div class="wrap hero-layout">
       <div class="cover-frame">
-        <div class="cover-art a1 has-photo" id="mrp-cover-art" style="background-image:url('art/cover-mrp-640-v1.webp'); aspect-ratio:320/429"></div>
+        <div class="cover-art a1 has-photo" id="mrp-cover-art" style="background-image:url('/art/cover-mrp-640-v1.webp'); aspect-ratio:320/429"></div>
         <div class="thumb-row" id="mrp-thumb-row"></div>
       </div>
       <div class="book-head">
@@ -3082,7 +3106,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <span class="eyebrow">About the Author</span>
         <h3>Alpha Amadu Jalloh</h3>
         <p id="mrp-author-bio">Author, columnist, human rights advocate and peacebuilder.</p>
-        <a href="#about" class="btn btn-sm btn-outline-dark nav-link" data-view="about">Read his story</a>
+        <a href="/about" class="btn btn-sm btn-outline-dark nav-link" data-view="about">Read his story</a>
       </div>
     </div>
   </section>
@@ -3098,12 +3122,12 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <!-- ============ BOOK: MONOPOLY VIEW ============ -->
 <div class="view" id="view-book-mono">
   <div class="wrap breadcrumb">
-    <a href="#home" class="nav-link" data-view="home">Home</a><span>/</span><a href="#books-catalog" class="nav-link" data-view="books-catalog">Books</a><span>/</span>Monopoly of Happiness
+    <a href="/" class="nav-link" data-view="home">Home</a><span>/</span><a href="/books" class="nav-link" data-view="books-catalog">Books</a><span>/</span>Monopoly of Happiness
   </div>
   <section class="book-hero">
     <div class="wrap hero-layout">
       <div class="cover-frame">
-        <div class="cover-art a2 has-photo" id="mono-cover-art" style="background-image:url('art/cover-mono-640-v1.webp'); aspect-ratio:320/477"></div>
+        <div class="cover-art a2 has-photo" id="mono-cover-art" style="background-image:url('/art/cover-mono-640-v1.webp'); aspect-ratio:320/477"></div>
         <div class="thumb-row" id="mono-thumb-row"></div>
       </div>
       <div class="book-head">
@@ -3131,7 +3155,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       </div>
       <div class="book-more">
         <p class="lede">An earlier, foundational work examining inequality and the social imbalances that determine who enjoys opportunity, influence, recognition and prosperity, and who remains outside the circles where privilege is concentrated.</p>
-        <div class="launch-strip">An important earlier work. Read alongside <a href="#book-mrp" class="nav-link" data-view="book-mrp" style="color:var(--midnight); font-weight:600;">Mr. President, Can We Talk?</a> for the fuller picture of his thinking.</div>
+        <div class="launch-strip">An important earlier work. Read alongside <a href="/book/1f5366e9-a7c8-42e0-8fa7-3295352b5d5b" class="nav-link" data-view="book-mrp" style="color:var(--midnight); font-weight:600;">Mr. President, Can We Talk?</a> for the fuller picture of his thinking.</div>
         <div class="info-tabs"><a href="#mono-description">Description</a><a href="#mono-audiobook">Audiobook</a><a href="#mono-comments">Comments</a><a href="#mono-gallery">Gallery</a><a href="#mono-press">Media Coverage</a></div>
       </div>
     </div>
@@ -3205,7 +3229,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <span class="eyebrow">About the Author</span>
         <h3>Alpha Amadu Jalloh</h3>
         <p id="mono-author-bio">Author, columnist, human rights advocate and peacebuilder.</p>
-        <a href="#about" class="btn btn-sm btn-outline-dark nav-link" data-view="about">Read his story</a>
+        <a href="/about" class="btn btn-sm btn-outline-dark nav-link" data-view="about">Read his story</a>
       </div>
     </div>
   </section>
@@ -3220,7 +3244,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 
 <!-- ============ GENERIC BOOK VIEW (for author-added books) ============ -->
 <div class="view" id="view-book-generic">
-  <div class="wrap breadcrumb"><a href="#home" class="nav-link" data-view="home">Home</a><span>/</span><a href="#books-catalog" class="nav-link" data-view="books-catalog">Books</a><span>/</span><span id="gb-crumb">Book</span></div>
+  <div class="wrap breadcrumb"><a href="/" class="nav-link" data-view="home">Home</a><span>/</span><a href="/books" class="nav-link" data-view="books-catalog">Books</a><span>/</span><span id="gb-crumb">Book</span></div>
   <section class="book-hero">
     <div class="wrap hero-layout">
       <div class="cover-frame">
@@ -3298,14 +3322,51 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 
 <!-- ============ BOOKS CATALOG VIEW (all published books) ============ -->
 <div class="view" id="view-books-catalog">
-  <section class="page-hero">
-    <div class="wrap"><h1>Books and Publications</h1><p data-book-kinds>Printed and signed copies, sent to readers in any country.</p></div>
+  <section class="page-hero st-hero">
+    <div class="wrap"><h1>The Book Store</h1><p data-book-kinds>Printed and signed copies, sent to readers in any country.</p></div>
   </section>
-  <section style="padding:0 0 90px;">
-    <div class="wrap">
-      <div class="book-grid catalog-grid" id="catalogBookGrid"></div>
+  <nav class="opts" aria-label="In the Book Store"><div class="opts-in"><a href="#store-books">Books</a><a href="#store-signed">Order a Signed Copy</a><a href="#store-listen" hidden>Listen</a><a href="#store-essays">Essays</a><a href="#store-club">Book Club</a><a href="#store-author">About the Author</a><a href="#store-help">Delivery and help</a></div></nav>
+  <section class="st-books" id="store-books" aria-label="Books">
+    <div class="wrap"><div class="book-grid catalog-grid" id="catalogBookGrid"></div></div>
+  </section>
+  <section class="st-signed on-dark" id="store-signed"><div class="wrap">
+    <div><h2>Order a Signed Copy</h2><p>Switch on the signature when you choose a printed book, and Alpha signs your copy before it is sent.</p></div>
+    <svg class="ink" viewBox="0 0 600 90" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path pathLength="1" d="M4 62C60 10 96 8 92 44s-44 40-40 12 60-34 96-22 26 34 52 26 22-40 52-34 4 40 34 38 30-46 62-40 0 42 32 40 40-52 84-44 60 22 132-6"/></svg>
+    <div class="st-sign">
+      <a href="/book/1f5366e9-a7c8-42e0-8fa7-3295352b5d5b" data-buy="mrp" data-signed><img src="/art/cover-mrp-320-v1.webp" width="320" height="429" alt="" loading="lazy"><span data-no-i18n>Mr. President, Can We Talk?</span></a>
+      <a href="/book/95ba6f6d-9cbc-49ac-ad6f-a00fdf8317cd" data-buy="mono" data-signed><img src="/art/cover-mono-320-v1.webp" width="320" height="477" alt="" loading="lazy"><span data-no-i18n>Monopoly of Happiness</span></a>
     </div>
-  </section>
+  </div></section>
+  <section class="pad" id="store-listen" hidden><div class="wrap">
+    <div class="head-row"><div class="section-head"><h2>Audiobooks and audio essays</h2></div><a href="/listen" class="text-link nav-link" data-view="audio">See everything</a></div>
+    <div class="audio-grid" data-latest-audio></div>
+  </div></section>
+  <section class="pad soft" id="store-essays"><div class="wrap">
+    <div class="head-row"><div class="section-head"><h2>Latest from The Misfit Voice</h2></div><a href="/essays" class="text-link nav-link" data-view="essays">All articles</a></div>
+    <div class="writings-grid" data-latest-essays></div>
+  </div></section>
+  <section class="st-club on-dark" id="store-club"><div class="wrap">
+    <div><h2>The AJ Book Club</h2><p>Join readers working through Alpha Amadu Jalloh's books together. Members read his books online as they are added, get every new essay by email, and join a live discussion each month.</p>
+      <a href="/book-club" class="btn btn-primary nav-link" data-view="bookclub">Join the Book Club</a></div>
+    <ul class="st-plans"><li><b>Monthly</b><span>$4.99<small>/month</small></span></li><li><b>Annual</b><span>$39.99<small>/year</small></span><em>One free signed book per year</em></li></ul>
+  </div></section>
+  <section class="pad" id="store-author"><div class="wrap founder">
+    <div class="portrait" data-author-portrait></div>
+    <div><h2>Alpha Amadu Jalloh</h2>
+      <p class="fo-bio" data-author-bio>Alpha Amadu Jalloh is a Sierra Leonean author, columnist, human rights advocate and peacebuilder. His books, essays and public commentary ask the questions many are too careful to ask out loud: about power, inequality, leadership and the everyday humanity that connects people everywhere.</p>
+      <div class="h-ctas"><a href="/speaking" class="btn btn-dark nav-link" data-view="speaking">Invite Alpha to speak</a><a href="/about" class="btn btn-outline-dark nav-link" data-view="about" data-anchor="about-story">Our story</a></div></div>
+  </div></section>
+  <section class="pad soft" id="store-help"><div class="wrap two-col">
+    <h2>Delivery and help</h2>
+    <div><p class="st-help">Every printed book is packed and posted to you, wherever you live. For a question about an order, write to us and a person will answer.</p>
+    <ul class="topic-list">
+      <li><strong>Ships worldwide</strong><span>30 day return policy on print editions</span></li>
+      <li><strong>Secure checkout</strong><span>Secure checkout with all major cards</span></li>
+      <li><a href="mailto:books@canwetalkvoice.com"><strong>Books, orders and Book Club</strong><span data-no-i18n>books@canwetalkvoice.com</span></a></li>
+      <li><a href="/contact" class="nav-link" data-view="contact" data-reason="Bulk / bookstore order"><strong>Bulk / bookstore order</strong><span>For a bookstore, a school or a reading group.</span></a></li>
+    </ul></div>
+  </div></section>
+  <section class="next-door nd-found on-dark"><div class="wrap"><div><h2>The Foundation</h2><p>Human rights, peacebuilding, arts and culture, and international events.</p></div><a href="/foundation" class="btn btn-ivory nav-link" data-view="foundation">Discover Our Work</a></div></section>
 </div>
 
 <!-- ============ ESSAY LIBRARY VIEW ============ -->
@@ -3386,14 +3447,14 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <span class="eyebrow">Founder and Director</span>
         <h2 style="font-size:clamp(2rem,4vw,3rem); margin-top:4px;">Alpha Amadu Jalloh</h2>
         <p id="aboutBioText" style="margin-top:18px; font-size:1.1rem; line-height:1.7; max-width:62ch;">Alpha Amadu Jalloh is a Sierra Leonean author, columnist, human rights advocate and peacebuilder. His books, essays and public commentary ask the questions many are too careful to ask out loud: about power, inequality, leadership and the everyday humanity that connects people everywhere.</p>
-        <div class="h-ctas"><a href="#speaking" class="btn btn-dark nav-link" data-view="speaking">Invite Alpha to speak</a><a href="#books-catalog" class="btn btn-outline-dark nav-link" data-view="books-catalog">See his books</a></div>
+        <div class="h-ctas"><a href="/speaking" class="btn btn-dark nav-link" data-view="speaking">Invite Alpha to speak</a><a href="/books" class="btn btn-outline-dark nav-link" data-view="books-catalog">See his books</a></div>
       </div>
   </div></section>
   <section class="pad soft" id="about-team"><div class="wrap two-col">
       <h2>Team and partners</h2>
       <div class="prose">
         <p>We believe in collective responsibility, mutual respect and leadership through service. The people and institutions who work with the Foundation will be introduced here as they are confirmed.</p>
-        <a href="#contact" class="text-link nav-link" data-view="contact" data-reason="Partnership or sponsorship">Talk to us about working together</a>
+        <a href="/contact" class="text-link nav-link" data-view="contact" data-reason="Partnership or sponsorship">Talk to us about working together</a>
         <p style="margin-top:22px;">The Foundation is independent. It is not affiliated with any political party.</p>
       </div>
   </div></section>
@@ -3403,31 +3464,70 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <div class="view" id="view-foundation">
   <section class="page-hero fd-hero"><div class="wrap">
     <div>
-      <img class="fd-mark" src="art/logo-v1.svg" alt="" width="72" height="72">
+      <img class="fd-mark" src="/art/logo-v1.svg" alt="" width="72" height="72">
       <h1 data-no-i18n>The Misfit Voice <span>Foundation</span></h1>
       <p class="fd-motto">One Humanity. Many Voices. A Shared Future.</p>
       <p>The Misfit Voice Foundation is an independent initiative committed to advancing human dignity, equality, social justice, peacebuilding, literature, cultural understanding and meaningful dialogue across societies.</p>
-      <div class="h-ctas"><a href="#support" class="btn btn-primary nav-link" data-view="support">Get Involved</a><a href="#about" class="btn btn-ghost nav-link" data-view="about">About the Foundation</a></div>
+      <div class="h-ctas"><a href="/support" class="btn btn-primary nav-link" data-view="support">Get Involved</a><a href="/about" class="btn btn-ghost nav-link" data-view="about">About the Foundation</a></div>
     </div>
-    <div class="df-photo"><img src="art/together-960-v1.webp" srcset="art/together-480-v1.webp 480w, art/together-960-v1.webp 960w" sizes="(max-width: 900px) 92vw, 520px" width="960" height="504" alt="Guests talking and laughing together at the book launch in Nairobi" loading="lazy"><h2>A Voice Beyond Borders</h2></div>
+    <div class="df-photo"><img src="/art/together-960-v1.webp" srcset="/art/together-480-v1.webp 480w, /art/together-960-v1.webp 960w" sizes="(max-width: 900px) 92vw, 520px" width="960" height="504" alt="Guests talking and laughing together at the book launch in Nairobi" loading="lazy"><h2>A Voice Beyond Borders</h2></div>
   </div></section>
-  <section class="prog-section"><div class="wrap">
+  <nav class="opts" aria-label="In the Foundation"><div class="opts-in"><a href="#fd-work">Our work</a><a href="#fd-events">International Events</a><a href="#fd-vision">Vision, mission and values</a><a href="#fd-media">Media Centre</a><a href="#fd-voice">The Misfit Voice</a><a href="#fd-founder">Founder and Director</a><a href="#fd-part">Get Involved</a><a href="#fd-contact">Contact Us</a></div></nav>
+  <section class="prog-section" id="fd-work"><div class="wrap">
     <div class="section-head"><h2>Our work</h2><p>Through independent thought, advocacy, publications and international engagement, we seek to amplify voices, challenge injustice, encourage accountability and contribute to a more inclusive and peaceful world.</p></div>
     <div class="prog-grid three">
-      <a class="prog pat-rights nav-link" href="#human-rights" data-view="human-rights"><span class="p-in"><h3>Human Rights and Advocacy</h3><p>Dignity, equality and accountability, argued for in public.</p><span class="go">Read about our advocacy</span></span></a>
-      <a class="prog pat-peace nav-link" href="#peacebuilding" data-view="peacebuilding"><span class="p-in"><h3>Peacebuilding</h3><p>Preventing conflict, and helping people live together after it.</p><span class="go">See our peace work</span></span></a>
-      <a class="prog pat-culture nav-link" href="#arts-culture" data-view="arts-culture"><span class="p-in"><h3>Arts and Culture</h3><p>Stories, languages, food and memory, kept alive and shared.</p><span class="go">Explore arts and culture</span></span></a>
+      <a class="prog pat-rights nav-link" href="/human-rights" data-view="human-rights"><span class="p-in"><h3>Human Rights and Advocacy</h3><p>Dignity, equality and accountability, argued for in public.</p><span class="go">Read about our advocacy</span></span></a>
+      <a class="prog pat-peace nav-link" href="/peacebuilding" data-view="peacebuilding"><span class="p-in"><h3>Peacebuilding</h3><p>Preventing conflict, and helping people live together after it.</p><span class="go">See our peace work</span></span></a>
+      <a class="prog pat-culture nav-link" href="/arts-and-culture" data-view="arts-culture"><span class="p-in"><h3>Arts and Culture</h3><p>Stories, languages, food and memory, kept alive and shared.</p><span class="go">Explore arts and culture</span></span></a>
     </div>
   </div></section>
-  <section class="pad"><div class="wrap two-col">
-    <h2>One website, two places</h2>
-    <div class="fd-two">
-      <div><h3 data-no-i18n>The Misfit Voice Foundation</h3><p>The institution. It works for human rights, peace and culture, and brings people together at international events.</p>
-        <a href="#events" class="text-link nav-link" data-view="events">International Events</a></div>
-      <div><h3 data-no-i18n>Can We Talk?</h3><p>Alpha Amadu Jalloh's own books, essays, audiobooks and Book Club. Buying a book is an order for the book, not a donation to the Foundation.</p>
-        <a href="#books-catalog" class="text-link nav-link" data-view="books-catalog">See his books</a></div>
+  <section id="fd-events" class="fd-events on-dark" aria-label="International Events">
+    <div class="next-event" data-next-event>
+    <div class="wrap">
+      <div class="ne-date"><span class="ne-day">22</span><span class="ne-mon">May 2027<br>New York</span></div>
+      <div class="ne-body"><h2>New York literary and cultural programme</h2><p>Two books in conversation, a Fulbe Cultural Evening, and time to meet readers and partners from around the world.</p></div>
+      <a href="/events" class="btn btn-primary nav-link" data-view="events">See the programme</a>
     </div>
+  </div>
+    <div class="wrap fd-more"><a href="/events" class="text-link nav-link" data-view="events" data-anchor="events-past">Past events</a><a href="/speaking" class="text-link nav-link" data-view="speaking">Invite a speaker</a></div>
+  </section>
+  <section id="fd-vision"><div class="wrap"><div class="statements">
+    <div class="v"><h2>Our vision</h2><p>A world where human dignity is respected, equality is upheld, diversity is celebrated and every voice has the opportunity to be heard.</p></div>
+    <div class="m"><h2>Our mission</h2><p>To advance social justice, human rights, peace, literature and cultural understanding through advocacy, education, independent expression and international collaboration.</p></div>
+  </div>
+  <div class="fd-values"><h2>Our core values</h2><ul class="values"><li>Integrity</li><li>Independence</li><li>Equality</li><li>Courage</li><li>Accountability</li><li>Inclusiveness</li><li>Compassion</li><li>Respect for humanity</li></ul></div></div></section>
+  <section class="pad soft" id="fd-media"><div class="wrap">
+    <div class="head-row"><div class="section-head"><h2>Media Centre</h2><p>Press releases, interviews, newspaper articles, recordings and photographs, for journalists and everyone else.</p></div>
+      <div class="head-more"><a href="/media" class="text-link nav-link" data-view="media">Press and interviews</a><a href="/gallery" class="text-link nav-link" data-view="gallery">Photo and press gallery</a><a href="/videos" class="text-link nav-link" data-view="videos">Videos</a></div></div>
+    <div class="gal-grid" data-latest-gallery></div>
   </div></section>
+  <section class="pad" id="fd-voice"><div class="wrap">
+    <div class="head-row"><div class="section-head"><h2>Latest from The Misfit Voice</h2></div><a href="/essays" class="text-link nav-link" data-view="essays">All articles</a></div>
+    <div class="writings-grid" data-latest-essays></div>
+  </div></section>
+  <section class="pad soft" id="fd-founder"><div class="wrap founder">
+    <div class="portrait" data-author-portrait></div>
+    <div><span class="eyebrow">Founder and Director</span><h2>Alpha Amadu Jalloh</h2>
+      <p class="fo-bio" data-author-bio>Alpha Amadu Jalloh is a Sierra Leonean author, columnist, human rights advocate and peacebuilder. His books, essays and public commentary ask the questions many are too careful to ask out loud: about power, inequality, leadership and the everyday humanity that connects people everywhere.</p>
+      <div class="h-ctas"><a href="/about" class="btn btn-dark nav-link" data-view="about">About the Foundation</a><a href="/about" class="btn btn-outline-dark nav-link" data-view="about" data-anchor="about-team">Team and partners</a></div></div>
+  </div></section>
+  <section class="involve on-dark" id="fd-part">
+    <div class="wrap">
+      <div><h2>Take part, wherever you are</h2><p class="lead">The Foundation works through people: readers, writers, researchers, organisers and partner institutions.</p><a href="/support" class="btn btn-primary nav-link" data-view="support">Get Involved</a></div>
+      <ul>
+        <li><a href="/contact" class="nav-link" data-view="contact" data-reason="Partnership or sponsorship"><strong>Partner with us</strong><span>Universities, cultural institutions, publishers and human rights organisations.</span></a></li>
+        <li><a href="/contact" class="nav-link" data-view="contact" data-reason="Volunteering"><strong>Volunteer</strong><span>Offer your time, language or skills from any country.</span></a></li>
+        <li><a href="/speaking" class="nav-link" data-view="speaking"><strong>Invite a speaker</strong><span>Lectures, panels, interviews and book conversations.</span></a></li>
+        <li><a href="/contact" data-to-news><strong>Get the newsletter</strong><span>New writing and events, by email.</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="pad" id="fd-contact"><div class="wrap two-col">
+    <h2>Contact us</h2>
+    <div><p class="st-help">Write to us from anywhere, in any language. Choose a subject and your message goes to the right person.</p>
+      <div class="h-ctas"><a href="/contact" class="btn btn-dark nav-link" data-view="contact">Contact Us</a><a href="mailto:info@canwetalkvoice.com" class="text-link" data-no-i18n>info@canwetalkvoice.com</a></div></div>
+  </div></section>
+  <section class="next-door nd-books on-dark"><div class="wrap"><div><h2>The Book Store</h2><p>Buy the books, have a copy signed, listen, read the essays or join the Book Club.</p></div><a href="/books" class="btn btn-primary nav-link" data-view="books-catalog">Explore Our Publications</a></div></section>
 </div>
 
 <!-- ============ HUMAN RIGHTS AND ADVOCACY VIEW ============ -->
@@ -3449,10 +3549,10 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   <section class="pad soft"><div class="wrap">
       <div class="section-head"><h2>Campaigns, reports and statements</h2></div>
       <div class="post-list" data-posts="rights"></div>
-      <div class="empty-note" data-posts-empty="rights"><p>Our campaigns, research reports and public statements will be published here.</p><a href="#contact" class="text-link nav-link" data-view="contact" data-reason="Partnership or sponsorship">Work with us on this</a></div>
+      <div class="empty-note" data-posts-empty="rights"><p>Our campaigns, research reports and public statements will be published here.</p><a href="/contact" class="text-link nav-link" data-view="contact" data-reason="Partnership or sponsorship">Work with us on this</a></div>
   </div></section>
   <section class="pad" data-related="Human Rights and Justice|Democracy and Governance|Youth and the Future|Society and Inequality|Leadership and Power" hidden><div class="wrap">
-      <div class="head-row"><div class="section-head"><h2>Related writing</h2></div><a href="#essays" class="text-link nav-link" data-view="essays">All articles</a></div>
+      <div class="head-row"><div class="section-head"><h2>Related writing</h2></div><a href="/essays" class="text-link nav-link" data-view="essays">All articles</a></div>
       <div class="mini-essays"></div>
   </div></section>
 </div>
@@ -3476,10 +3576,10 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   <section class="pad soft"><div class="wrap">
       <div class="section-head"><h2>Conferences, research and partnerships</h2></div>
       <div class="post-list" data-posts="peace"></div>
-      <div class="empty-note" data-posts-empty="peace"><p>Our conferences, educational initiatives, research and institutional partnerships will be published here.</p><a href="#contact" class="text-link nav-link" data-view="contact" data-reason="Partnership or sponsorship">Work with us on this</a></div>
+      <div class="empty-note" data-posts-empty="peace"><p>Our conferences, educational initiatives, research and institutional partnerships will be published here.</p><a href="/contact" class="text-link nav-link" data-view="contact" data-reason="Partnership or sponsorship">Work with us on this</a></div>
   </div></section>
   <section class="pad" data-related="Peace and Conflict|Diaspora and Migration|Africa" hidden><div class="wrap">
-      <div class="head-row"><div class="section-head"><h2>Related writing</h2></div><a href="#essays" class="text-link nav-link" data-view="essays">All articles</a></div>
+      <div class="head-row"><div class="section-head"><h2>Related writing</h2></div><a href="/essays" class="text-link nav-link" data-view="essays">All articles</a></div>
       <div class="mini-essays"></div>
   </div></section>
 </div>
@@ -3503,10 +3603,10 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   <section class="pad soft"><div class="wrap">
       <div class="section-head"><h2>Programmes and exhibitions</h2></div>
       <div class="post-list" data-posts="culture"></div>
-      <div class="empty-note" data-posts-empty="culture"><p>Our cultural programmes and exhibitions will be published here. The first is the Fulbe Cultural Evening, part of the New York programme in May 2027.</p><a href="#contact" class="text-link nav-link" data-view="contact" data-reason="Partnership or sponsorship">Work with us on this</a></div>
+      <div class="empty-note" data-posts-empty="culture"><p>Our cultural programmes and exhibitions will be published here. The first is the Fulbe Cultural Evening, part of the New York programme in May 2027.</p><a href="/contact" class="text-link nav-link" data-view="contact" data-reason="Partnership or sponsorship">Work with us on this</a></div>
   </div></section>
   <section class="pad" data-related="Human Relationships|Life and Morality|Personal Reflections|The Misfit Essays" hidden><div class="wrap">
-      <div class="head-row"><div class="section-head"><h2>Related writing</h2></div><a href="#essays" class="text-link nav-link" data-view="essays">All articles</a></div>
+      <div class="head-row"><div class="section-head"><h2>Related writing</h2></div><a href="/essays" class="text-link nav-link" data-view="essays">All articles</a></div>
       <div class="mini-essays"></div>
   </div></section>
 </div>
@@ -3514,25 +3614,25 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <!-- ============ MEDIA CENTRE VIEW ============ -->
 <div class="view" id="view-media">
   <section class="page-hero"><div class="wrap"><h1>Media Centre</h1><p>Press releases, interviews, newspaper articles, recordings and photographs, for journalists and everyone else.</p>
-    <a href="#contact" class="btn btn-primary nav-link" data-view="contact" data-reason="Media / press request" style="margin-top:26px;">Send a media enquiry</a></div></section>
+    <a href="/contact" class="btn btn-primary nav-link" data-view="contact" data-reason="Media / press request" style="margin-top:26px;">Send a media enquiry</a></div></section>
   <section class="pad"><div class="wrap two-col">
       <h2>Browse by type</h2>
       <ul class="topic-list">
-        <li><a href="#gallery" class="nav-link" data-view="gallery" data-gal-open="document"><strong>Newspaper publications</strong><span>Articles and letters in print.</span></a></li>
-        <li><a href="#gallery" class="nav-link" data-view="gallery" data-gal-open="media"><strong>Media appearances</strong><span>What others have published and broadcast.</span></a></li>
-        <li><a href="#videos" class="nav-link" data-view="videos"><strong>Video presentations</strong><span>Talks, interviews and conversations.</span></a></li>
-        <li><a href="#audio" class="nav-link" data-view="audio"><strong>Audio editorials</strong><span>Essays and books read aloud, free to hear or save.</span></a></li>
-        <li><a href="#gallery" class="nav-link" data-view="gallery" data-gal-open="photo"><strong>Photo galleries</strong><span>Launches, meetings and events.</span></a></li>
-        <li><a href="#speaking" class="nav-link" data-view="speaking"><strong>Speakers</strong><span>Invite a speaker to your programme or event.</span></a></li>
+        <li><a href="/gallery" class="nav-link" data-view="gallery" data-gal-open="document"><strong>Newspaper publications</strong><span>Articles and letters in print.</span></a></li>
+        <li><a href="/gallery" class="nav-link" data-view="gallery" data-gal-open="media"><strong>Media appearances</strong><span>What others have published and broadcast.</span></a></li>
+        <li><a href="/videos" class="nav-link" data-view="videos"><strong>Video presentations</strong><span>Talks, interviews and conversations.</span></a></li>
+        <li><a href="/listen" class="nav-link" data-view="audio"><strong>Audio editorials</strong><span>Essays and books read aloud, free to hear or save.</span></a></li>
+        <li><a href="/gallery" class="nav-link" data-view="gallery" data-gal-open="photo"><strong>Photo galleries</strong><span>Launches, meetings and events.</span></a></li>
+        <li><a href="/speaking" class="nav-link" data-view="speaking"><strong>Speakers</strong><span>Invite a speaker to your programme or event.</span></a></li>
       </ul>
   </div></section>
   <section class="pad soft"><div class="wrap">
       <div class="section-head"><h2>Press releases, interviews and podcasts</h2></div>
       <div class="post-list" data-posts="media"></div>
-      <div class="empty-note" data-posts-empty="media"><p>Press releases, television and radio interviews, and podcasts will be published here.</p><a href="#contact" class="text-link nav-link" data-view="contact" data-reason="Media / press request">Ask us for an interview</a></div>
+      <div class="empty-note" data-posts-empty="media"><p>Press releases, television and radio interviews, and podcasts will be published here.</p><a href="/contact" class="text-link nav-link" data-view="contact" data-reason="Media / press request">Ask us for an interview</a></div>
   </div></section>
   <section class="pad" id="mediaLatest" hidden><div class="wrap">
-      <div class="head-row"><div class="section-head"><h2>Latest in the gallery</h2></div><a href="#gallery" class="text-link nav-link" data-view="gallery">See everything</a></div>
+      <div class="head-row"><div class="section-head"><h2>Latest in the gallery</h2></div><a href="/gallery" class="text-link nav-link" data-view="gallery">See everything</a></div>
       <div class="gal-grid" id="mediaLatestGrid"></div>
   </div></section>
 </div>
@@ -3543,17 +3643,17 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   <section class="pad"><div class="wrap two-col">
       <h2>Ways to help</h2>
       <ul class="topic-list">
-        <li><a href="#contact" class="nav-link" data-view="contact" data-reason="Partnership or sponsorship"><strong>Institutional partnerships</strong><span>Joint programmes, research and events.</span></a></li>
-        <li><a href="#contact" class="nav-link" data-view="contact" data-reason="Partnership or sponsorship"><strong>Sponsorship</strong><span>Support an event, a publication or an exhibition.</span></a></li>
-        <li><a href="#contact" class="nav-link" data-view="contact" data-reason="Volunteering"><strong>Volunteering</strong><span>Translation, research, organising, design and more.</span></a></li>
-        <li><a href="#contact" class="nav-link" data-view="contact" data-reason="Partnership or sponsorship"><strong>International collaboration</strong><span>Literary and cultural exchange between countries.</span></a></li>
-        <li><a href="#books-catalog" class="nav-link" data-view="books-catalog"><strong>Buy a book</strong><span>Read it, gift it or bring it to your reading group.</span></a></li>
-        <li><a href="#essays" class="nav-link" data-view="essays"><strong>Share an article</strong><span>Every article has a share button. Send one to a friend.</span></a></li>
+        <li><a href="/contact" class="nav-link" data-view="contact" data-reason="Partnership or sponsorship"><strong>Institutional partnerships</strong><span>Joint programmes, research and events.</span></a></li>
+        <li><a href="/contact" class="nav-link" data-view="contact" data-reason="Partnership or sponsorship"><strong>Sponsorship</strong><span>Support an event, a publication or an exhibition.</span></a></li>
+        <li><a href="/contact" class="nav-link" data-view="contact" data-reason="Volunteering"><strong>Volunteering</strong><span>Translation, research, organising, design and more.</span></a></li>
+        <li><a href="/contact" class="nav-link" data-view="contact" data-reason="Partnership or sponsorship"><strong>International collaboration</strong><span>Literary and cultural exchange between countries.</span></a></li>
+        <li><a href="/books" class="nav-link" data-view="books-catalog"><strong>Buy a book</strong><span>Read it, gift it or bring it to your reading group.</span></a></li>
+        <li><a href="/essays" class="nav-link" data-view="essays"><strong>Share an article</strong><span>Every article has a share button. Send one to a friend.</span></a></li>
       </ul>
   </div></section>
   <section class="pad soft"><div class="wrap">
       <div class="section-head"><h2>Donations</h2></div>
-      <div class="empty-note"><p>Online donations and fundraising are not open yet. They will open once the Foundation's organisational, banking and regulatory arrangements are in place.</p><a href="#contact" class="text-link nav-link" data-view="contact" data-reason="General enquiry">Ask to be told when they open</a></div>
+      <div class="empty-note"><p>Online donations and fundraising are not open yet. They will open once the Foundation's organisational, banking and regulatory arrangements are in place.</p><a href="/contact" class="text-link nav-link" data-view="contact" data-reason="General enquiry">Ask to be told when they open</a></div>
       <div class="post-list" data-posts="support" style="margin-top:36px;"></div>
   </div></section>
 </div>
@@ -3662,7 +3762,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       <span class="eyebrow">Members Only</span>
       <h2 style="margin-top:14px;">Join the AJ Book Club to read this online</h2>
       <p style="color:var(--ink-soft); margin-top:12px;">Online reading is a book club member benefit.</p>
-      <a href="#bookclub" class="btn btn-dark nav-link web-only" data-view="bookclub" style="margin-top:22px;">See Membership Plans</a>
+      <a href="/book-club" class="btn btn-dark nav-link web-only" data-view="bookclub" style="margin-top:22px;">See Membership Plans</a>
     </div>
 
     <div id="reader-content" style="display:none;">
@@ -3694,7 +3794,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       <div class="sample-banner" id="translatedNote" hidden><span>Translated from English.</span> <button type="button" class="btn btn-sm btn-outline-dark" id="translatedToggle">Read the original</button></div>
       <div class="sample-banner" id="sampleBanner" style="display:none;">
         <span id="sampleBannerText">You are reading a free sample.</span>
-        <a href="#books-catalog" class="btn btn-sm btn-dark nav-link" data-view="books-catalog"><span class="web-only">Buy the full book</span><span class="play-only">See the printed book</span></a>
+        <a href="/books" class="btn btn-sm btn-dark nav-link" data-view="books-catalog"><span class="web-only">Buy the full book</span><span class="play-only">See the printed book</span></a>
       </div>
 
       <div class="book-progress">
@@ -3767,8 +3867,8 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <p>Pick a book below, or browse the whole shelf.</p>
         <div class="cart-suggest" id="cartSuggest"></div>
         <div class="cart-empty-actions">
-          <a href="#books-catalog" class="btn btn-dark nav-link" data-view="books-catalog">Browse all books</a>
-          <a href="#audio" class="btn btn-outline-dark nav-link" data-view="audio">Listen to free audio essays</a>
+          <a href="/books" class="btn btn-dark nav-link" data-view="books-catalog">Browse all books</a>
+          <a href="/listen" class="btn btn-outline-dark nav-link" data-view="audio">Listen to free audio essays</a>
         </div>
       </div>
       <div id="cart-items"></div>
@@ -3777,7 +3877,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <div class="cart-summary-row"><span>Postage</span><span>Calculated at checkout</span></div>
         <div class="cart-summary-row total"><span>Estimated Total</span><span id="cart-total">$0.00</span></div>
         <a href="#checkout" class="btn btn-dark nav-link" data-view="checkout">Proceed to Checkout</a>
-        <a href="#books-catalog" class="text-link nav-link" data-view="books-catalog">Browse all books</a>
+        <a href="/books" class="text-link nav-link" data-view="books-catalog">Browse all books</a>
       </div>
     </div>
   </section>
@@ -3820,7 +3920,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       <div class="big-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></div>
       <h1 style="margin-top:10px;">Thank you for your order</h1>
       <p style="margin:16px auto 0;">Order <strong id="orderNumber">#0000</strong> confirmed. A receipt has been sent to <span id="orderEmail">your email</span>.</p>
-      <a href="#home" class="btn btn-dark nav-link" data-view="home" style="margin-top:26px; display:inline-block;">Continue Browsing</a>
+      <a href="/" class="btn btn-dark nav-link" data-view="home" style="margin-top:26px; display:inline-block;">Continue Browsing</a>
     </div>
   </section>
 </div>
@@ -3838,7 +3938,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       <div class="event-card">
         <div class="event-date"><span class="day">07</span><span class="mon">Aug 2026</span></div>
         <div class="event-info"><h3>Nairobi book launch</h3><p>Official launch of Mr. President, Can We Talk?, officiated by Professor P. L. O. Lumumba.</p></div>
-        <a href="#book-mrp" class="btn btn-sm btn-outline-dark nav-link" data-view="book-mrp">View the book</a>
+        <a href="/book/1f5366e9-a7c8-42e0-8fa7-3295352b5d5b" class="btn btn-sm btn-outline-dark nav-link" data-view="book-mrp">View the book</a>
       </div>
   </div></section>
 </div>
@@ -3912,7 +4012,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <div><b>2</b><h3>We reply by email</h3><p>Alpha's team answers with availability and any questions.</p></div>
         <div><b>3</b><h3>Confirm the details</h3><p>Topic, format and travel are agreed, and the date is held.</p></div>
       </div>
-      <a href="#contact" class="btn btn-dark nav-link" data-view="contact" data-reason="Speaking engagement">Request a Booking</a>
+      <a href="/contact" class="btn btn-dark nav-link" data-view="contact" data-reason="Speaking engagement">Request a Booking</a>
       <div class="speak-show" id="speakShow" hidden>
         <span class="eyebrow">Where Alpha has spoken</span>
         <div class="speak-show-box"></div>
@@ -3929,7 +4029,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     <h2>How we use it</h2><p>To process orders, manage your account, and send updates you've opted into. We do not sell personal data to third parties.</p>
     <h2>Payments</h2><p>Payment processing is handled by our payment provider; we do not store full card details on our servers.</p>
     <h2>Your rights</h2><p>You may request access to, correction of, or deletion of your data at any time by contacting us.</p>
-    <p class="legal-more">This is a summary. <a href="/privacy.html">Read the full Privacy Policy</a> (who processes your data, cookies, how long we keep it, and your choices), <a href="/account-deletion.html">delete your account</a>, or <a href="#contact" class="nav-link" data-view="contact">contact us</a> with any question.</p>
+    <p class="legal-more">This is a summary. <a href="/privacy.html">Read the full Privacy Policy</a> (who processes your data, cookies, how long we keep it, and your choices), <a href="/account-deletion.html">delete your account</a>, or <a href="/contact" class="nav-link" data-view="contact">contact us</a> with any question.</p>
   </div>
 </div>
 
@@ -3941,38 +4041,32 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     <h2>Accounts</h2><p>You are responsible for keeping your account credentials secure and for all activity under your account.</p>
     <h2>Book Club membership</h2><p>Subscriptions renew automatically until cancelled. Online reading access is a member benefit and may not be shared outside your account.</p>
     <h2>Refunds</h2><p>Physical book orders may be returned within 30 days. Digital purchases (eBooks, audiobook chapters, subscriptions) are generally nonrefundable once accessed.</p>
-    <p class="legal-more">See also the <a href="#privacy" class="nav-link" data-view="privacy">Privacy Policy</a> and how to <a href="/account-deletion.html">delete your account</a>. Questions: <a href="#contact" class="nav-link" data-view="contact">contact us</a>.</p>
+    <p class="legal-more">See also the <a href="#privacy" class="nav-link" data-view="privacy">Privacy Policy</a> and how to <a href="/account-deletion.html">delete your account</a>. Questions: <a href="/contact" class="nav-link" data-view="contact">contact us</a>.</p>
   </div>
 </div>
 
 <!-- ============ ESSAY DETAIL VIEW ============ -->
 <div class="view" id="view-essay-detail">
-  <div class="wrap breadcrumb"><a href="#home" class="nav-link" data-view="home">Home</a><span>/</span><a href="#essays" class="nav-link" data-view="essays">Essays</a><span>/</span><span id="essay-crumb">Essay</span></div>
-  <section class="page-hero">
-    <div class="wrap" style="max-width:720px;">
-      <div id="essay-detail-cover" style="display:none; width:100%; aspect-ratio:21/9; border-radius:6px; background-size:cover; background-position:center; margin-bottom:24px;"></div>
-      <span class="eyebrow" id="essay-detail-cat">Category</span>
-      <h1 id="essay-detail-title" style="margin-top:14px;">Essay title</h1>
-      <p style="color:var(--ink-soft); margin-top:10px; font-size:0.85rem;" id="essay-detail-year">2026</p>
-    </div>
-  </section>
-  <section style="padding:0 0 90px;">
-    <div class="wrap" style="max-width:720px;">
-      <div id="essay-detail-body" data-no-i18n class="essay-page" style="font-family:'Alegreya',serif; font-size:1.1rem; line-height:1.85; color:var(--ink);"></div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:30px;">
-        <button class="btn btn-outline-dark" id="essayPagePrev">Previous</button>
-        <span id="essayPageIndicator" style="font-family:'Inter',sans-serif; font-size:0.8rem; color:var(--ink-soft);">Page 1 of 1</span>
-        <button class="btn btn-outline-dark" id="essayPageNext">Next</button>
-      </div>
+  <article class="ea" itemscope itemtype="https://schema.org/Article">
+    <header class="page-hero ea-hero"><div class="wrap">
+      <nav class="ea-crumb" aria-label="Breadcrumb"><a href="/" class="nav-link" data-view="home">Home</a><span>/</span><a href="/essays" class="nav-link" data-view="essays">Essays</a><span>/</span><span id="essay-crumb" data-no-i18n>Essay</span></nav>
+      <span class="ea-cat" id="essay-detail-cat">Essay</span>
+      <h1 id="essay-detail-title" data-no-i18n>Essay</h1>
+      <p class="ea-by"><span data-no-i18n>Alpha Amadu Jalloh</span> <span id="essay-detail-year"></span></p>
+      <div class="h-ctas"><button type="button" class="btn btn-primary" id="essayOpenReader">Read it as a book</button><button type="button" class="btn btn-ghost" id="essayListen" hidden>Listen</button></div>
+    </div></header>
+    <div class="wrap ea-body">
+      <img id="essay-detail-cover" class="ea-cover" alt="" hidden>
+      <div id="essay-detail-body" data-no-i18n class="essay-page"></div>
       <div id="essay-linked-anchor"></div>
-      <a href="#essays" class="btn btn-outline-dark nav-link" data-view="essays" style="margin-top:36px; display:inline-block;">← Back to Essay Library</a>
+      <p class="ea-more"><a href="/essays" class="btn btn-outline-dark nav-link" data-view="essays">All articles</a> <a href="/books" class="text-link nav-link" data-view="books-catalog">See his books</a></p>
     </div>
-  </section>
+  </article>
 </div>
 
 <!-- ============ ACCOUNT VIEW ============ -->
 <div class="view" id="view-account">
-  <div class="wrap breadcrumb"><a href="#home" class="nav-link" data-view="home">Home</a><span>/</span><span>Your account</span></div>
+  <div class="wrap breadcrumb"><a href="/" class="nav-link" data-view="home">Home</a><span>/</span><span>Your account</span></div>
   <section class="acct-guest">
     <div class="wrap">
       <div class="guest-card">
@@ -4079,7 +4173,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       <div id="admin-dashboard" style="display:none;">
         <div class="dash-header">
           <div class="dh-who">
-            <a href="#home" class="btn btn-sm btn-outline-dark nav-link dh-back" data-view="home">View the site</a>
+            <a href="/" class="btn btn-sm btn-outline-dark nav-link dh-back" data-view="home">View the site</a>
             <div class="dh-avatar" id="dashAvatar"></div>
             <div>
               <h2 id="dashName">Welcome back</h2>
@@ -4642,6 +4736,9 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   </section>
 </div>
 
+<!-- scripts/build-pages.mjs publishes each page on its own; its script puts the others back here. -->
+<div id="views-end" hidden></div>
+
 <!-- ============ AUTH MODAL ============ -->
 <div class="modal-overlay" id="authModal">
   <div class="modal-box" role="dialog" aria-modal="true" aria-label="Sign in or create an account" tabindex="-1">
@@ -4813,7 +4910,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <img src="art/logo-v1.svg" alt="" width="84" height="84">
+      <img src="/art/logo-v1.svg" alt="" width="84" height="84">
       <div data-no-i18n><div class="ft-dom dom">canwetalk<b>voice</b>.com</div><h2>The Misfit Voice <span>Foundation</span></h2><div class="ft-motto">One Humanity. Many Voices. A Shared Future.</div></div>
     </div>
     <div class="footer-grid">
@@ -4831,35 +4928,35 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
         <div id="footerSocialLinks" style="display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:16px; font-size:0.95rem;"></div>
       </div>
       <div class="footer-col">
-        <h3><a href="#foundation" class="nav-link" data-view="foundation">The Foundation</a></h3>
-        <a href="#about" class="nav-link" data-view="about">About Us</a>
-        <a href="#human-rights" class="nav-link" data-view="human-rights">Human Rights &amp; Advocacy</a>
-        <a href="#peacebuilding" class="nav-link" data-view="peacebuilding">Peacebuilding</a>
-        <a href="#arts-culture" class="nav-link" data-view="arts-culture">Arts &amp; Culture</a>
-        <a href="#events" class="nav-link" data-view="events">International Events</a>
+        <h3><a href="/foundation" class="nav-link" data-view="foundation">The Foundation</a></h3>
+        <a href="/about" class="nav-link" data-view="about">About Us</a>
+        <a href="/human-rights" class="nav-link" data-view="human-rights">Human Rights &amp; Advocacy</a>
+        <a href="/peacebuilding" class="nav-link" data-view="peacebuilding">Peacebuilding</a>
+        <a href="/arts-and-culture" class="nav-link" data-view="arts-culture">Arts &amp; Culture</a>
+        <a href="/events" class="nav-link" data-view="events">International Events</a>
       </div>
       <div class="footer-col">
         <h3 data-no-i18n>Can We Talk?</h3>
-        <a href="#essays" class="nav-link" data-view="essays">The Misfit Voice</a>
-        <a href="#books-catalog" class="nav-link" data-view="books-catalog">Books &amp; Publications</a>
-        <a href="#audio" class="nav-link" data-view="audio">Listen</a>
-        <a href="#bookclub" class="nav-link" data-view="bookclub">AJ Book Club</a>
+        <a href="/essays" class="nav-link" data-view="essays">The Misfit Voice</a>
+        <a href="/books" class="nav-link" data-view="books-catalog">Books &amp; Publications</a>
+        <a href="/listen" class="nav-link" data-view="audio">Listen</a>
+        <a href="/book-club" class="nav-link" data-view="bookclub">AJ Book Club</a>
         <a data-install-app class="footer-install" href="#install">Get the App</a>
       </div>
       <div class="footer-col">
         <h3>Work with us</h3>
-        <a href="#support" class="nav-link" data-view="support">Support Us</a>
-        <a href="#speaking" class="nav-link" data-view="speaking">Invite a speaker</a>
-        <a href="#media" class="nav-link" data-view="media">Media Centre</a>
-        <a href="#contact" class="nav-link" data-view="contact">Contact Us</a>
+        <a href="/support" class="nav-link" data-view="support">Support Us</a>
+        <a href="/speaking" class="nav-link" data-view="speaking">Invite a speaker</a>
+        <a href="/media" class="nav-link" data-view="media">Media Centre</a>
+        <a href="/contact" class="nav-link" data-view="contact">Contact Us</a>
         <a href="#privacy" class="nav-link" data-view="privacy">Privacy policy</a>
-        <a href="#terms" class="nav-link" data-view="terms">Terms of use</a>
+        <a href="/terms" class="nav-link" data-view="terms">Terms of use</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 The Misfit Voice Foundation. Writing and books © Alpha Amadu Jalloh. All rights reserved.</span>
       <span class="built-by">
-        <img src="icons/bna-developers-icon.png" alt="" width="22" height="22" loading="lazy" decoding="async">
+        <img src="/icons/bna-developers-icon.png" alt="" width="22" height="22" loading="lazy" decoding="async">
         Website built by
         <button type="button" class="bna-link" id="bnaOpen"
                 aria-label="B&amp;A Developers: contact the website builders"><strong>B&amp;A&nbsp;Developers</strong></button>
@@ -4894,7 +4991,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 <div class="modal-overlay" id="bnaModal" role="dialog" aria-label="B and A Developers">
   <div class="modal-box bna-box">
     <button class="modal-close" id="bnaClose" aria-label="Close">&times;</button>
-    <img src="icons/bna-developers-logo.png" alt="B&amp;A Developers" class="bna-logo" loading="lazy" decoding="async">
+    <img src="/icons/bna-developers-logo.png" alt="B&amp;A Developers" class="bna-logo" loading="lazy" decoding="async">
     <p class="bna-tag">Smart apps for real businesses</p>
     <div class="bna-rows">
       <a class="bna-row" href="mailto:bandadevelopers2026@gmail.com?subject=Website%20enquiry">
@@ -4931,25 +5028,41 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   </div>
 </div>
 
-<div id="consentBanner" role="dialog" aria-label="Privacy and terms">
+<div id="consentBanner" role="dialog" aria-labelledby="welcomeTitle">
   <div class="cb-inner">
+    <div class="cb-lang-part">
+      <strong id="welcomeTitle">Welcome. Which language would you like to read in?</strong>
+      <div class="cb-langs" id="welcomeLangs" role="group" aria-labelledby="welcomeTitle"></div>
+    </div>
     <div class="cb-text">
-      <strong>Before you start reading</strong>
       <span>We keep your account details to run your orders and your reading, and nothing else.
       We show no adverts. We count visits to each page without recording who made them. See the
-      <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and
-      <a href="#terms" class="nav-link" data-view="terms" data-consent-close>Terms</a>.</span>
-    </div>
-    <div class="cb-actions">
-      <button class="btn btn-sm btn-primary" id="consentAccept">I agree</button>
-      <button class="btn btn-sm btn-outline-dark" id="consentReadMore">Read first</button>
-      <button type="button" class="btn btn-sm btn-outline-dark cb-lang" data-lang-open aria-label="Change language"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg> <span class="cb-lang-name" data-no-i18n>English</span></button>
+      <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and
+      <a href="/terms" class="nav-link" data-view="terms" data-consent-close>Terms</a>.</span>
+      <div class="cb-actions"><button class="btn btn-sm btn-primary" id="consentAccept">I agree</button><button class="btn btn-sm btn-outline-dark" id="consentReadMore">Read first</button></div>
     </div>
   </div>
 </div>
 
+<div class="lang-sheet" id="wordHelp" role="dialog" aria-modal="true" aria-labelledby="whTitle" hidden>
+  <form class="ls-panel wh-panel" novalidate>
+    <div class="ls-head"><h2 id="whTitle"></h2><button type="button" class="ls-close" data-wh-close aria-label="Close">&times;</button></div>
+    <div class="wh-hello">
+      <p>Some words here are still in English, or not yet the best ones. We would rather show English than a wrong word.</p>
+      <p>If you know a better word, you can give it to us. If not, skip this and read the site as it is.</p>
+      <div class="h-ctas"><button type="button" class="btn btn-primary" id="whStart">Help with a few words</button><button type="button" class="btn btn-outline-dark" data-wh-close>Skip, keep reading</button></div>
+    </div>
+    <div class="wh-work" hidden>
+      <div class="wh-list"></div>
+      <label class="wh-name"><span>Your name (optional)</span><input type="text" id="whName" maxlength="80" autocomplete="name"></label>
+      <p class="wh-say" role="status"></p>
+      <div class="h-ctas"><button type="submit" class="btn btn-primary">Send my words</button><button type="button" class="btn btn-outline-dark" id="whOther">Show me other words</button><button type="button" class="text-link" data-wh-close>Skip, keep reading</button></div>
+    </div>
+  </form>
+</div>
+
 <div id="installBanner" role="dialog" aria-label="Install the Can We Talk? app">
-  <img src="icons/icon-192-v3.png" alt="" width="46" height="46">
+  <img src="/icons/icon-192-v3.png" alt="" width="46" height="46">
   <div class="ib-text">
     <strong>Install Can We Talk?</strong>
     <span>Add it to your home screen for full screen reading and offline access.</span>
@@ -4975,11 +5088,72 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
 
 <!-- The sign in library is kept on the site (pinned version, no extra server to reach). The publishing
      step (scripts/split-app.mjs) moves the main script below into its own cached file and loads both with defer. -->
-<script src="vendor/supabase-js-2.118.0.js"></script>
+<script src="/vendor/supabase-js-2.118.0.js"></script>
 <script data-main>
-  // GitHub Pages sends unknown addresses to this same page. A book or article opens; anything else goes home with a word.
-  const LOST = location.protocol !== 'file:' && !/^\/(index\.html|app\.html)?$/.test(location.pathname);
-  if(LOST){ const m = location.pathname.match(/^\/(book|essay)\/([0-9a-f-]{36})/i), own = /^\/foundation\/?$/i.test(location.pathname); history.replaceState(null, '', m ? `/#${m[1]}-${m[2]}` : own ? '/#foundation' : '/'); if(!m && !own) addEventListener('load', () => showAdminToast('That page is not here. This is the home page.')); }
+  // The address of every page. scripts/build-pages.mjs reads this list and publishes a page of its own for each,
+  // so keep it plain. Pages that are not here (cart, checkout, account, dashboard) stay behind a #.
+  const ADDRESS = {
+    "home": "/",
+    "books-catalog": "/books",
+    "essays": "/essays",
+    "audio": "/listen",
+    "bookclub": "/book-club",
+    "foundation": "/foundation",
+    "about": "/about",
+    "human-rights": "/human-rights",
+    "peacebuilding": "/peacebuilding",
+    "arts-culture": "/arts-and-culture",
+    "events": "/events",
+    "speaking": "/speaking",
+    "media": "/media",
+    "gallery": "/gallery",
+    "videos": "/videos",
+    "support": "/support",
+    "contact": "/contact",
+    "terms": "/terms",
+    "book-mrp": "/book/1f5366e9-a7c8-42e0-8fa7-3295352b5d5b",
+    "book-mono": "/book/95ba6f6d-9cbc-49ac-ad6f-a00fdf8317cd"
+  };
+  // The title of each page in a browser tab and in search results (English; other languages use the page's own heading).
+  const TITLE = {
+    "home": "Can We Talk? Books by Alpha Amadu Jalloh and The Misfit Voice Foundation",
+    "books-catalog": "The Book Store: Books by Alpha Amadu Jalloh | Can We Talk?",
+    "essays": "The Misfit Voice: Essays by Alpha Amadu Jalloh | Can We Talk?",
+    "audio": "Audiobooks and Audio Essays by Alpha Amadu Jalloh | Can We Talk?",
+    "bookclub": "The AJ Book Club: Read with Alpha Amadu Jalloh | Can We Talk?",
+    "foundation": "The Misfit Voice Foundation: Human Rights, Peace and Culture",
+    "about": "About The Misfit Voice Foundation and Alpha Amadu Jalloh",
+    "human-rights": "Human Rights and Advocacy | The Misfit Voice Foundation",
+    "peacebuilding": "Peacebuilding and Dialogue | The Misfit Voice Foundation",
+    "arts-culture": "Arts and Culture | The Misfit Voice Foundation",
+    "events": "International Events: Book Launches and Cultural Evenings | The Misfit Voice Foundation",
+    "speaking": "Invite Alpha Amadu Jalloh to Speak | The Misfit Voice Foundation",
+    "media": "Media Centre: Press, Interviews and Photographs | The Misfit Voice Foundation",
+    "gallery": "Photo and Press Gallery | The Misfit Voice Foundation",
+    "videos": "Videos: Talks, Interviews and Conversations | The Misfit Voice Foundation",
+    "support": "Support Our Work | The Misfit Voice Foundation",
+    "contact": "Contact Us | The Misfit Voice Foundation",
+    "terms": "Terms of Use | canwetalkvoice.com"
+  };
+  const VIEW_AT = Object.fromEntries(Object.entries(ADDRESS).map(([view, at]) => [at, view]));
+  // Opened from the folder, or as app.html, the pages have no address of their own.
+  const CLEAN = location.protocol.startsWith('http') && !/\/app\.html$/.test(location.pathname);
+  const pathOf = (view) => (CLEAN && ADDRESS[view]) || (CLEAN ? '/#' : '#') + view;
+  const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+  // What an address asks for. Links shared before 2027 look like /#events and /#book-<id>; they still work.
+  function pageAt(){
+    const item = (location.hash + ' ').match(new RegExp(`^#(book|essay)-(${UUID})\\b`, 'i')) || location.pathname.match(new RegExp(`^/(book|essay)/(${UUID})(?:\\.html)?/?$`, 'i'));
+    const old = location.hash.replace(/^#/, '').split('?')[0];
+    if(item && (!old || location.hash.includes(item[2]))) return { kind: item[1].toLowerCase(), id: item[2].toLowerCase() };
+    if(old && document.getElementById('view-' + old)) return { view: old };
+    if(old && document.getElementById(old)) return { part: true };   // a place on the page that is open
+    const at = location.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1');
+    return { view: VIEW_AT[at] || (/^\/(index|app)?$/.test(at) || !CLEAN ? 'home' : null) };
+  }
+
+  // Work for a page nobody has opened yet waits until it is opened.
+  const waiting = {};
+  function whenOpen(view, key, work){ if(currentViewName === view) work(); else (waiting[view] ||= {})[key] = work; }
 
   // Which of the two places a page belongs to. Contact, the legal pages and search results stay in the place you came from.
   const PLACE = { home:'', admin:'', foundation:'foundation', about:'foundation', 'human-rights':'foundation', peacebuilding:'foundation', 'arts-culture':'foundation',
@@ -5090,7 +5264,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     if(!url || typeof url !== 'string' || url.indexOf('/storage/v1/object/public/') === -1) return url;
     const w = Math.round(width * Math.min(window.devicePixelRatio || 1, 2));
     const own = SHIPPED[(url.match(/([^/]+)\.\w+$/) || [])[1]];
-    if(own) return `art/${own[0]}-${own.slice(1).find(x => x >= w) || own[own.length - 1]}-v1.webp`;
+    if(own) return `/art/${own[0]}-${own.slice(1).find(x => x >= w) || own[own.length - 1]}-v1.webp`;
     const kept = keptFile(url);
     if(kept) return `${kept}-${KEPT_WIDTHS.find(x => x >= w) || 1800}.webp`;
     return url.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/') + (url.includes('?') ? '&' : '?') + 'width=' + w + '&quality=72&resize=contain';
@@ -5168,7 +5342,8 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   // Hashes that belong to Supabase or to a return from Stripe, not to a view.
   const NON_VIEW_HASH = /access_token|type=recovery|password-reset|error_description/;
 
-  let currentViewName = 'home';
+  // The page arrives with its own view already open (scripts/build-pages.mjs).
+  let currentViewName = document.querySelector('.view.active').id.slice(5);
 
   function showView(name, opts = {}){
     document.documentElement.classList.add('view-switched');
@@ -5188,17 +5363,30 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     // nothing, and inside the Android app the system back gesture closed the
     // whole app from any page instead of going back a screen.
     if(!opts.fromHistory && !NON_VIEW_HASH.test(location.hash)){
-      const target = '#' + name;
-      if(location.hash !== target) history.pushState({ view: name }, '', target);
-      else history.replaceState({ view: name }, '', target);
+      const target = opts.path || pathOf(name), state = { view: name };
+      const here = (CLEAN ? location.pathname : '') + location.hash;
+      if(here !== target) history.pushState(state, '', target);
+      else history.replaceState(state, '', target);
     }
     updateNavControls();
+    dispatchEvent(new Event('cwt:view'));
+    const work = waiting[name];
+    if(work){ delete waiting[name]; Object.values(work).forEach(f => f()); }
   }
 
   window.addEventListener('popstate', e => {
     if(NON_VIEW_HASH.test(location.hash)) return;
-    const fromHash = (location.hash || '').replace(/^#/, '').split('?')[0];
-    const name = (e.state && e.state.view) || fromHash || 'home';
+    const page = pageAt();
+    if(page.part) return;
+    if(page.kind === 'essay'){
+      // The reader still holds the last piece opened: only the same essay is shown as it was left.
+      if(e.state?.view === 'reader' && readerState?.target?.id === page.id) showView('reader', { fromHistory: true });
+      else if(e.state?.view === 'reader') openEssay(page.id, { fromHistory: true });
+      else openEssayPage(page.id, { fromHistory: true });
+      return;
+    }
+    if(page.kind === 'book'){ openBook(page.id, { fromHistory: true }); return; }
+    const name = (e.state && e.state.view) || page.view || 'home';
     if(document.getElementById('view-' + name)) showView(name, { fromHistory: true });
   });
 
@@ -5232,6 +5420,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   });
   document.querySelectorAll('.nav-link').forEach(el => {
     el.addEventListener('click', e => {
+      if(e.ctrlKey || e.metaKey || e.shiftKey) return;   // a new tab, if that is what was asked for
       e.preventDefault();
       const target = el.dataset.view === 'misfit' ? 'home' : el.dataset.view;
       showView(target);
@@ -5412,12 +5601,11 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   }
 
   function renderHomeEssays(){
-    const box = document.getElementById('homeEssayGrid');
     const section = document.getElementById('homeEssaysSection');
-    if(!box) return;
     const latest = essays.slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).slice(0, 3);
     if(section) section.hidden = essaysLoaded && latest.length === 0;
-    box.replaceChildren(...latest.map(e => {
+    // The home page, the book store and the Foundation each show the newest three.
+    document.querySelectorAll('[data-latest-essays]').forEach(box => box.replaceChildren(...latest.map(e => {
       const card = document.createElement('article');
       card.className = 'writing-card';
       card.innerHTML = `${e.cover_image_url ? '<div class="wc-cover"></div>' : ''}<span class="tag"></span><h3></h3><p></p><a class="read-more" href="/essay/${e.id}">Read</a>`;
@@ -5427,7 +5615,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       card.querySelector('p').textContent = e.excerpt || '';
       card.querySelector('.read-more').addEventListener('click', (ev) => { ev.preventDefault(); openEssay(e.id); });
       return card;
-    }));
+    })));
   }
 
   // Everything published in the last while, newest first, books and essays
@@ -5468,9 +5656,6 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     });
   }
 
-  let essayReaderPages = [];
-  let essayReaderPage = 0;
-  let essaySourceText = '';
   function paginateText(text, pageSelector, fontSize){
     const target = document.querySelector(pageSelector);
     if(!target) return [[text || 'No content yet.']];
@@ -5548,8 +5733,8 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   // Essays now open in the same reader as books: the two page spread, page
   // turns, swipe, Listen and saved position. A second, plainer reader meant
   // essays read worse than books for no reason.
-  function openEssayInReader(essay){
-    showView('reader');
+  function openEssayInReader(essay, opts = {}){
+    showView('reader', CLEAN ? { ...opts, path: '/essay/' + essay.id } : opts);
     const exit = document.getElementById('readerExit');
     if(exit) exit.dataset.view = 'essays';
     document.getElementById('readerBookTitle').textContent = essay.title;
@@ -5594,51 +5779,50 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     restoreReadingProgress();
   }
 
-  function renderEssayPage(){
+  // An essay at its own address: the whole text on one page, to read, share or find in a search. The page
+  // is published with the text in it; this fills it for a new essay, or in the reader's language.
+  async function openEssayPage(id, opts = {}){
     const body = document.getElementById('essay-detail-body');
-    body.replaceChildren(...(essayReaderPages[essayReaderPage] || []).map(text => {
-      const paragraph = document.createElement('p');
-      paragraph.style.marginBottom = '22px';
-      paragraph.textContent = text;
-      return paragraph;
-    }));
-    document.getElementById('essayPageIndicator').textContent = tx('Page {n} of {total}', { n: essayReaderPage + 1, total: essayReaderPages.length });
-    document.getElementById('essayPagePrev').disabled = essayReaderPage === 0;
-    document.getElementById('essayPageNext').disabled = essayReaderPage === essayReaderPages.length - 1;
-    window.scrollTo({top:0, behavior:'smooth'});
+    if(body.dataset.id !== id || (window.I18N && I18N.lang !== 'en')){
+      let full = null, gone = false;
+      try { const res = await fetch(`${API_URL}${withLang('/api/essays/' + id)}`); if(res.ok) full = await res.json(); else gone = res.status === 404 || res.status === 400; } catch(err){}
+      if(full){
+        body.dataset.id = id;
+        document.getElementById('essay-crumb').textContent = document.getElementById('essay-detail-title').textContent = full.title;
+        document.getElementById('essay-detail-cat').textContent = full.section || full.category || '';
+        document.getElementById('essay-detail-year').textContent = full.created_at ? localDate(full.created_at, { day: 'numeric', month: 'long', year: 'numeric' }) : full.year || '';
+        paintEssayCover(full.cover_image_url);
+        body.replaceChildren(...String(full.full_text || full.excerpt || '').split(/\n\s*\n|\r?\n/).map(p => p.trim()).filter(Boolean).map(p => el('p', { text: p })));
+      } else if(gone) return notHere();
+      else if(body.dataset.id !== id){ showAdminToast('The essays could not load. Check your connection; the page tries again by itself.'); setTimeout(() => { if(pageAt().id === id) openEssayPage(id, opts); }, 8000); return; }
+    }
+    document.getElementById('essayOpenReader').onclick = () => openEssay(id);
+    const listen = document.getElementById('essayListen'), known = essays.find(x => x.id === id);
+    listen.hidden = !known?.audio_url; listen.onclick = () => playEssayAudio(known);
+    if(!essaysLoaded) setTimeout(() => { if(currentViewName === 'essay-detail' && body.dataset.id === id) openEssayPage(id, { fromHistory: true, first: true }); }, 1500);
+    renderLinkedMedia('essay', id);
+    if(currentViewName !== 'essay-detail') showView('essay-detail', { ...opts, path: '/essay/' + id });
+    if(opts.first) history.replaceState({ view: 'essay-detail' }, '', CLEAN ? '/essay/' + id : location.hash);
+    paintTitle();
+  }
+  function paintEssayCover(url){
+    const cover = document.getElementById('essay-detail-cover');
+    cover.hidden = !url;
+    if(url){ cover.src = sized(url, 1100); cover.setAttribute('data-lightbox', url); } else cover.removeAttribute('data-lightbox');
   }
 
-  document.getElementById('essayPagePrev').addEventListener('click', () => { if(essayReaderPage > 0){ essayReaderPage--; renderEssayPage(); } });
-  document.getElementById('essayPageNext').addEventListener('click', () => { if(essayReaderPage < essayReaderPages.length - 1){ essayReaderPage++; renderEssayPage(); } });
-
-  function repaginateEssay(){
-    if(!essaySourceText || !document.getElementById('view-essay-detail').classList.contains('active')) return;
-    essayReaderPages = paginateText(essaySourceText, '#essay-detail-body');
-    essayReaderPage = Math.min(essayReaderPage, essayReaderPages.length - 1);
-    renderEssayPage();
-  }
-
-  async function openEssay(id){
+  async function openEssay(id, opts = {}){
     const e = essays.find(x => x.id === id);
-    if(!e) return;
+    if(!e) return openEssayPage(id, opts);
     const response = await fetch(`${API_URL}${withLang('/api/essays/' + id)}`);
     if(!response.ok) return;
     const fullEssay = await response.json();
-    document.getElementById('essay-crumb').textContent = e.title;
-    document.getElementById('essay-detail-cat').textContent = e.cat;
-    document.getElementById('essay-detail-title').textContent = e.title;
-    document.getElementById('essay-detail-year').textContent = e.year;
-    const coverEl = document.getElementById('essay-detail-cover');
-    if(e.cover_image_url){ coverEl.style.display = 'block'; coverEl.style.backgroundImage = `url('${sized(e.cover_image_url, 900)}')`; coverEl.setAttribute('data-lightbox', e.cover_image_url); }
-    else { coverEl.style.display = 'none'; coverEl.removeAttribute('data-lightbox'); }
-    renderLinkedMedia('essay', e.id);
-
     // Read it in the book reader, so an essay gets the same spread, page turns,
     // typography and saved position a book does.
     openEssayInReader({ id, title: fullEssay.title || e.title, full_text: fullEssay.full_text, excerpt: fullEssay.excerpt,
       _translated: fullEssay._translated, _en: fullEssay._en,
       cover_image_url: fullEssay.cover_image_url || e.cover_image_url, audio_url: fullEssay.audio_url || e.audio_url,
-      audio_seconds: fullEssay.audio_seconds || e.audio_seconds });
+      audio_seconds: fullEssay.audio_seconds || e.audio_seconds }, opts);
   }
 
   function renderEssays(){
@@ -5780,6 +5964,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       if(signupSel) signupSel.value = cur;
       let dismissed = false; try { dismissed = sessionStorage.getItem('cwt.draftNote') === cur; } catch(e){}
       note.hidden = !info.draft || dismissed;
+      note.querySelector('.ldn-text').textContent = tx('You are reading in {language}. Some words may still be in English.', { language: info.name });
     }
     function filter(){
       const q = search.value.trim().toLowerCase();
@@ -5813,21 +5998,62 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     });
     signupSel?.addEventListener('change', () => I18N.set(signupSel.value, { save: false }));
     note.querySelector('.ldn-close').addEventListener('click', () => { try { sessionStorage.setItem('cwt.draftNote', I18N.lang); } catch(e){} note.hidden = true; });
-    // "Suggest a better wording": the contact form, reason Translation, with the language and page filled in.
-    document.addEventListener('click', e => {
-      const a = e.target.closest('[data-suggest]'); if(!a) return;
+    // Readers can better the words of their own language: a few at a time, or skip. Asked once, warmly, when a
+    // language that is not complete is chosen; always there in the line under the header and in the language list.
+    const help = document.getElementById('wordHelp'), work = help.querySelector('.wh-work'), hello = help.querySelector('.wh-hello'), say = help.querySelector('.wh-say');
+    let pool = [], from = 0, helpFocus = null;
+    function openHelp(){
+      if(!help.hidden) return;
+      helpFocus = document.activeElement;
+      const own = I18N.info().draft ? I18N.info() : null;
+      help.querySelector('#whTitle').textContent = tx('Thank you for reading in {language}', { language: (own || I18N.info()).name });
+      hello.hidden = false; work.hidden = true; say.textContent = '';
+      help.hidden = false;
+      help.querySelector('#whStart').focus();
+    }
+    function closeHelp(){ if(help.hidden) return; help.hidden = true; (helpFocus && document.contains(helpFocus) ? helpFocus : fab).focus(); }
+    async function wordsToBetter(){
+      const here = I18N.onPage(document.querySelector('.view.active'));   // what is on the page being read comes first
+      const rest = await fetch('/i18n/en.json').then(r => r.json()).then(all => Object.keys(all)).catch(() => []);
+      const short = (s) => s.length > 2 && s.length < 90 && /[a-z]{2}/i.test(s) && !/[{}@]|https?:/.test(s);
+      const every = [...new Set([...here, ...rest])].filter(short);
+      return [...every.filter(s => !I18N.has(s)), ...every.filter(s => I18N.has(s))];
+    }
+    function showWords(){
+      if(from >= pool.length) from = 0;
+      const few = pool.slice(from, from + 5); from += 5;
+      help.querySelector('.wh-list').replaceChildren(...few.map((s, i) => el('div', { class: 'wh-item', 'data-en': s },
+        el('b', { text: s, 'data-no-i18n': true, lang: 'en', id: 'whWord' + i }), el('small', I18N.has(s) ? { 'data-no-i18n': true, text: I18N.t(s) } : { text: 'Still in English' }),
+        el('input', { type: 'text', maxlength: 300, 'aria-labelledby': 'whWord' + i, placeholder: 'Your better word' }))));
+      help.querySelector('.wh-list input')?.focus({ preventScroll: true });
+      help.querySelector('.wh-panel').scrollTop = 0;
+    }
+    help.querySelector('#whStart').addEventListener('click', async () => { pool = await wordsToBetter(); from = 0; hello.hidden = true; work.hidden = false; showWords(); });
+    help.querySelector('#whOther').addEventListener('click', () => { say.textContent = ''; showWords(); });
+    help.addEventListener('click', e => { if(e.target === help || e.target.closest('[data-wh-close]')) closeHelp(); });
+    help.addEventListener('keydown', e => { if(e.key === 'Escape'){ e.stopPropagation(); closeHelp(); } });
+    help.querySelector('form').addEventListener('submit', async e => {
       e.preventDefault();
-      const page = (location.hash || '#home').split('?')[0];
-      closeLangSheet();
-      showView('contact');
-      const r = document.getElementById('reason'); if(r) r.value = 'Translation';
-      const m = document.getElementById('message');
-      if(m && !m.value.trim()) m.value = `${(I18N.info() || {}).english || I18N.lang} (${I18N.lang}), ${page}\n` + tx('Wording to improve:') + ' ';
+      const words = [...help.querySelectorAll('.wh-item')].map(w => ({ en: w.dataset.en, word: w.querySelector('input').value.trim() })).filter(w => w.word);
+      if(!words.length){ say.textContent = 'Write at least one word first.'; return; }
+      const send = help.querySelector('[type="submit"]'); send.disabled = true;
+      try {
+        const res = await fetch(`${API_URL}/api/contact/words`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: I18N.lang, name: help.querySelector('#whName').value, words }) });
+        if(!res.ok) throw new Error(await whyNot(res));
+        showWords();
+        say.textContent = 'Thank you. Your words have reached us. A person checks each one before it goes on the site.';
+      } catch(err){ say.textContent = plain(err); }
+      finally { send.disabled = false; }
     });
+    document.addEventListener('click', e => { if(!e.target.closest('[data-suggest]')) return; e.preventDefault(); closeLangSheet(); openHelp(); });
+    const firstTimeIn = (code) => { try { const k = 'cwt.words:' + code; if(localStorage.getItem(k)) return false; localStorage.setItem(k, '1'); return true; } catch(e){ return false; } };
+    const askForWords = () => { if(I18N.info().draft && !document.body.classList.contains('consent-open') && firstTimeIn(I18N.lang)) openHelp(); };
+    addEventListener('cwt:consent-accepted', () => setTimeout(askForWords, 500));
     let shownLang = I18N.lang;
     window.addEventListener('cwt:lang-failed', () => showAdminToast(tx('That language could not load. Check your connection and try again.')));
     window.addEventListener('cwt:lang', e => {
       paint();
+      if(e.detail.save) setTimeout(askForWords, 700);
       // Alpha's essays, books and gallery in the new language (the words around them switch at once).
       if(e.detail.lang !== shownLang){
         shownLang = e.detail.lang;
@@ -6275,7 +6501,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
           data: { full_name: name, language: document.getElementById('signupLang')?.value || (window.I18N ? I18N.lang : 'en') },
           // Send the confirmation link back to this site rather than Supabase's
           // default, which would otherwise drop the reader on a blank page.
-          emailRedirectTo: `${location.origin}${location.pathname}`
+          emailRedirectTo: `${location.origin}/`
         }
       });
       if(error){ setMsg('signupError', friendlyAuthError(error, 'We could not create the account just now. Please try again in a few minutes.'), true); return; }
@@ -6310,7 +6536,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
     if(!email){ setMsg('resendError', 'Enter your email on the sign in form first.', true); return; }
     setMsg('resendOk', null, false); setMsg('resendError', null, false);
     btn.disabled = true;
-    const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${location.origin}${location.pathname}` } });
+    const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${location.origin}/` } });
     if(error && /rate|too many|seconds/i.test(error.message || '')){
       setMsg('resendError', 'An email was sent very recently. Please wait a minute, then try again.', true);
     } else if(error && !/already|confirmed/i.test(error.message || '')){
@@ -6348,7 +6574,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
       // redirectTo must be listed in Supabase Auth > URL Configuration, or the
       // link in the email will bounce to the site root with no recovery token.
       const { error } = await sb.auth.resetPasswordForEmail(email, {
-        redirectTo: `${location.origin}${location.pathname}#password-reset`
+        redirectTo: `${location.origin}/#password-reset`
       });
       // The same confirmation is shown whether or not the address exists. Saying
       // "no account found" would turn this form into an account checker.
@@ -6460,43 +6686,33 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .essay-page p){un
   }
   checkRecoveryHash();
 
-  // Deep link from a shared book page. The generated share pages point at
-  // #book-<id>, so opening one of those links has to land on that book rather
-  // than the home page.
   // A link to something that was taken down.
-  function notHere(){ showView('home'); showAdminToast('That page is not here. This is the home page.'); }
-  function openBookFromHash(){
-    const m = (location.hash || '').match(/^#book-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i);
-    if(!m) return false;
-    const id = m[1];
-    // Books may not have loaded yet on a cold open.
-    if(!books.length){ setTimeout(openBookFromHash, 300); return true; }
-    if(books.some(b => b.id === id)) openBook(id); else notHere();
-    return true;
-  }
-  queueMicrotask(openBookFromHash);   // the list of books is declared further down
-  window.addEventListener('hashchange', openBookFromHash);
-
-  function openEssayFromHash(){
-    const m = (location.hash || '').match(/^#essay-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i);
-    if(!m) return false;
-    if(!essaysLoaded){ setTimeout(openEssayFromHash, 300); return true; }
-    if(essays.some(e => e.id === m[1])) openEssay(m[1]); else notHere();
-    return true;
-  }
-  window.addEventListener('hashchange', openEssayFromHash);
-
-  (function routeFromAddress(){
+  function notHere(){ showView('home', { path: '/' }); showAdminToast('That page is not here. This is the home page.'); }
+  // Opens what the address asks for: a page, a book or an essay. Books and essays may still be loading.
+  function openFromAddress(){
     if(NON_VIEW_HASH.test(location.hash)) return;
-    if(openEssayFromHash() || /^#book-[0-9a-f]{8}-/i.test(location.hash)) return;
-    let name = (location.hash || '').replace(/^#/, '').split('?')[0];
-    if(!name || name === 'home') return;
+    const page = pageAt();
+    if(page.part) return;
+    if(page.kind === 'book'){
+      if(!books.length){ setTimeout(openFromAddress, 300); return; }
+      if(!books.some(b => b.id === page.id)) return notHere();
+      openBook(page.id, { fromHistory: true });
+      history.replaceState({ view: currentViewName }, '', CLEAN ? '/book/' + page.id : location.hash);
+      return;
+    }
+    if(page.kind === 'essay') return openEssayPage(page.id, { fromHistory: true, first: true });
+    let name = page.view;
+    if(!name) return notHere();
     if(name === 'checkout' && !cart.length) name = 'cart';
     // Reading needs state that a fresh page does not have; an order opens by itself once it is confirmed.
-    if(['reader', 'order-confirm'].includes(name) || !document.getElementById('view-' + name)){ if(!orderConfirmId && name !== 'order-confirm') history.replaceState({ view: 'home' }, '', '/'); return; }
-    showView(name, { fromHistory: true });
-    history.replaceState({ view: name }, '', name === 'cart' ? '#cart' : location.hash);
-  })();
+    if(['reader', 'order-confirm', 'essay-detail', 'book-generic'].includes(name)){ if(!orderConfirmId && name !== 'order-confirm') history.replaceState({ view: 'home' }, '', '/'); return; }
+    if(name !== currentViewName) showView(name, { fromHistory: true });
+    // The return from a payment page carries what was paid for: that part of the address stays.
+    history.replaceState({ view: name }, '', location.hash.includes('?') ? location.hash : pathOf(name));
+  }
+  queueMicrotask(openFromAddress);   // the list of books is declared further down
+  window.addEventListener('hashchange', openFromAddress);
+
   window.addEventListener('hashchange', checkRecoveryHash);
 
   // ================= COMMENTS (real, backend driven, works for any book by its UUID) =================
@@ -7094,24 +7310,21 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       monoBookId = mono ? mono.id : null;
       // One order everywhere: the newest first, and the flagship first when two arrived on the same day.
       books.sort((a, b) => String(b.created_at).slice(0, 10).localeCompare(String(a.created_at).slice(0, 10)) || (b.id === mrpBookId) - (a.id === mrpBookId));
-      if(mrp?.cover_image_url) applyCoverImage(document.getElementById('mrp-cover-art'), mrp.cover_image_url);
-      if(mono?.cover_image_url) applyCoverImage(document.getElementById('mono-cover-art'), mono.cover_image_url);
-      applyBookFormats('mrp', mrp);
-      applyBookFormats('mono', mono);
-      applyBookExtras('mrp', mrp);
-      applyBookExtras('mono', mono);
-      if(mrpBookId) loadAndRenderComments('mrp-comment-list', mrpBookId);
-      if(monoBookId) loadAndRenderComments('mono-comment-list', monoBookId);
-      if(mrpBookId) loadRatingSummary('mrp', mrpBookId);
-      if(monoBookId) loadRatingSummary('mono', monoBookId);
-      loadMediaCoverage('mrp', mrpBookId);
-      loadMediaCoverage('mono', monoBookId);
-      renderHomeBooks();
+      // Covers, photos, comments and press of the two book pages: when the page is opened, not before.
+      for(const [key, b] of [['mrp', mrp], ['mono', mono]]){
+        applyBookFormats(key, b);
+        if(b) whenOpen('book-' + key, 'page', () => {
+          if(b.cover_image_url) applyCoverImage(document.getElementById(key + '-cover-art'), b.cover_image_url);
+          applyBookExtras(key, b);
+          loadAndRenderComments(key + '-comment-list', b.id);
+          loadRatingSummary(key, b.id);
+          loadMediaCoverage(key, b.id);
+          renderCrossSell(key + '-cross', b.id);
+        });
+      }
       renderBooksCatalog();
       paintBookKinds();
       syncCart();
-      renderCrossSell('mrp-cross', mrpBookId);
-      renderCrossSell('mono-cross', monoBookId);
       booksLoaded = true;
       if(currentViewName === 'cart') renderCart();   // the empty cart offers the books
     } catch(err){
@@ -7119,7 +7332,9 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     }
     renderClubLibrary();
     renderNewReleases();
-    if(typeof loadAllChapters === 'function') loadAllChapters();
+    // Audiobook chapters: for the pages that list them, and for someone coming back from paying for one.
+    if(currentSession || unlockedChapterId) loadAllChapters();
+    else ['audio', 'books-catalog', 'book-mrp', 'book-mono', 'book-generic', 'admin'].forEach(v => whenOpen(v, 'chapters', () => { for(const w of Object.values(waiting)) delete w.chapters; loadAllChapters(); }));
     if(typeof renderAdminBooksTable === 'function' && document.getElementById('admin-dashboard')?.style.display === 'block') renderAdminBooksTable();
     if(typeof renderAudioLibrary === 'function') renderAudioLibrary();
   }
@@ -7147,7 +7362,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     }));
   }
 
-  const coverImg = (b, width) => b.cover_image_url ? el('img', { src: sized(b.cover_image_url, width), alt: '', decoding: 'async' }) : el('span', { text: b.title });
+  const coverImg = (b, width) => b.cover_image_url ? el('img', { src: sized(b.cover_image_url, width), alt: '', decoding: 'async', ...(currentViewName === 'home' ? {} : { loading: 'lazy' }) }) : el('span', { text: b.title });
   const bookLink = (b, props, act, ...kids) => el('a', { href: '/book/' + b.id, ...props, on: { click: (e) => { e.preventDefault(); act(); } } }, ...kids);
 
   function renderBooksCatalog(){
@@ -7157,7 +7372,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     grid.replaceChildren(...books.map(b => el('article', { class: 'book-card' },
       bookLink(b, { class: 'bk-cover', tabindex: '-1', 'aria-hidden': 'true' }, () => openBook(b.id), coverImg(b, 300)),
       el('div', { class: 'book-body' },
-        el('h3', { class: 'bk-title', 'data-no-i18n': true }, bookLink(b, { text: b.title }, () => openBook(b.id))),
+        el('h2', { class: 'bk-title', 'data-no-i18n': true }, bookLink(b, { text: b.title }, () => openBook(b.id))),
         b.subtitle ? el('p', { class: 'bk-sub', 'data-no-i18n': true, text: b.subtitle }) : null,
         el('p', { class: 'bk-about', text: b.description }),
         el('p', { class: 'bk-price', text: priceText(b) }),
@@ -7166,28 +7381,11 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
           bookLink(b, { class: 'btn btn-sm btn-outline-dark', text: 'Order a Signed Copy' }, () => buyBook(b.id, true)))))));
   }
 
-  // The shelf at the top of the home page: the two newest books. The page arrives with today's two
-  // already on it, so nothing is redrawn, and nothing jumps, unless the books or covers have changed.
-  function renderHomeBooks(){
-    const shelf = document.getElementById('homeShelf');
-    if(!books.length) return;
-    const key = (b) => b.id === mrpBookId ? 'mrp' : b.id === monoBookId ? 'mono' : b.id;
-    const newest = books.slice(0, 2);
-    const onShelf = [...shelf.querySelectorAll('.hb-cover')].map(a => a.dataset.homeBook + ' ' + (a.querySelector('img')?.getAttribute('src') || '')).join();
-    if(onShelf !== newest.map(b => key(b) + ' ' + (b.cover_image_url ? sized(b.cover_image_url, 160) : '')).join()){
-      shelf.replaceChildren(...newest.map(b => el('article', { class: 'hb' },
-        el('a', { class: 'hb-cover', href: '/book/' + b.id, 'data-home-book': key(b), tabindex: '-1', 'aria-hidden': 'true' }, coverImg(b, 160)),
-        el('div', { class: 'hb-body' }, el('h3', { 'data-no-i18n': true }, el('a', { href: '/book/' + b.id, 'data-home-book': key(b), text: b.title })), el('p', { class: 'hb-price' }),
-          el('a', { class: 'btn btn-sm btn-primary', href: '/book/' + b.id, 'data-home-buy': key(b), text: 'Buy the Book' }),
-          el('a', { class: 'hb-sign', href: '/book/' + b.id, 'data-home-buy': key(b), 'data-signed': true, text: 'Order a Signed Copy' })))));
-    }
-    shelf.querySelectorAll('.hb-price').forEach((p, i) => { p.textContent = priceText(newest[i]); });
-  }
-  document.getElementById('homeShelf').addEventListener('click', e => {
-    const a = e.target.closest('[data-home-book], [data-home-buy]');
-    if(!a) return;
-    e.preventDefault();
-    if(a.dataset.homeBuy) buyBook(a.dataset.homeBuy, a.hasAttribute('data-signed')); else openBook(a.dataset.homeBook);
+  // Links straight to a book's price: [data-buy], with the signature on when it says data-signed.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-buy]');
+    if(!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); buyBook(a.dataset.buy, a.hasAttribute('data-signed'));
   });
   // eBooks are named on the page only once there is one to read.
   function paintBookKinds(){
@@ -7254,13 +7452,13 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     box.querySelector('.format-opt.selected')?.focus({ preventScroll: true });
   }
 
-  function openBook(id){
-    if(id === 'mrp' || id === 'mono'){ showView('book-' + id); return; }   // works before the list of books has arrived
+  function openBook(id, opts = {}){
+    if(id === 'mrp' || id === 'mono'){ showView('book-' + id, opts); return; }   // works before the list of books has arrived
     const b = books.find(x => x.id === id);
     if(!b) return;
     renderCrossSell('gb-cross', id);
-    if(id === mrpBookId){ showView('book-mrp'); return; }
-    if(id === monoBookId){ showView('book-mono'); return; }
+    if(id === mrpBookId){ showView('book-mrp', opts); return; }
+    if(id === monoBookId){ showView('book-mono', opts); return; }
     // populate generic view
     currentGenericBookId = b.id;
     document.getElementById('gb-crumb').textContent = b.title;
@@ -7284,7 +7482,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     // flagship pages.
     applyBookFormats(b.id, b);
     applyBookExtras('gb', b);
-    showView('book-generic');
+    showView('book-generic', { ...opts, path: CLEAN ? '/book/' + b.id : null });
     loadAndRenderComments('gb-comment-list', b.id);
     loadRatingSummary('gb', b.id);
   }
@@ -7646,16 +7844,33 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     const measure = () => {
       document.documentElement.style.setProperty('--consent-height', banner.offsetHeight + 'px');
     };
+    // The welcome asks for the language first: the phone's own language, English, and the ones read most.
+    const langs = document.getElementById('welcomeLangs');
+    if(window.I18N && langs){
+      const near = (navigator.languages || []).map(l => String(l).toLowerCase().split('-')[0]);
+      const short = [...new Set([I18N.lang, 'en', ...near, 'fr', 'kri', 'ar', 'sw', 'pt', 'es'])].filter(c => I18N.langs.some(l => l.code === c)).slice(0, innerWidth < 700 ? 5 : 7);
+      const paint = () => {
+        if(!short.includes(I18N.lang)) short.splice(0, 1, I18N.lang);
+        langs.replaceChildren(...short.map(c => el('button', { type: 'button', 'data-lang': c, lang: c, 'data-no-i18n': true, 'aria-pressed': String(c === I18N.lang), text: I18N.info(c).name })),
+          el('button', { type: 'button', class: 'cb-all', 'data-lang-open': true, text: 'All languages' }));
+        requestAnimationFrame(measure);
+      };
+      queueMicrotask(paint);
+      langs.addEventListener('click', async e => { const b = e.target.closest('[data-lang]'); if(!b) return; await I18N.set(b.dataset.lang); langs.querySelector('[aria-pressed="true"]')?.focus(); });
+      addEventListener('cwt:lang', paint);
+    } else langs?.parentElement.remove();
     // Not over the opening of the page: first the banner has its moment, then this.
-    setTimeout(() => {
+    const greet = () => { if(currentViewName === 'terms' || currentViewName === 'privacy' || banner.classList.contains('show') || localStorage.getItem(KEY) === '1') return;
       banner.classList.add('show');
       document.body.classList.add('consent-open');
       measure();
-    }, 2600);
+    };
+    setTimeout(greet, 1800);
     window.addEventListener('resize', () => { if(banner.classList.contains('show')) measure(); });
 
     const accept = () => {
-      try { localStorage.setItem(KEY, '1'); } catch(e){}
+      // The language on screen is now the reader's choice, so it is kept.
+      try { localStorage.setItem(KEY, '1'); if(window.I18N) localStorage.setItem('cwt.lang', I18N.lang); } catch(e){}
       banner.classList.remove('show');
       document.body.classList.remove('consent-open');
       // The install prompt was held back while this was up; let it through now.
@@ -7699,7 +7914,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
           body: JSON.stringify({
             message: String(message).slice(0, 1000),
             stack: stack ? String(stack).slice(0, 4000) : null,
-            path: NON_VIEW_HASH.test(location.hash) ? '#sign-in-link' : location.hash || location.pathname,
+            path: NON_VIEW_HASH.test(location.hash) ? '#sign-in-link' : location.pathname + location.hash,
             context: context || {}
           })
         });
@@ -7852,36 +8067,85 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     });
   })();
 
-  // ================= COVERS ARRIVE =================
-  // Bookshelves and the photo gallery only, once each. The hiding CSS applies only after this
-  // code has set a flag on <html>, and anything on screen after a few seconds is shown regardless.
-  (function coversArrive(){
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-    document.documentElement.classList.add('reveal-ready');
-    const STEP = 45, MOST = 8;
-    function arrive(grid){
-      if(grid.classList.contains('is-in')) return;
-      io.unobserve(grid);
-      const kids = [...grid.children];
-      kids.forEach((c, i) => { c.style.transitionDelay = Math.min(i, MOST) * STEP + 'ms'; });
-      grid.classList.add('is-arriving', 'is-in');
-      // Clear up afterwards, or the wait would also slow each card's hover.
-      setTimeout(() => { grid.classList.remove('is-arriving'); kids.forEach(c => { c.style.transitionDelay = ''; }); }, 500 + MOST * STEP);
-    }
-    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) arrive(e.target); }), { rootMargin: '0px 0px -6% 0px' });
-    const mark = () => document.querySelectorAll('.book-grid, .shelf, .gallery-grid').forEach(g => {
-      if(g.hasAttribute('data-reveal-stagger')) return;
-      g.setAttribute('data-reveal-stagger', '');
-      io.observe(g);
+  // ================= THE OPTIONS OF A PLACE =================
+  // The bar on the front page of the book store and of the Foundation: marks the part being read, and
+  // slides its line there, going down and coming back up.
+  document.querySelectorAll('.opts').forEach(bar => {
+    const row = bar.firstElementChild, links = [...row.querySelectorAll('a')];
+    const line = document.createElement('i'); line.className = 'opts-line'; line.setAttribute('aria-hidden', 'true'); row.append(line);
+    const parts = links.map(a => document.getElementById(a.hash.slice(1)));
+    let now = null, jumping = 0;
+    const mark = (a) => {
+      if(!a) return;
+      now = a;
+      links.forEach(x => { if(x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+      line.style.transform = `translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth})`;
+      if(row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const read = () => {
+      if(!bar.offsetParent || Date.now() < jumping) return;
+      const at = bar.getBoundingClientRect().bottom + innerHeight * .28;
+      let i = 0;
+      parts.forEach((p, k) => { if(!links[k].hidden && p.getBoundingClientRect().top <= at) i = k; });
+      if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = links.length - 1;
+      if(links[i] !== now) mark(links[i]);
+    };
+    let due = false;
+    addEventListener('scroll', () => { if(due) return; due = true; requestAnimationFrame(() => { due = false; read(); }); }, { passive: true });
+    new ResizeObserver(() => { if(bar.offsetParent){ if(now) mark(now); else read(); } }).observe(row);
+    row.addEventListener('click', e => {
+      const a = e.target.closest('a'); if(!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const part = document.getElementById(a.hash.slice(1));
+      jumping = Date.now() + 900; mark(a);
+      part.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      part.tabIndex = -1; part.focus({ preventScroll: true });
     });
-    mark();
-    window.addEventListener('load', mark);
-    window.addEventListener('hashchange', () => setTimeout(mark, 60));
-    document.addEventListener('click', () => setTimeout(mark, 120));
-    setTimeout(() => document.querySelectorAll('[data-reveal-stagger]:not(.is-in)').forEach(g => {
-      const box = g.getBoundingClientRect();
-      if(box.top < innerHeight && box.bottom > 0) arrive(g);
-    }), 2500);
+  });
+
+  // ================= MOTION ON SCROLL =================
+  // Words rise into place, pictures open, cards follow one another: from below when scrolling down, from
+  // above when scrolling back up. Nothing is ever hidden in wait for it (each move is played once, as a part
+  // comes on screen), so a page with no script, or a reader who asked for less motion, simply has it all there.
+  (function motion(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    const EASE = 'cubic-bezier(.2,.7,.3,1)';
+    const WORDS = '.section-head, .two-col > h2, .st-signed h2, .st-signed h2 + p, .st-club h2, .st-club h2 + p, .next-door h2, .next-door p, .involve h2, .involve .lead, .about-writing blockquote, .founder h2, .fo-bio, .prose > p, .statements h2, .statements p, .fd-values > h2, .ne-body, .st-help';
+    const PICTURES = '.wc-cover, .ac-cover, .founder .portrait, .home-news-show, .speak-show-box, .club-book-cover';
+    const CARDS = '.prog-grid > *, .topic-list > li, .values > li, .st-plans > li, .involve li, .book-grid > *, .st-sign > a, .gal-grid > *, .gx-grid > *, .plans-grid > *, .essay-grid > *, .audio-grid > *, .speaking-topics > *, .speak-steps > *, .speak-formats > *, .post-list > *, .event-card, .install-band .install-copy, .install-band .install-mark';
+    const seen = new WeakSet(), away = new WeakMap();
+    let calm = 0;   // a page that has just been opened has its own entrance
+    const io = new IntersectionObserver(list => {
+      let turn = 0;
+      for(const e of list){
+        const n = e.target;
+        if(!e.isIntersecting){ away.set(n, true); continue; }
+        if(!away.get(n) || performance.now() < calm){ away.set(n, false); continue; }
+        away.set(n, false);
+        const from = e.boundingClientRect.top > innerHeight / 2 ? 1 : -1;
+        const kind = n.matches(PICTURES) ? 'picture' : n.matches(WORDS) ? 'words' : 'card';
+        if(kind === 'picture'){
+          n.animate([{ clipPath: from > 0 ? 'inset(18% 5% 0 5% round 6px)' : 'inset(0 5% 18% 5% round 6px)', opacity: .35 }, { clipPath: 'inset(0 0 0 0 round 6px)', opacity: 1 }], { duration: 720, easing: EASE });
+          const img = n.querySelector('img');
+          if(img) img.animate([{ transform: 'scale(1.09)' }, { transform: 'none' }], { duration: 1000, easing: EASE });
+        } else {
+          const by = kind === 'words' ? 26 : 34, wait = kind === 'card' ? Math.min(turn++, 7) * 65 : 0;
+          n.animate([{ opacity: 0, transform: `translateY(${from * by}px)` }, { opacity: 1, transform: 'none' }], { duration: kind === 'words' ? 620 : 560, delay: wait, easing: EASE, fill: 'backwards' });
+        }
+      }
+    }, { rootMargin: '0px 0px -5% 0px' });
+    const scan = () => document.querySelectorAll('.view.active').forEach(v => v.querySelectorAll(`${WORDS}, ${PICTURES}, ${CARDS}`).forEach(n => {
+      if(seen.has(n) || n.closest('#view-admin, #view-account, #view-checkout, #view-cart, #view-reader')) return;
+      seen.add(n);
+      const box = n.getBoundingClientRect();
+      away.set(n, box.top > innerHeight || box.bottom < 0);   // already on screen: leave it where it is
+      io.observe(n);
+    }));
+    let due = 0;
+    const later = () => { clearTimeout(due); due = setTimeout(scan, 160); };
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+    addEventListener('cwt:view', () => { calm = performance.now() + 450; later(); });
+    later();
   })();
 
   // ================= SCROLL PROGRESS =================
@@ -8653,7 +8917,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     const email = currentSession?.user?.email;
     if(!email) return;
     authStatus(`Sending a password reset email to ${email}…`);
-    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}${location.pathname}#password-reset` });
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/#password-reset` });
     authStatus(error ? 'Could not send: ' + error.message : `Sent to ${email}. If it arrives, sign in emails work (you can ignore the link).`, Boolean(error));
   }
   document.getElementById('authSettingsSave')?.addEventListener('click', saveAuthSettings);
@@ -9775,8 +10039,10 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     if(!essayBox || !bookBox) return;
 
     const audioEssays = essays.filter(e => e.audio_url);
+    const inStore = document.querySelector('[data-latest-audio]'), storePart = document.getElementById('store-listen');
+    storePart.hidden = document.querySelector('.opts a[href="#store-listen"]').hidden = !audioEssays.length;
     document.getElementById('audioEssaysHead').hidden = !audioEssays.length;
-    essayBox.replaceChildren(...audioEssays.map(e => {
+    const audioCard = (e) => {
       const card = document.createElement('article');
       card.className = 'audio-card';
       card.innerHTML = `<div class="ac-cover"><button type="button" class="ac-play" aria-label="Play">${icon('play')}</button></div>
@@ -9809,7 +10075,9 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
         card.querySelector('.ac-actions').appendChild(save);
       }
       return card;
-    }));
+    };
+    essayBox.replaceChildren(...audioEssays.map(audioCard));
+    inStore.replaceChildren(...audioEssays.slice(0, 3).map(audioCard));
 
     const listable = (bookId) => (chaptersByBook[bookId] || []).filter(ch => !PLAY_BUILD || ch.owned);
     const withAudio = books.filter(b => listable(b.id).length);
@@ -10122,7 +10390,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       const img = fig.querySelector('.cx-img');
       img.alt = titleOf(item);
       img.decoding = 'async';
-      img.dataset.src = sized(item.image_url, 1200);
+      img.dataset.src = sized(item.image_url, innerWidth < 700 ? 1000 : 1200);
       img.addEventListener('load', () => { if(!doc && img.naturalWidth && img.naturalWidth / img.naturalHeight < 1.15) fig.classList.add('tall'); });
       img.addEventListener('error', () => { if(!img.dataset.retry){ img.dataset.retry = '1'; img.src = item.image_url; } });
       fig.querySelector('.cx-bg').dataset.src = sized(item.image_url, 64);
@@ -10144,7 +10412,9 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     const count = box.querySelector('.cx-count');
     const bar = box.querySelector('.cx-progress i');
     let index = -1, fxTurn = Math.floor(Math.random() * 6), inView = false, held = false;
-    const load = (k) => slides[(k + slides.length) % slides.length]?.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    // Pictures are fetched once the show has been on screen, never for a page that is not open.
+    let seen = !showIO;
+    const load = (k) => seen && slides[(k + slides.length) % slides.length]?.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
     function go(k){
       if(!slides.length) return;
       const next = (k + slides.length) % slides.length;
@@ -10184,7 +10454,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       const dx = e.changedTouches[0].clientX - x0; x0 = null;
       if(Math.abs(dx) > 40){ go(index + (dx < 0 ? 1 : -1)); }
     });
-    showCtl.set(box, { view(on){ inView = on; if(on) load(index + 1); refresh(); }, refresh });
+    showCtl.set(box, { view(on){ inView = on; if(on){ seen = true; load(index); load(index + 1); } refresh(); }, refresh });
     liveShows.add(box);
     if(showIO) showIO.observe(box); else inView = true;
     go(0);
@@ -11528,7 +11798,6 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
 
   let readerResizeTimer = null;
   window.addEventListener('resize', () => {
-    repaginateEssay();
     if(document.getElementById('view-reader').classList.contains('active')){
       clearTimeout(readerResizeTimer);
       readerResizeTimer = setTimeout(repaginateReader, 150);
@@ -11799,7 +12068,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     return rate.free_over_cents !== null && subtotal >= rate.free_over_cents ? 0 : rate.price_cents;
   }
   function renderCheckout(){
-    if(!cart.length){ showView('cart', { fromHistory: true }); history.replaceState({ view: 'cart' }, '', '#cart'); return; }
+    if(!cart.length){ showView('cart', { fromHistory: true }); history.replaceState({ view: 'cart' }, '', pathOf('cart')); return; }
     const lines = cartLines();
     const subtotal = lines.reduce((sum, i) => sum + i.cents, 0);
     const postage = postageFor(coCountry.value, subtotal);
@@ -12278,8 +12547,6 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
   }
 
   function applyAuthorPhoto(url, bio){
-    const face = document.getElementById('homeAuthorFace');
-    if(face && url && !url.endsWith('/1791354653273-authorimage.jpg')) face.src = sized(url, 144);
     const footer = document.getElementById('footerPortrait');
     if(footer){
       if(url){
@@ -12336,7 +12603,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       contactSocial.hidden = !wrap.childElementCount;
       contactSocial.querySelector('.cs-links').replaceChildren(...[...wrap.children].map(a => { const c = a.cloneNode(true); c.style.color = ''; c.style.textDecoration = 'underline'; return c; }));
       // populate the About page
-      if(data.author_bio) document.getElementById('aboutBioText').textContent = data.author_bio;
+      if(data.author_bio) document.querySelectorAll('#aboutBioText, [data-author-bio]').forEach(p => { p.textContent = data.author_bio; });
       // One photo, every placement. Previously it only reached the About page,
       // so uploading it had almost no visible effect.
       applyAuthorPhoto(data.author_photo_url, data.author_bio);
@@ -12358,13 +12625,14 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       });
 
       if(data.author_photo_url){
-        const portrait = document.getElementById('aboutPortrait');
-        let img = portrait.querySelector('img');
-        if(!img){ img = document.createElement('img'); img.alt = 'Alpha Amadu Jalloh'; img.loading = 'lazy'; img.decoding = 'async'; portrait.appendChild(img); }
-        img.src = sized(data.author_photo_url, 520);
-        portrait.classList.add('has-img');
-        portrait.setAttribute('data-lightbox', data.author_photo_url);
-        const hint = portrait.querySelector('span');
+        document.querySelectorAll('[data-author-portrait], #aboutPortrait').forEach(portrait => {
+          let img = portrait.querySelector('img');
+          if(!img){ img = document.createElement('img'); img.alt = 'Alpha Amadu Jalloh'; img.loading = 'lazy'; img.decoding = 'async'; portrait.appendChild(img); }
+          img.src = sized(data.author_photo_url, 520);
+          portrait.classList.add('has-img');
+          portrait.setAttribute('data-lightbox', data.author_photo_url);
+        });
+        const hint = document.querySelector('#aboutPortrait span');
         if(hint) hint.style.display = 'none';
       }
       const bioInput = document.getElementById('settingsBio');
@@ -12628,10 +12896,11 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
   }
 
   // The browser tab, history and screen readers name the page that is open.
-  const SITE_TITLE = document.title;
   function paintTitle(){
-    const h = document.querySelector('.view.active:not(#view-home):not(#view-reader) h1')?.textContent.replace(/\s+/g, ' ').trim();
-    document.title = h ? `${h} | canwetalkvoice.com` : SITE_TITLE;
+    const open = document.querySelector('.view.active:not(#view-home):not(#view-reader)');
+    const h = open?.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim();
+    const own = !h || !window.I18N || I18N.lang === 'en' ? TITLE[currentViewName] : null;
+    document.title = own || (/^(book-|essay-)/.test(currentViewName) ? `${h} | Alpha Amadu Jalloh` : h ? `${h} | canwetalkvoice.com` : TITLE.home);
   }
   window.addEventListener('cwt:lang', () => setTimeout(paintTitle, 50));
 
@@ -12703,8 +12972,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     if(box && !box.querySelector('.ev-form:not([hidden])')){
       box.replaceChildren(...(next.length ? next.map(eventBlock) : [el('div', { class: 'empty-note' }, el('p', { text: 'New dates will be announced here.' }))]));
     }
-    const card = document.getElementById('nextEvent');
-    if(card){
+    for(const card of document.querySelectorAll('[data-next-event]')){
       card.hidden = !next.length;
       const e = next[0];
       if(e){
@@ -12777,6 +13045,8 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     const list = galleryItems.filter(i => i.section !== 'event' || kindOf(i) === 'video').sort(byLatest).slice(0, 6);
     document.getElementById('mediaLatest').hidden = !list.length;
     document.getElementById('mediaLatestGrid').replaceChildren(...list.map(i => galleryTile(i, list)));
+    const few = galleryItems.slice().sort(byLatest).slice(0, 4);
+    document.querySelectorAll('[data-latest-gallery]').forEach(box => box.replaceChildren(...few.map(i => galleryTile(i, few))));
   }
 
   // ---------- Dashboard: shared ----------

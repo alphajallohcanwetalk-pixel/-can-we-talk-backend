@@ -94,6 +94,16 @@
     /** The reader's wording of an English string; {name} style values are filled in. */
     t: function (english, values) { return fill(lookup(english) || english, values); },
     apply: apply,
+    /** Is there wording for this English string in the reader's language? */
+    has: function (english) { return !!lookup(english); },
+    /** The English of every text on a part of the page, in reading order. */
+    onPage: function (start) {
+      var out = [], walker = document.createTreeWalker(start, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) { return n.nodeType === 1 && n.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+      });
+      for (var n; (n = walker.nextNode());) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) out.push(norm(n.__en || n.nodeValue));
+      return out;
+    },
     locale: function () {
       var want = LOCALE[lang] || lang;
       try { return Intl.DateTimeFormat.supportedLocalesOf([want]).length ? want : 'en'; } catch (e) { return 'en'; }

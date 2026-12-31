@@ -3,7 +3,8 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { requireAuth, can } from '../middleware/auth.js';
 import { sendContactToAuthor, sendContactReply } from '../lib/email.js';
 import { notifyUsers } from '../lib/push.js';
-import { recipientsFor } from '../lib/mailboxes.js';
+import { recipientsFor, MAILBOX } from '../lib/mailboxes.js';
+import { LANGS } from '../lib/i18n.js';
 import { stripDashes } from '../lib/validate.js';
 
 const router = express.Router();
@@ -62,6 +63,23 @@ router.post('/', async (req, res) => {
   if (recipientsFor(msg.reason).notifyAuthor) authorIds()
     .then((ids) => notifyUsers(ids, { title: `New message: ${msg.reason}`, body: `${msg.name}: ${msg.message.slice(0, 120)}`, url: '/#admin' }))
     .catch(() => {});
+  res.status(201).json({ ok: true });
+});
+
+// POST /api/contact/words  { lang, name, words: [{ en, word }] }  (public) better words for a language, from
+// its readers. Kept with the messages under Translation and emailed to info@, never put on the site by itself.
+router.post('/words', async (req, res) => {
+  const { lang, words } = req.body || {};
+  const rows = (Array.isArray(words) ? words : []).slice(0, 20).map((w) => ({ en: clean(w?.en, 300), word: clean(w?.word, 300) })).filter((w) => w.en && w.word);
+  if (lang === 'en' || !LANGS.includes(lang) || !rows.length) return res.status(400).json({ error: 'Write at least one word first.' });
+  const msg = {
+    name: clean(req.body.name, 80) || 'A reader', email: MAILBOX.general, reason: 'Translation',
+    message: `Better words for ${lang}\n\n${rows.map((w) => `${w.en}\n= ${w.word}`).join('\n\n')}`.slice(0, 5000),
+  };
+  const { error } = await supabaseAdmin.from('contact_messages').insert(msg);
+  if (error) console.error(JSON.stringify({ type: 'error', scope: 'words_save', message: error.message }));
+  const sent = await sendContactToAuthor(recipientsFor(msg.reason).to, msg).catch((err) => ({ error: err }));
+  if (error && sent?.error) return res.status(502).json({ error: 'Your message could not be sent right now. Please email info@canwetalkvoice.com.' });
   res.status(201).json({ ok: true });
 });
 
