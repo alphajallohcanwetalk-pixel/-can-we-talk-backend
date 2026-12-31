@@ -131,13 +131,14 @@ export function critical(css, html) {
   return out;
 }
 
-// Starts the script once the page can be seen: after the styles, and after the picture at the top (the one the
-// head asks for first) has been drawn, or a second and a half at most. Until then the phone has only the page to paint.
+// Starts the script once the page can be seen: after the styles, and after the picture at the top (the one
+// asked for first) has been drawn, or a second and a half at most. Until then the phone has only the page to paint.
 // The browser may offer to install the app before the script is there, so that offer is kept for it.
 const START = `(function(d){addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.cwtInstall=e});var on;function go(){if(on)return;on=1;['LIB','APP'].forEach(function(u){var s=d.createElement('script');s.src=u;s.async=false;d.head.appendChild(s)})}
 function next(){requestAnimationFrame(function(){setTimeout(go,0)})}
-var p=[].filter.call(d.querySelectorAll('link[rel=preload][as=image]'),function(l){return !l.media||matchMedia(l.media).matches})[0],i;
-if(p&&(i=new Image()).decode){i.src=p.href;i.decode().then(next,next)}else next();setTimeout(go,1500)})(document)`;
+var p=[].filter.call(d.querySelectorAll('link[rel=preload][as=image]'),function(l){return !l.media||matchMedia(l.media).matches})[0],i=d.querySelector('img[fetchpriority=high]');
+if(!i&&p){i=new Image();i.src=p.href}
+if(i&&i.decode){i.decode().then(next,next)}else next();setTimeout(go,1500)})(document)`;
 
 // ---------- what the pages show ----------
 const money = (cents) => `$${(cents / 100).toFixed(2)}`;

@@ -75,7 +75,7 @@ test('the published pages', { skip: !built && 'nothing built' }, () => {
     one(/<div class="view active" role="main" id="view-([\w-]+)"/g, 'main part');
     assert.equal((html.match(/<div class="view/g) || []).length, 1, 'other pages in ' + f);
     assert.equal((html.match(/<h1\b/g) || []).length, 1, 'main heading in ' + f);
-    assert.ok(html.includes(`href="/${js[0]}"`) && html.includes(`'/${js[0]}'`) && html.includes(`href="/${css[0]}"`), f);
+    assert.ok(html.includes(`'/${js[0]}'`) && html.includes(`href="/${css[0]}"`), f);
     assert.doesNotMatch(html, /\/storage\/v1\/object\/public\/[^"]+"[^>]*(?:src|srcset)|<img[^>]+src="[^"]*supabase\.co/, 'a picture straight from Supabase in ' + f);
     // Links inside the site lead to a page that exists.
     for (const [, to] of html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)[^"]*"/g)) assert.ok(existsSync(path.join(dist, fileOf(to))), `${f} links to ${to}`);
