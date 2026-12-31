@@ -584,6 +584,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
   .acct-menu button{display:flex; align-items:center; gap:10px; width:100%; min-height:42px; padding:9px 12px; border:0; border-radius:8px; background:none; font:inherit; font-size:0.9rem; color:var(--ink); text-align:left; cursor:pointer;}
   .acct-menu button:hover, .acct-menu button:focus-visible{background:var(--paper-dim); outline:none;}
   .acct-menu .am-out{margin-top:4px; border-top:1px solid var(--line); border-radius:0 0 8px 8px; color:#b3261e;}
+  .buy-box.no-sale :is(.price-row, .format-select, .signed-toggle, .qty-row, [data-cart-action], .buy-meta){display:none !important;}
   /* Dashboard: what the account may not use is not shown (the API refuses it anyway). */
   [data-need].no-access{display:none !important;}
   .need-group{display:flex; flex-direction:column; gap:inherit;}
@@ -7288,7 +7289,10 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     applySampleButton(key, book);
     const formats = formatsFor(book);
     const options = buyBox.querySelector('.format-options');
-    if(!options || !formats.length) return;
+    if(!options) return;
+    // A book without a price yet (its editor and the person who sets prices can be two people) cannot be bought.
+    buyBox.classList.toggle('no-sale', !formats.length);
+    if(!formats.length){ options.replaceChildren(); applyStockState(buyBox, null); buyBox.querySelector('.stock').textContent = 'Not on sale yet. Check back soon.'; return; }
     const chosen = options.querySelector('.format-opt.selected')?.dataset.formatName;   // keep the reader's choice when fresh data arrives
     const focused = options.contains(document.activeElement);
     options.replaceChildren(...formats.map(format => el('button', { type: 'button', role: 'radio', class: 'format-opt', 'data-format-name': format.format_name },
