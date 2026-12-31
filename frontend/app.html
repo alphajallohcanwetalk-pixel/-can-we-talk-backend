@@ -12816,11 +12816,13 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     // Try again once consent has been accepted.
     window.addEventListener('cwt:consent-accepted', () => setTimeout(maybeShowBanner, 600));
 
-    window.addEventListener('beforeinstallprompt', e => {
+    const canInstall = e => {
       e.preventDefault();          // stop Chrome's own mini infobar
       deferredPrompt = e;
       maybeShowBanner();
-    });
+    };
+    if(window.cwtInstall) canInstall(window.cwtInstall);   // it came before this script (kept by build-pages.mjs)
+    window.addEventListener('beforeinstallprompt', canInstall);
 
     async function triggerInstall(){
       if(deferredPrompt){
@@ -12869,9 +12871,9 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
   // Service worker: offline support and the installability requirement.
   // Skipped on file:// so opening app.html directly for a preview still works.
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(err => console.warn('Service worker registration failed:', err));
-    });
+    const register = () => navigator.serviceWorker.register('/sw.js').catch(err => console.warn('Service worker registration failed:', err));
+    // This script often starts after the page has finished loading, when "load" will not come again.
+    if(document.readyState === 'complete') register(); else window.addEventListener('load', register);
   }
 
   // ================= THE FOUNDATION =================

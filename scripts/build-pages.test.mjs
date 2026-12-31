@@ -37,6 +37,11 @@ test('text from the database cannot become markup', () => {
   assert.equal(trim('one two three', 10), 'one...');
 });
 
+test('the script starts after the page has loaded, so it never waits for that alone', () => {
+  const waits = [...app.code.matchAll(/(?:window|document)\.addEventListener\('(load|DOMContentLoaded)'/g)];
+  for (const w of waits) assert.match(app.code.slice(w.index - 90, w.index), /readyState/, w[0]);
+});
+
 test('the first styles hold the rules a page uses, and only those', () => {
   const css = squeeze('@media (max-width: 9px){ .a{ color:red; } .z{color:blue} } .a > .b , .z{ margin:0 ; } .c:not(.z)::before{content:"; }"} .d:is(.a, .q){top:0} .e:hover{left:0} /* no */');
   const out = critical(css, '<div class="a"><i class="b"></i></div><p class="c"></p><p class="d"></p>');
