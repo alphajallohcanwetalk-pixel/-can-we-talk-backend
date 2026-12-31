@@ -10,6 +10,7 @@ Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 - **Sent:** new Gmail app steps to Alpha's Hotmail address, at the owner's request. Sent again from Alvie's own Gmail with laptop steps added, copied to Alpha's webmail and B&A Developers. Steps kept in [EMAIL_ON_PHONES.md](EMAIL_ON_PHONES.md).
 - **Alpha's answer:** the phone says "Couldn't open connection to server". Tested again: ports 993 and 465 answer from most of about 35 test points abroad, full certificate chain, TLS 1.2 and 1.3. Nothing found wrong on the server; canwetalkvoice.com without mail. gives no connection, which fits the message.
 - **New mailboxes (owner's request):** naomi.moraa@, blair.macharia@, alvie.quill@, fetaru.faith@ (1 GB each). No password was set by the assistant; cPanel sent the four links to set one to the owner's Gmail, and he also got one ready to forward set up guide per person (laptop, Android, iPhone).
+- **books@ on the owner's phone:** same message as Alpha. The mailbox opens from cPanel, has no restriction, and the server answers from the owner's own network, so the cause is on the phone's server page or the phone's connection. Offered Thunderbird for Android, which needs no server typing.
 - **Stopped at:** waiting for a photo of Alpha's server screen and whether webmail opens on the same phone.
 
 ## 31 December 2026, afternoon (LIVE: team roles)

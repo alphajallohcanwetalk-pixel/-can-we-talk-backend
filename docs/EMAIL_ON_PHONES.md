@@ -47,6 +47,8 @@ The phone did not reach the mail server at all; the password was not checked yet
 2. Port and security do not match: 993 with SSL/TLS incoming, 465 with SSL/TLS outgoing. Not STARTTLS, not None.
 3. The network blocks mail, or the server has blocked that connection after wrong passwords. Open https://webmail.canwetalkvoice.com on the
    same phone and network: if that page does not open either, switch between Wi-Fi and mobile data, or ask Registry Australia (1300 070 000) to unblock the address.
+4. No server typing at all on Android: the free app Thunderbird (by Mozilla) reads the settings from autoconfig.canwetalkvoice.com by itself; only
+   the address and password are needed. The answer it gets is right for every mailbox (checked 31 December 2026; not yet tried on a phone).
 A message about security or a certificate means a server name other than mail. or smtp. was used.
 Works at once on any phone: open webmail.canwetalkvoice.com in the browser, sign in, then Add to Home screen.
 
