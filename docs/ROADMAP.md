@@ -10,6 +10,7 @@ Back to the [BRAIN](BRAIN.md) · [LOG](LOG.md)
 - [ ] Alpha confirms: the home page choice, the two places, and "Buying a book is an order for the book, not a donation to the Foundation."
 - [x] Stripe webhook also sends refunds and failed payments (31 December 2026).
 - [ ] Alpha gives the team their roles: each person makes a free account first. Steps in [TEAM_ROLES.md](TEAM_ROLES.md).
+- [ ] Alpha adds his webmail to the Gmail app with the steps sent to him on 31 December 2026 ([EMAIL_ON_PHONES.md](EMAIL_ON_PHONES.md)); ask him if it worked.
 - [ ] Supabase shows "Exceeding usage limits" until 28 January 2027 (see LOG). Watch for an email from them; if they restrict the project, one month of the Pro plan lifts it.
 - [ ] Long films: YouTube links instead of uploads keep the site light (the dashboard takes both).
 - [ ] cPanel (optional): `_dmarc` TXT, point foundation.canwetalkvoice.com to /foundation, transfer lock on the domain.

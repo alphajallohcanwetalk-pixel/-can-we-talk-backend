@@ -14,7 +14,7 @@ Written for: anyone who uses info@, books@ or alpha.jalloh@canwetalkvoice.com.
 Three things stop most phones:
 1. The username must be the whole address, for example info@canwetalkvoice.com, not only "info".
 2. The outgoing server needs the username and password too, even where the phone says "Optional".
-3. The server is **mail**.canwetalkvoice.com in both places. Not smtp.canwetalkvoice.com, not canwetalkvoice.com.
+3. The server is **mail**.canwetalkvoice.com in both places. If the phone fills in smtp.canwetalkvoice.com for outgoing or imap.canwetalkvoice.com for incoming, that works too (since 31 December 2026). canwetalkvoice.com alone never works: that is the website.
 
 ## iPhone
 1. Settings, Apps, Mail, Mail Accounts, Add Account. (Older iPhones: Settings, Mail, Accounts, Add Account, Other, Add Mail Account.)
@@ -23,6 +23,12 @@ Three things stop most phones:
 4. If it asks for servers: choose IMAP and fill in both boxes from the table above. Next, then Save.
 
 The iPhone's own short steps: https://support.apple.com/en-us/102619
+
+## iPhone (Gmail app)
+1. Tap your picture, Add another account, Other (IMAP).
+2. Type the whole email address, Next.
+3. Type the mailbox password and mail.canwetalkvoice.com as the IMAP server, Next.
+4. Type mail.canwetalkvoice.com again as the SMTP server, Next, then your name.
 
 ## Android (Gmail app)
 1. Tap your picture, Add another account, Other.
@@ -34,3 +40,7 @@ The iPhone's own short steps: https://support.apple.com/en-us/102619
   set a new one in cPanel, Email Accounts, Manage.
 - If webmail works and the phone does not, delete the account from the phone and add it again; phones keep old settings.
 - After several wrong passwords the server can block that internet connection for a while. Try mobile data instead of Wi-Fi.
+
+## Why smtp.canwetalkvoice.com exists in cPanel
+The mail server shows a certificate for a name only if cPanel knows that name as a domain. So smtp.canwetalkvoice.com is a cPanel
+subdomain with an empty folder and its own certificate, renewed by AutoSSL. Do not delete it: phones that guess `smtp.` would refuse to send.

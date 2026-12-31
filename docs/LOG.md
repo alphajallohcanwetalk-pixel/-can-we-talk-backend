@@ -3,6 +3,13 @@
 What was done, newest first. Every session adds one dated entry at the top: what changed, why, and where it stopped.
 Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 
+## 31 December 2026 (webmail on phones)
+- **Why:** Alpha could not finish the SMTP step in the Gmail app. The server itself was fine; the name many phones fill in for sending, smtp.canwetalkvoice.com, did not exist, and with any name except mail. the server showed the hosting company's certificate, which phones refuse.
+- **Changed (cPanel):** added smtp.canwetalkvoice.com as a subdomain, which gives it a DNS record and its own certificate (renewed by AutoSSL). Do not delete it. It covers alpha.jalloh@, books@ and info@.
+- **Checked:** mail. and smtp. answer on 465, 587 and 993 with a valid certificate; automatic setup answers correctly for the three mailboxes; website and foundation forwarding unchanged. Not checked: signing in with a real password, or on a real phone.
+- **Sent:** new Gmail app steps to Alpha's Hotmail address, at the owner's request. Steps kept in [EMAIL_ON_PHONES.md](EMAIL_ON_PHONES.md).
+- **Stopped at:** waiting to hear from Alpha that the phone accepted it.
+
 ## 31 December 2026, afternoon (LIVE: team roles)
 - **Team and roles** in the dashboard (it was "Team and backup"). The Director gives a person one or several roles, and creates, changes and deletes roles himself. Eight are ready: Events Manager, Social Media and Publications, Secretariat, Website and IT, Sales Manager, Books and Articles Editor, Finance, Readers and Community. Guide: [TEAM_ROLES.md](TEAM_ROLES.md).
 - **How it works:** a role is a name and a list of permissions (16 in all: articles, prices, orders, messages and so on). Roles of one person add up. The API checks the permission at every address; the dashboard shows only what it allows. Each team member sees "What you can do here" in plain words. Before this, orders, prices and settings were for the Director only.
