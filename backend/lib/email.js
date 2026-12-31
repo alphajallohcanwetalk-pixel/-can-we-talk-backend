@@ -213,19 +213,19 @@ export async function sendContactToAuthor(toEmail, msg) {
   });
 }
 
-// Alpha's reply from the dashboard, to the person who wrote.
-export async function sendContactReply(toEmail, name, reply, original, replyTo) {
+// A reply from the dashboard, to the person who wrote. author: written by Alpha himself.
+export async function sendContactReply(toEmail, name, reply, original, replyTo, author = true) {
   const html = wrapper(`
     <h2 style="margin:0 0 14px;">Hello ${firstName(name)}</h2>
     <p style="color:#444; line-height:1.6; white-space:pre-wrap;">${esc(reply)}</p>
-    <p style="color:#444; line-height:1.6;">Alpha Amadu Jalloh</p>
+    <p style="color:#444; line-height:1.6;">${author ? 'Alpha Amadu Jalloh' : 'The Misfit Voice Foundation'}</p>
     <div style="margin-top:22px; padding-top:14px; border-top:1px solid #eee; color:#888; font-size:13px; white-space:pre-wrap;">Your message:\n${esc(original)}</div>
   `);
   return send({
     from: FROM,
     to: toEmail,
     replyTo: replyTo || undefined,
-    subject: 'Reply from Alpha Amadu Jalloh, The Misfit Voice Foundation',
+    subject: author ? 'Reply from Alpha Amadu Jalloh, The Misfit Voice Foundation' : 'Reply from The Misfit Voice Foundation',
     html
   });
 }
@@ -238,4 +238,15 @@ export async function sendEventRegistration(toEmail, name, event, waitlist = fal
     <p>${waitlist ? 'The places for this event are taken, so you are on the waiting list. We will write to you if a place opens.' : 'We have received your registration. We will write to you with the venue and the final programme.'}</p>
     <p>${[event.starts_on, place].filter(Boolean).map(esc).join('<br>')}</p>`);
   return send({ from: FROM, to: toEmail, replyTo: MAILBOX.general, subject: waitlist ? `Waiting list: ${event.title}` : `Registration received: ${event.title}`, html });
+}
+
+// Someone was given roles in the team. may: [[name, what it means]] of everything the roles allow.
+export async function sendTeamAccess(toEmail, name, roles, may) {
+  const html = wrapper(`
+    <h2 style="margin:0 0 14px;">Welcome to the team, ${firstName(name)}</h2>
+    <p style="color:#444; line-height:1.6;">You now help run canwetalkvoice.com as <strong>${roles.map(esc).join('</strong> and <strong>')}</strong>. This is what you can do:</p>
+    <ul style="color:#444; line-height:1.6; padding-left:20px;">${may.map(([what, how]) => `<li style="margin-bottom:6px;"><strong>${esc(what)}.</strong> ${esc(how)}.</li>`).join('')}</ul>
+    <ol style="color:#444; line-height:1.7; padding-left:20px;"><li>Open <a href="${SITE}" style="color:#9B4F32;">canwetalkvoice.com</a> and sign in with this email address.</li><li>Your dashboard opens by itself. Later you find it in the menu under your name.</li><li>Please open Security there and turn on two factor sign in. It protects the site if someone learns your password.</li></ol>
+    <p style="color:#777; font-size:13px; line-height:1.6;">Not expecting this? Reply to this email and tell us.</p>`);
+  return send({ from: FROM, to: toEmail, replyTo: MAILBOX.general, subject: 'You are now part of The Misfit Voice Foundation team', html });
 }

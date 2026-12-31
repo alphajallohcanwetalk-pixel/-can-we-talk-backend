@@ -1,6 +1,6 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 import { stripDashes } from '../lib/validate.js';
 
 const router = express.Router();
@@ -75,7 +75,7 @@ router.get('/quote', async (req, res) => {
 });
 
 // PUT /api/shipping/:code: author edits a rate.
-router.put('/:code', requireAuth, requireAuthor, async (req, res) => {
+router.put('/:code', requireAuth, can('prices'), async (req, res) => {
   const code = String(req.params.code || '').trim().toUpperCase();
   if (!/^[A-Z]{2}$/.test(code)) return res.status(400).json({ error: 'country_code must be two letters' });
 

@@ -117,7 +117,9 @@ router.post('/:id/reply', requireAuth, can('messages'), async (req, res) => {
   if (reply.length < 2) return res.status(400).json({ error: 'Write a reply first.' });
   const { data: m, error } = await supabaseAdmin.from('contact_messages').select(COLS).eq('id', req.params.id).single();
   if (error || !m) return res.status(404).json({ error: 'Message not found' });
-  const r = await sendContactReply(m.email, m.name, reply, m.message, process.env.ADMIN_EMAIL).catch((err) => ({ error: err }));
+  // Only Alpha's own answers carry his name and his address; the team answers as the Foundation.
+  const author = req.permissions.includes('director');
+  const r = await sendContactReply(m.email, m.name, reply, m.message, author ? process.env.ADMIN_EMAIL : MAILBOX.general, author).catch((err) => ({ error: err }));
   if (r?.error) return res.status(502).json({ error: 'The reply email could not be sent. Try again, or reply from your email app.' });
   const now = new Date().toISOString();
   const { data } = await supabaseAdmin

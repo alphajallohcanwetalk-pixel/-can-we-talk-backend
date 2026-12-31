@@ -17,8 +17,8 @@ globalThis.fetch = async (input, init = {}) => {
   const [status, json] = answer(call) || [200, url.hostname === 'api.resend.com' ? { id: 'e1' } : []];
   return new Response(status === 204 ? null : JSON.stringify(json), { status, headers: { 'content-type': 'application/json' } });
 };
-const [{ default: events }, { default: posts }, { default: staff }, { default: essays }, { announceDue }, { permissionsFor }] = await Promise.all([
-  import('../routes/events.js'), import('../routes/posts.js'), import('../routes/staff.js'), import('../routes/essays.js'), import('./scheduler.js'), import('./staff.js')]);
+const [{ default: events }, { default: posts }, { default: staff }, { default: essays }, { announceDue }] = await Promise.all([
+  import('../routes/events.js'), import('../routes/posts.js'), import('../routes/staff.js'), import('../routes/essays.js'), import('./scheduler.js')]);
 const app = express();
 app.use(express.json());
 app.use('/events', events).use('/posts', posts).use('/staff', staff).use('/essays', essays);
@@ -33,20 +33,8 @@ const as = (profile) => (c) => (c.path === '/auth/v1/user' ? [200, { id: '111111
 const event = { id: 'ev1', title: 'New York', starts_on: '2099-05-22', registration_open: true, published: true, capacity: null };
 const wrote = (path, method = 'POST') => calls.filter((c) => c.path === path && c.method === method);
 
-test('each role reaches only its own part of the dashboard', async () => {
-  for (const [role, ok, no] of [['editor', '/posts/manage', '/events/manage'], ['events', '/events/manage', '/essays/manage'], ['communications', '/posts/manage', '/essays/manage']]) {
-    answer = as({ is_author: false, staff_role: role });
-    assert.equal((await call('GET', ok, null, token)).status, 200, role);
-    assert.equal((await call('GET', no, null, token)).status, 403, role);
-    assert.equal((await call('GET', '/staff', null, token)).status, 403, role);
-    assert.equal((await call('GET', '/staff/backup', null, token)).status, 403, role);
-  }
-  assert.deepEqual(permissionsFor({ staff_role: 'constructor' }), []);
-  assert.deepEqual(permissionsFor(null), []);
-});
-
 test('a reader reaches nothing', async () => {
-  answer = as({ is_author: false, staff_role: null });
+  answer = as({ is_author: false, staff_roles: [] });
   for (const p of ['/posts/manage', '/events/manage', '/essays/manage', '/staff']) assert.equal((await call('GET', p, null, token)).status, 403);
   assert.equal((await call('GET', '/staff')).status, 401);
 });

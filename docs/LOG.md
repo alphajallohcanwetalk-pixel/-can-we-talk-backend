@@ -3,6 +3,18 @@
 What was done, newest first. Every session adds one dated entry at the top: what changed, why, and where it stopped.
 Back to the [BRAIN](BRAIN.md) · [ROADMAP](ROADMAP.md)
 
+## 31 December 2026, afternoon (LIVE: team roles)
+- **Team and roles** in the dashboard (it was "Team and backup"). The Director gives a person one or several roles, and creates, changes and deletes roles himself. Eight are ready: Events Manager, Social Media and Publications, Secretariat, Website and IT, Sales Manager, Books and Articles Editor, Finance, Readers and Community. Guide: [TEAM_ROLES.md](TEAM_ROLES.md).
+- **How it works:** a role is a name and a list of permissions (16 in all: articles, prices, orders, messages and so on). Roles of one person add up. The API checks the permission at every address; the dashboard shows only what it allows. Each team member sees "What you can do here" in plain words. Before this, orders, prices and settings were for the Director only.
+- **Database:** migration 022 applied in the Supabase SQL editor and checked: 8 roles, visitors cannot read or write them, browsers cannot write to profiles. Nobody held an old role, so nobody lost access.
+- **Developer** page is now Website health and also holds the content backup; sign in settings there stay with the Director and the developer.
+- **Stripe:** the webhook now also sends `charge.refunded`, `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` and `invoice.payment_failed`, so refunds and failed payments reach the orders. A second endpoint ("thin", pointing at the website itself) does nothing and can be deleted.
+- **Supabase "28 January":** the free plan does not end. That is the day the monthly allowance starts again. Only the downloads are over (5.6 of 5 GB), all from our own testing on 30 December; nothing since.
+- **Google Search Console:** the site is added under the project's Google account; proof file `frontend/google98d562deea58fa3f.html` must stay online.
+- **Checked:** 76 API tests (every address with every permission) and the script tests; the dashboard in a browser as each role, two merged roles, developer, Director and reader at 1280, 390 and 320.
+- **Way back:** tag `before-team-roles-2026-12-31`. The database change only adds and can stay.
+- **Stopped at:** finished. Alpha gives the first roles.
+
 ## 31 December 2026 (LIVE: choose the Book Store or the Foundation, an address for every page, language welcome)
 - **Home:** under the banner a visitor chooses The Book Store or The Foundation. Each front page (/books and /foundation) shows all its options as the visitor scrolls, with a bar of options that stays in reach and marks where you are, going down and coming back up.
 - **First visit:** the site asks for the language first, in the visitor's own language. All 28 are published. Words we are not sure of stay in English. Unfinished languages (Fula, Mende, Temne, and the drafts) show a friendly note: send us better words, or skip and read on. Suggestions go to `POST /api/contact/words`; a person checks them before anything changes on the site.

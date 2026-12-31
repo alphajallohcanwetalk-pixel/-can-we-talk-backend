@@ -1,6 +1,6 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -29,7 +29,7 @@ function emptyOverview() {
 }
 
 // GET /api/analytics/overview: every figure the Author Dashboard shows.
-router.get('/overview', requireAuth, requireAuthor, async (req, res) => {
+router.get('/overview', requireAuth, can('figures'), async (req, res) => {
   try {
     const [booksRes, formatsRes, ordersRes, itemsRes, commentsRes, essaysRes,
            chaptersRes, chapterBuysRes, profilesRes, subsRes] = await Promise.all([
@@ -219,6 +219,9 @@ router.get('/overview', requireAuth, requireAuthor, async (req, res) => {
         format_name: f.format_name,
         stock_count: f.stock_count
       }));
+
+    // Who bought is for people who handle the orders.
+    if (!req.permissions.includes('orders')) { out.customers.top = []; out.orders.recent = []; }
 
     out.generated_at = new Date().toISOString();
     res.json(out);

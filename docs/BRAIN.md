@@ -30,6 +30,7 @@ The home page asks which place: The Book Store (/books) or The Foundation (/foun
 | [OPERATIONS.md](../OPERATIONS.md) | Running it |
 | [README.md](../README.md) | Overview |
 | [README.md](README.md) | Docs index |
+| [TEAM_ROLES.md](TEAM_ROLES.md) | Team roles: who may change what, how to give and create roles |
 | [EMAIL_ON_PHONES.md](EMAIL_ON_PHONES.md) | Settings and steps for the mailboxes on a phone |
 | [DNS_MOVE.md](DNS_MOVE.md) | Keep the domain online without the Serv hosting plan (DNS to Cloudflare) |
 

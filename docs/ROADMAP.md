@@ -8,14 +8,15 @@ Back to the [BRAIN](BRAIN.md) · [LOG](LOG.md)
 - [ ] Alpha signs in to the dashboard, publishes one draft, and registers once for the New York event to see that the email arrives.
 - [ ] Alpha checks the details: email shown first on Contact, the New York programme, the text about him on About Us.
 - [ ] Alpha confirms: the home page choice, the two places, and "Buying a book is an order for the book, not a donation to the Foundation."
-- [ ] Stripe webhook: also send `charge.refunded` and `checkout.session.async_payment_failed`, or refunds never reach the orders.
+- [x] Stripe webhook also sends refunds and failed payments (31 December 2026).
+- [ ] Alpha gives the team their roles: each person makes a free account first. Steps in [TEAM_ROLES.md](TEAM_ROLES.md).
 - [ ] Supabase shows "Exceeding usage limits" until 28 January 2027 (see LOG). Watch for an email from them; if they restrict the project, one month of the Pro plan lifts it.
 - [ ] Long films: YouTube links instead of uploads keep the site light (the dashboard takes both).
 - [ ] cPanel (optional): `_dmarc` TXT, point foundation.canwetalkvoice.com to /foundation, transfer lock on the domain.
 - [ ] Fix titles in the gallery ("PlO lumumba speech", "Sierra leone right advocate", items called only "Article" or "Video").
 - [ ] Later: buying without an account; mobile money needs another provider than Stripe.
 - [x] Book Store or Foundation choice, options while scrolling, language welcome, an address for every page, small faults closed (31 December 2026, see LOG).
-- [ ] Google Search Console: send in https://canwetalkvoice.com/sitemap.xml again, so Google finds the new addresses sooner.
+- [ ] Google Search Console: look in a week or two whether Google has read the sitemap and which pages it lists.
 - [ ] Read the words visitors send in for their language, have a speaker confirm them, then add them to frontend/i18n/<code>.json.
 - [ ] Fula, Mende and Temne: a native speaker translates about 500 phrases still in English (`node scripts/i18n-coverage.mjs` lists the gaps).
 - [ ] Android app: new icon and name in a later release.

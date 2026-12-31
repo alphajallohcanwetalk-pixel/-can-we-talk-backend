@@ -160,7 +160,7 @@ router.get('/mine', requireAuth, async (req, res) => {
 });
 
 // GET /api/orders/manage: every paid order with the address and the books, for whoever packs them.
-router.get('/manage', requireAuth, can('director'), async (req, res) => {
+router.get('/manage', requireAuth, can('orders'), async (req, res) => {
   const { data, error } = await supabaseAdmin
     .from('orders')
     .select('id,status,total_cents,created_at,customer_name,customer_phone,shipping_address,profiles(email),order_items(format_name,qty,signed,unit_price_cents,books(title))')
@@ -172,7 +172,7 @@ router.get('/manage', requireAuth, can('director'), async (req, res) => {
 });
 
 // PATCH /api/orders/:id/sent { tracking }: the parcel has left; the buyer is told by email.
-router.patch('/:id/sent', requireAuth, can('director'), async (req, res) => {
+router.patch('/:id/sent', requireAuth, can('orders'), async (req, res) => {
   const tracking = typeof req.body?.tracking === 'string' ? stripDashes(req.body.tracking.trim()).slice(0, 300) : '';
   const { data: order, error } = await supabaseAdmin.from('orders').update({ status: 'shipped' })
     .eq('id', req.params.id).eq('status', 'paid').select('id,status,profiles(email,language)').maybeSingle();

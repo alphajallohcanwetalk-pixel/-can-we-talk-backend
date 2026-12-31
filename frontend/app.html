@@ -584,6 +584,25 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
   .acct-menu button{display:flex; align-items:center; gap:10px; width:100%; min-height:42px; padding:9px 12px; border:0; border-radius:8px; background:none; font:inherit; font-size:0.9rem; color:var(--ink); text-align:left; cursor:pointer;}
   .acct-menu button:hover, .acct-menu button:focus-visible{background:var(--paper-dim); outline:none;}
   .acct-menu .am-out{margin-top:4px; border-top:1px solid var(--line); border-radius:0 0 8px 8px; color:#b3261e;}
+  /* Dashboard: what the account may not use is not shown (the API refuses it anyway). */
+  [data-need].no-access{display:none !important;}
+  .need-group{display:flex; flex-direction:column; gap:inherit;}
+  .dash-may{margin:0 0 18px; border:1px solid var(--line); border-radius:8px; padding:12px 16px; background:var(--paper-dim); font-size:.92rem;}
+  .dash-may summary{cursor:pointer; font-weight:600;}
+  .dash-may ul{margin:12px 0 4px; padding-left:18px; display:grid; gap:6px;}
+  .dash-role{display:inline-flex; flex-wrap:wrap; gap:6px;}
+  .tick-list{border:0; padding:0; margin:0; min-width:0;}
+  .tick-list legend{font-weight:600; font-size:.92rem; margin-bottom:10px;}
+  .tick-list > div{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr)); gap:10px;}
+  .tick{display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); cursor:pointer;}
+  .tick:has(input:checked){border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink);}
+  .tick:focus-within{outline:2px solid var(--gold); outline-offset:2px;}
+  .tick input{width:20px; height:20px; margin:1px 0 0; flex:none; accent-color:#142923;}
+  .tick strong{display:block; font-size:.95rem;}
+  .tick small{display:block; margin-top:3px; color:var(--ink-soft); line-height:1.45;}
+  .tm-sum{font-size:.9rem; color:var(--ink-soft); line-height:1.55;}
+  .pills{display:flex; flex-wrap:wrap; gap:6px;}
+  .adm-row .row-btns{display:flex; flex-wrap:wrap; gap:8px;}
   body:not(.is-staff) .acct-menu .staff-only{display:none;}
   body.is-staff .acct-menu .staff-only{display:flex;}
   .nav-user{border-radius:999px; padding:4px 10px 4px 4px; transition:background .2s;}
@@ -4186,7 +4205,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
             <div class="dh-avatar" id="dashAvatar"></div>
             <div>
               <h2 id="dashName">Welcome back</h2>
-              <div class="dh-meta"><span class="dh-badge" id="dashRole">Author</span><span id="dashEmail"></span></div>
+              <div class="dh-meta"><span id="dashRole" data-no-i18n></span><span id="dashEmail"></span></div>
             </div>
           </div>
           <div class="dh-actions">
@@ -4195,6 +4214,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
         </div>
 
         <div class="dash-stats" id="dashStats"></div>
+        <details class="dash-may" id="dashMay" hidden><summary>What you can do here</summary><ul id="dashMayList" data-no-i18n></ul></details>
 
         <div class="dash-body">
           <nav class="dash-nav" aria-label="Dashboard sections">
@@ -4212,11 +4232,11 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
             <div class="dash-group">People</div>
             <div class="modal-tab" data-admin-tab="newsletter">Newsletter</div>
             <div class="modal-tab" data-admin-tab="moderation" id="moderationTab">Reader comments</div>
-            <div class="modal-tab" data-admin-tab="team">Team and backup</div>
+            <div class="modal-tab" data-admin-tab="team">Team and roles</div>
             <div class="dash-group">Settings</div>
             <div class="modal-tab" data-admin-tab="settings">Site and postage</div>
             <div class="modal-tab" data-admin-tab="security" id="securityTab">Security</div>
-            <div class="modal-tab" data-admin-tab="developer" id="devTab" style="display:none;">Developer</div>
+            <div class="modal-tab" data-admin-tab="developer" id="devTab" style="display:none;">Website health</div>
           </div>
           </nav>
 
@@ -4247,19 +4267,20 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
             </div>
   
             <div class="quick" id="dashQuick">
-              <button type="button" data-go-tab="essays">Write an article</button>
-              <button type="button" data-go-tab="events">Add an event</button>
-              <button type="button" data-go-tab="posts">Publish a press release</button>
-              <button type="button" data-go-tab="messages">Answer messages</button>
+              <button type="button" data-need="essays" data-go-tab="essays">Write an article</button>
+              <button type="button" data-need="events" data-go-tab="events">Add an event</button>
+              <button type="button" data-need="posts" data-go-tab="posts">Publish a press release</button>
+              <button type="button" data-need="messages" data-go-tab="messages">Answer messages</button>
             </div>
-            <div class="an-cols">
+            <div class="an-cols" data-need="visits">
               <div class="an-card"><h4>Visits in the last 30 days</h4><div id="anVisits"><p class="an-empty">Loading…</p></div></div>
               <div class="an-card"><h4>Most visited pages</h4><div id="anPages" class="an-list"></div></div>
             </div>
-            <div class="an-card">
+            <div class="an-card" data-need="orders">
               <h4>Orders</h4>
               <div id="anOrders" class="adm-list"><p class="an-empty">Loading…</p></div>
             </div>
+            <div class="need-group" data-need="figures">
             <div class="stat-grid" id="anStatGrid"></div>
   
             <div class="an-cols">
@@ -4300,7 +4321,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
                 <h4>Audiobook chapters</h4>
                 <div id="anAudio" class="an-list"></div>
               </div>
-              <div class="an-card">
+              <div class="an-card" data-need="orders">
                 <h4>Top customers</h4>
                 <div id="anCustomers" class="an-list"></div>
               </div>
@@ -4309,6 +4330,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
             <div class="an-card" id="anHealthCard">
               <h4>Needs your attention</h4>
               <div id="anHealth" class="an-list"></div>
+            </div>
             </div>
           </div>
   
@@ -4365,18 +4387,30 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
             </div>
             <div class="adm-list" id="nlList"></div>
           </div>
-          <!-- TEAM -->
+          <!-- TEAM AND ROLES -->
           <div class="modal-panel" id="admin-panel-team" style="flex-direction:column; gap:26px;">
-            <div class="adm-head"><div><h3>Team and access</h3><p>The Founder and Director has full access. Everyone else sees only the parts their role needs. They must first create a free account on the site.</p></div></div>
-            <p class="dash-note" id="tmNote" hidden></p>
-            <form class="adm-form" id="tmForm" novalidate>
-              <div class="field"><label for="tmEmail">Their email address</label><input type="email" id="tmEmail"></div>
-              <div class="field"><label for="tmRole">Role</label><select id="tmRole"><option value="editor">Editor: articles, programmes, books, audio, gallery, comments</option><option value="events">Events: events, registrations, gallery</option><option value="communications">Communications: messages, newsletter, programmes and press</option></select></div>
-              <div class="full"><button class="btn btn-dark">Give access</button></div>
+            <div class="adm-head"><div><h3>Team and roles</h3><p>Each person sees only the parts of the dashboard their roles allow. One person can hold several roles; what they allow adds up. Only the Founder and Director sees this page.</p></div><button type="button" class="btn btn-sm btn-dark" id="tmNew">Add a person</button></div>
+            <p class="dash-note" id="tmNote" role="status" hidden></p>
+            <form class="adm-form" id="tmForm" hidden novalidate>
+              <h3 class="full" id="tmFormHead">Add a person</h3>
+              <div class="field full"><label for="tmEmail">Their email address</label><input type="email" id="tmEmail" autocomplete="off"><small class="field-hint">They must first create a free account on the site with this address.</small></div>
+              <fieldset class="full tick-list"><legend>Their roles</legend><div id="tmRoles"></div></fieldset>
+              <div class="full tm-sum" id="tmSum" aria-live="polite"></div>
+              <div class="checks full"><label><input type="checkbox" id="tmTell" checked> Email them what they can do and how to start</label></div>
+              <div class="full" style="display:flex; gap:10px;"><button class="btn btn-dark" id="tmSave">Save</button><button type="button" class="btn btn-outline-dark" id="tmCancel">Cancel</button></div>
             </form>
             <div class="adm-list" id="tmList"></div>
+            <div class="adm-head"><div><h3 style="font-size:1.3rem;">Roles</h3><p>Change what a role allows, or make your own. A change counts at once for everyone who holds the role.</p></div><button type="button" class="btn btn-sm btn-dark" id="rlNew">Create a role</button></div>
+            <p class="dash-note" id="rlNote" role="status" hidden></p>
+            <form class="adm-form" id="rlForm" hidden novalidate>
+              <h3 class="full" id="rlFormHead">Create a role</h3>
+              <div class="field"><label for="rlName">Name</label><input id="rlName" maxlength="60" placeholder="e.g. Volunteer Coordinator"></div>
+              <div class="field"><label for="rlDesc">What the person does (optional)</label><input id="rlDesc" maxlength="300"></div>
+              <fieldset class="full tick-list"><legend>What this role may do</legend><div id="rlPerms"></div></fieldset>
+              <div class="full" style="display:flex; gap:10px;"><button class="btn btn-dark" id="rlSave">Save role</button><button type="button" class="btn btn-outline-dark" id="rlCancel">Cancel</button></div>
+            </form>
+            <div class="adm-list" id="rlList"></div>
             <div><h3 style="font-size:1.3rem;">Recent activity</h3><div class="adm-list" id="tmActivity" style="margin-top:10px;"></div></div>
-            <div class="adm-head"><div><h3 style="font-size:1.3rem;">Content backup</h3><p>One file with every article, book, event, gallery item and setting. It leaves out accounts, orders and other people's details. Pictures and audio stay in storage.</p></div><button type="button" class="btn btn-sm btn-outline-dark" id="tmBackup">Download a backup</button></div>
           </div>
           <!-- BOOKS ADMIN -->
           <div class="modal-panel" id="admin-panel-books" style="flex-direction:column; gap:30px; margin-top:30px;">
@@ -4389,13 +4423,14 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
               </table>
             </div>
   
-            <div style="border:1px solid var(--line); border-radius:6px; padding:24px; background:var(--paper-dim); max-width:560px;">
+            <p class="dash-note" data-need="books" data-lack="prices">You can add and edit books. Prices are set by someone with the permission Prices and postage.</p>
+            <div data-need="books" style="border:1px solid var(--line); border-radius:6px; padding:24px; background:var(--paper-dim); max-width:560px;">
               <h3 style="font-size:1.05rem; margin-bottom:16px;" id="bookFormHeading">+ Add New Book</h3>
               <div style="display:flex; flex-direction:column; gap:12px;">
                 <div class="field"><label>Title</label><input type="text" id="newBookTitle" placeholder="Book title"></div>
                 <div class="field"><label>Subtitle</label><input type="text" id="newBookSubtitle" placeholder="Subtitle"></div>
-                <div class="field new-book-only"><label>Price (USD), paperback</label><input type="number" id="newBookPrice" placeholder="19.99" step="0.01"></div>
-                <div class="field new-book-only">
+                <div class="field new-book-only" data-need="prices"><label>Price (USD), paperback</label><input type="number" id="newBookPrice" placeholder="19.99" step="0.01"></div>
+                <div class="field new-book-only" data-need="prices">
                   <label>Also sell as</label>
                   <div class="format-setup">
                     <label class="fs-row"><input type="checkbox" id="newBookHardcover"> Hardcover
@@ -4441,7 +4476,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
   
             <!-- FORMATS & PRICING (only shown while editing an existing book) -->
             <div id="bookFormatsPanel" style="display:none; border:1px solid var(--line); border-radius:6px; padding:24px; background:var(--paper-dim); max-width:560px;">
-              <h3 style="font-size:1.05rem; margin-bottom:16px;">Formats &amp; Pricing</h3>
+              <h3 style="font-size:1.05rem; margin-bottom:16px;" tabindex="-1" id="formatsHeading">Formats &amp; Pricing</h3>
               <div id="bookFormatsList" style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;"></div>
               <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap;">
                 <div class="field" style="flex:1; min-width:140px;"><label>Format</label>
@@ -4571,7 +4606,8 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
 
           <!-- SITE SETTINGS -->
           <div class="modal-panel" id="admin-panel-settings" style="flex-direction:column; gap:20px; margin-top:30px; max-width:520px;">
-            <div class="push-stats"><strong>App notifications</strong><span id="pushStats">Checking…</span></div>
+            <div class="push-stats" data-need="site"><strong>App notifications</strong><span id="pushStats">Checking…</span></div>
+            <div class="need-group" data-need="site">
             <div class="section-head" style="margin-bottom:0;">
               <span class="eyebrow">About Page</span>
               <h3 style="font-size:1.05rem; margin-top:8px;">Author bio &amp; photo</h3>
@@ -4592,7 +4628,8 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
             <div class="modal-error" id="settingsPhotoError">Something went wrong.</div>
             <div class="modal-ok" id="settingsPhotoOk">Photo saved. It now appears across the site.</div>
             <button class="btn btn-dark" id="savePhotoBtn" style="align-self:flex-start;">Save photo</button>
-  
+            </div>
+            <div class="need-group" data-need="social">
             <div class="section-head" style="margin-bottom:0; margin-top:10px;">
               <span class="eyebrow">Social Links</span>
               <h3 style="font-size:1.05rem; margin-top:8px;">Shown in the site footer</h3>
@@ -4606,7 +4643,8 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
             <div class="modal-error" id="settingsSocialError">Something went wrong.</div>
             <div class="modal-ok" id="settingsSocialOk">Social links saved.</div>
             <button class="btn btn-dark" id="saveSettingsBtn" style="align-self:flex-start;">Save social links</button>
-  
+            </div>
+            <div class="need-group" data-need="prices">
             <div class="section-head" style="margin-bottom:0; margin-top:30px;">
               <span class="eyebrow">Postage</span>
               <h3 style="font-size:1.05rem; margin-top:8px;">Shipping rates by destination</h3>
@@ -4616,6 +4654,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
               </p>
             </div>
             <div id="shippingRates" class="an-list"></div>
+            </div>
           </div>
   
           <!-- COMMENT MODERATION -->
@@ -4681,7 +4720,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
           <div class="modal-panel" id="admin-panel-developer" style="flex-direction:column; gap:22px; margin-top:30px;">
             <div class="an-head">
               <div>
-                <h3 style="font-family:'Alegreya',serif; font-size:1.3rem;">Developer diagnostics</h3>
+                <h3 style="font-family:'Alegreya',serif; font-size:1.3rem;">Website health</h3>
                 <p style="color:var(--ink-soft); font-size:0.85rem;" id="devStatusLine">Loading system state…</p>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -4690,12 +4729,14 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
               </div>
             </div>
   
+            <div class="adm-head"><div><h3 style="font-size:1.3rem;">Content backup</h3><p>One file with every article, book, event, gallery item and setting. It leaves out accounts, orders and other people's details. Pictures and audio stay in storage.</p></div><button type="button" class="btn btn-sm btn-outline-dark" id="tmBackup">Download a backup</button></div>
+            <p class="dash-note" id="bkNote" role="status" hidden></p>
             <div class="an-card">
               <h4>System checks</h4>
               <div id="devChecks" class="an-list"></div>
             </div>
 
-            <div class="an-card as-card">
+            <div class="an-card as-card" data-need="owner">
               <h4>Sign in and email settings</h4>
               <p class="as-intro">Email confirmation, new accounts, passwords, the email sender and wording, and Google sign in, without opening Supabase.</p>
               <div id="authSettingsBox"></div>
@@ -6209,7 +6250,7 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
     if(!currentSession) return;
     try {
       const me = await (await fetch(`${API_URL}/api/auth/me`, { headers: authHeaders() })).json();
-      if(!me.is_author && !me.is_developer && !me.staff_role) return;
+      if(!onTeam(me)) return;
       // A short pause so the welcome animation is seen rather than cut off.
       setTimeout(() => {
         showView('admin');
@@ -6218,12 +6259,15 @@ html[dir="rtl"] :is([data-no-i18n], .comment-body, .bp-text p, .ea-text p){unico
     } catch(e){}
   }
 
+  // The Director, the developer, and anyone whose roles allow something.
+  function onTeam(me){ return Boolean(me.is_author || me.is_developer || me.permissions?.length); }
+
   // Author and developer accounts see guidance that readers should not.
   async function refreshStaffFlag(){
     if(!currentSession){ document.body.classList.remove('is-staff'); return; }
     try {
       const me = await fetch(`${API_URL}/api/auth/me`, { headers: authHeaders() }).then(r => r.json());
-      document.body.classList.toggle('is-staff', Boolean(me.is_author || me.is_developer || me.staff_role));
+      document.body.classList.toggle('is-staff', onTeam(me));
       if(window.I18N && me.language && me.language !== I18N.lang) I18N.set(me.language, { save: false });
     } catch(e){ document.body.classList.remove('is-staff'); }
   }
@@ -7511,32 +7555,20 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       if(!res.ok) throw new Error(await whyNot(res));
       const profile = await res.json();
       document.getElementById('adminError').style.display = 'none';
-      // A developer who is not the author still gets in, but only sees the
-      // Developer tab. The author tabs stay hidden for them.
-      if((profile.is_author || profile.is_developer || profile.staff_role)){
+      if(onTeam(profile)){
         isAuthorUser = Boolean(profile.is_author);
         isDeveloperUser = Boolean(profile.is_developer);
         staffPermissions = profile.permissions || [];
         document.getElementById('admin-lock').style.display = 'none';
         document.getElementById('admin-dashboard').style.display = 'block';
-        applyDashboardRole();
+        const first = applyDashboardRole();
         paintDashboardHeader(profile);
-        if(isAuthorUser){
-          loadBooksAdmin();
-          renderAdminAudioTable();
-          checkNarrationConfig();
-          loadAnalytics();   // Analytics is the tab the dashboard opens on.
-          loadEssaysAdmin();
-          refreshMessageBadge();
-          clearInterval(window.__msgPoll);
-          window.__msgPoll = setInterval(refreshMessageBadge, 120000);
-        } else {
-          if(mayDo('books')) loadBooksAdmin();
-          if(mayDo('audio')) renderAdminAudioTable();
-          if(mayDo('essays')) loadEssaysAdmin();
-          if(mayDo('messages')){ refreshMessageBadge(); clearInterval(window.__msgPoll); window.__msgPoll = setInterval(refreshMessageBadge, 120000); }
-          document.querySelector('[data-admin-tab].active')?.click();
-        }
+        if(mayDo('books', 'prices')) loadBooksAdmin();
+        if(mayDo('audio')) renderAdminAudioTable();
+        if(mayDo('essays')){ loadEssaysAdmin(); checkNarrationConfig(); }
+        clearInterval(window.__msgPoll);
+        if(mayDo('messages')){ refreshMessageBadge(); window.__msgPoll = setInterval(refreshMessageBadge, 120000); }
+        openAdminTab(first);
       } else {
         throw new Error('This account is not part of the team. Ask the Founder and Director to give you access.');
       }
@@ -7571,10 +7603,10 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
         if(panel) panel.style.display = name === active ? 'flex' : 'none';
       });
       if(active === 'analytics') loadAnalytics();
-      if(active === 'developer'){ loadDeveloperPanel(); loadAuthSettings(); }
+      if(active === 'developer'){ loadDeveloperPanel(); if(mayDo('owner')) loadAuthSettings(); }
       if(active === 'security') refreshMfaStatus();
       if(active === 'moderation') loadModeration();
-      if(active === 'settings'){ loadShippingRates(); loadPushStats(); }
+      if(active === 'settings'){ if(mayDo('prices')) loadShippingRates(); if(mayDo('site')) loadPushStats(); }
       if(active === 'gallery'){ loadGallery(); fillRelatedOptions(document.getElementById('gxRelated')); }
       if(active === 'messages') loadMessages();
       if(active === 'events') loadEventsAdmin();
@@ -7586,30 +7618,40 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
 
   const ADMIN_TABS = ['analytics', 'messages', 'events', 'posts', 'newsletter', 'team', 'books', 'essays', 'audio', 'gallery', 'settings', 'moderation', 'security', 'developer'];
   let isAuthorUser = false, isDeveloperUser = false, staffPermissions = [];
-  const mayDo = (p) => isAuthorUser || staffPermissions.includes(p);
+  // True when the account has one of these permissions. 'owner': the Director and the developer.
+  const mayDo = (...any) => isAuthorUser || any.some(p => p === 'owner' ? isDeveloperUser : staffPermissions.includes(p));
 
-  // Shows only the tabs this account is entitled to, and opens the first one.
+  // What each tab needs, any one of these (backend/lib/staff.js decides; this only hides what would be refused).
+  const TAB_NEEDS = { analytics: ['figures', 'visits', 'orders'], messages: ['messages'], essays: ['essays'], posts: ['posts'], events: ['events'], books: ['books', 'prices'], audio: ['audio'], gallery: ['gallery'], newsletter: ['newsletter'], moderation: ['comments'], team: ['director'], settings: ['site', 'social', 'prices'], developer: ['technical'] };
+
+  // The same words as PERMISSIONS in backend/lib/staff.js (a test compares the two).
+  const MAY = {
+    essays: ["Articles", "Write, schedule, publish and remove articles in The Misfit Voice"],
+    posts: ["Programmes and press", "Campaigns, reports, statements, press releases, podcasts and partnerships"],
+    events: ["Events", "Add and change events, and handle the registrations"],
+    gallery: ["Gallery", "Photos, videos and newspaper pages"],
+    books: ["Books", "Titles, descriptions, covers, book text and press coverage. Not prices"],
+    prices: ["Prices and postage", "Formats, prices, stock and postage rates"],
+    audio: ["Audiobooks", "Narrated chapters and their price"],
+    orders: ["Orders", "See orders with names and addresses, and mark them as sent"],
+    figures: ["Sales figures", "Revenue, best sellers and members, without customer addresses"],
+    messages: ["Messages", "Read and answer messages from the Contact page"],
+    newsletter: ["Newsletter", "See the list and send articles to it"],
+    comments: ["Reader comments", "Hide, show and remove comments"],
+    social: ["Social media links", "The social media links in the footer"],
+    site: ["About page", "The text and photo about the author"],
+    visits: ["Visits", "How many people visit, and which pages"],
+    technical: ["Website health", "System checks, the error log and content backups"],
+  };
+
+  // Shows only the tabs and blocks this account may use, and answers which tab to open first.
   function applyDashboardRole(){
-    const devTab = document.getElementById('devTab');
-    if(devTab) devTab.style.display = isDeveloperUser ? '' : 'none';
-
-    // What each tab needs (backend/lib/staff.js decides; this only hides what would be refused). 'security' is for everyone.
-    const needs = { analytics: 'director', settings: 'director', team: 'director', messages: 'messages', books: 'books', essays: 'essays', audio: 'audio', gallery: 'gallery', moderation: 'comments', events: 'events', posts: 'posts', newsletter: 'newsletter' };
-    document.querySelectorAll('[data-admin-tab]').forEach(tab => {
-      const name = tab.dataset.adminTab;
-      if(needs[name]) tab.style.display = mayDo(needs[name]) ? '' : 'none';
-    });
-
-    const first = isAuthorUser ? 'analytics' : ['essays', 'events', 'messages'].find(t => mayDo(needs[t])) || (isDeveloperUser ? 'developer' : 'security');
+    const open = (name) => !TAB_NEEDS[name] || mayDo(...TAB_NEEDS[name]);   // 'security' is for everyone
+    document.querySelectorAll('[data-admin-tab]').forEach(tab => { tab.style.display = open(tab.dataset.adminTab) ? '' : 'none'; });
+    document.querySelectorAll('#admin-dashboard [data-need]').forEach(b => b.classList.toggle('no-access', !mayDo(...b.dataset.need.split(' ')) || Boolean(b.dataset.lack && mayDo(b.dataset.lack))));
     document.querySelectorAll('.dash-group').forEach(g => { let t = g.nextElementSibling, any = false; while(t && !t.classList.contains('dash-group')){ any = any || t.style.display !== 'none'; t = t.nextElementSibling; } g.style.display = any ? '' : 'none'; });
-    document.querySelectorAll('[data-admin-tab]').forEach(t => t.classList.toggle('active', t.dataset.adminTab === first));
-    ADMIN_TABS.forEach(name => {
-      const panel = document.getElementById('admin-panel-' + name);
-      if(panel) panel.style.display = name === first ? 'flex' : 'none';
-    });
-
-    const heading = document.querySelector('#admin-dashboard .section-head h2');
-    if(heading && !isAuthorUser) heading.textContent = 'Developer access';
+    const mine = [...document.querySelectorAll('[data-admin-tab]')].map(t => t.dataset.adminTab).filter(open);
+    return mine.find(name => name !== 'security') || 'security';
   }
 
 
@@ -8303,8 +8345,8 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     try {
       const me = await fetch(`${API_URL}/api/auth/me`, { headers: authHeaders() }).then(r => r.json());
       const link = document.getElementById('acctMfaLink');
-      if(link) link.style.display = (me.is_author || me.is_developer || me.staff_role) ? '' : 'none';
-      document.body.classList.toggle('is-staff', Boolean(me.is_author || me.is_developer || me.staff_role));
+      if(link) link.style.display = onTeam(me) ? '' : 'none';
+      document.body.classList.toggle('is-staff', onTeam(me));
       if(window.I18N && me.language && me.language !== I18N.lang) I18N.set(me.language, { save: false });
     } catch(e){}
 
@@ -8671,7 +8713,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       if(!res.ok){
         const body = await res.json().catch(() => ({}));
         throw new Error(res.status === 403
-          ? 'This account does not have the developer flag yet. Run migration 007.'
+          ? 'Your account does not have access to this part of the dashboard.'
           : (body.hint || body.error || 'Could not load diagnostics.'));
       }
       const h = await res.json();
@@ -8762,7 +8804,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     }
   }
 
-  document.getElementById('devRefresh')?.addEventListener('click', () => { loadDeveloperPanel(); loadAuthSettings(); });
+  document.getElementById('devRefresh')?.addEventListener('click', () => { loadDeveloperPanel(); if(mayDo('owner')) loadAuthSettings(); });
 
   // ---------- Developer: sign in and email settings (Supabase Auth, without the Supabase website) ----------
   // Each control maps to one Supabase Auth setting; "invert" shows the friendlier question (Require email
@@ -8967,12 +9009,12 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     document.getElementById('dashName').textContent = `Welcome back, ${String(name).split(' ')[0]}`;
     document.getElementById('dashEmail').textContent = profile?.email || '';
 
-    const badge = document.getElementById('dashRole');
-    if(badge){
-      const isAuthor = Boolean(profile?.is_author);
-      badge.textContent = isAuthor ? 'Founder and Director' : ({ editor: 'Editor', events: 'Events', communications: 'Communications' })[profile?.staff_role] || 'Developer';
-      badge.classList.toggle('dev', !isAuthor);
-    }
+    const roles = [profile?.is_author && 'Founder and Director', profile?.is_developer && 'Developer', ...(profile?.roles || []).map(r => r.name)].filter(Boolean);
+    document.getElementById('dashRole').className = 'dash-role';
+    document.getElementById('dashRole').replaceChildren(...roles.map(r => el('span', { class: 'dh-badge' + (profile?.is_author ? '' : ' dev'), text: r })));
+    // Everyone but the Director reads in plain words what their roles allow.
+    document.getElementById('dashMay').hidden = isAuthorUser || !staffPermissions.length;
+    document.getElementById('dashMayList').replaceChildren(...staffPermissions.map(p => MAY[p]).filter(Boolean).map(([what, how]) => el('li', {}, el('strong', { text: what + '. ' }), how + '.')));
 
     const avatar = document.getElementById('dashAvatar');
     if(avatar){
@@ -8987,7 +9029,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     }
 
     const strip = document.getElementById('dashStats');
-    if(!strip || !profile?.is_author) { if(strip) strip.innerHTML = ''; return; }
+    if(!strip || !mayDo('figures')) { if(strip) strip.innerHTML = ''; return; }
     try {
       const a = await overview();
       const pending = a.orders?.by_status?.pending || 0;
@@ -9105,8 +9147,10 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
   async function loadAnalytics(){
     if(analyticsLoading) return;
     analyticsLoading = true;
-    loadVisits(); loadOrdersAdmin();
+    if(mayDo('visits')) loadVisits();
+    if(mayDo('orders')) loadOrdersAdmin();
     const stamp = document.getElementById('anGeneratedAt');
+    if(!mayDo('figures')){ stamp.textContent = 'Updated ' + new Date().toLocaleString(); analyticsLoading = false; return; }
     try {
       const a = await overview();
 
@@ -9164,7 +9208,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
         a.audiobook.chapters ? 'No chapters sold yet.' : 'No audiobook chapters uploaded yet.');
 
       anRows('anCustomers',
-        a.customers.top.map(c => ({ name: c.name, value: `${c.orders} orders · ${money(c.spend_cents)}` })),
+        a.customers.top.map(c => ({ name: c.name, value: `${c.orders === 1 ? '1 order' : c.orders + ' orders'}, ${money(c.spend_cents)}` })),
         'No purchases yet.');
 
       // Things the author should act on.
@@ -9210,6 +9254,8 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       else thumb.classList.add('no-cover');
       tbody.appendChild(tr);
     });
+    if(!mayDo('books')) tbody.querySelectorAll('[data-relist-book], [data-delete-book]').forEach(b => b.remove());
+    if(!mayDo('books')) tbody.querySelectorAll('[data-edit-book]').forEach(b => { b.textContent = 'Prices and stock'; });
     tbody.querySelectorAll('[data-view-book]').forEach(el => el.addEventListener('click', () => openBook(el.dataset.viewBook)));
     tbody.querySelectorAll('[data-relist-book]').forEach(b => b.addEventListener('click', async () => {
       b.disabled = true;
@@ -9231,7 +9277,7 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       textBox.value = '';
       textBox.placeholder = 'Loading the manuscript…';
       manuscriptLoaded = false;
-      fetch(`${API_URL}/api/books/${b.id}/manage`, { headers: authHeaders() })
+      if(mayDo('books')) fetch(`${API_URL}/api/books/${b.id}/manage`, { headers: authHeaders() })
         .then(r => r.ok ? r.json() : Promise.reject(new Error('could not load')))
         .then(full => {
           if(editingBookId !== b.id) return;
@@ -9255,11 +9301,12 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
       document.getElementById('bookFormHeading').textContent = 'Editing: ' + b.title;
       document.getElementById('addBookBtn').textContent = 'Update Book';
       document.getElementById('cancelBookEditBtn').style.display = 'inline-block';
-      document.getElementById('bookFormatsPanel').style.display = 'block';
-      document.getElementById('bookMediaPanel').style.display = 'block';
-      renderBookFormatsList(b);
-      loadBookMediaList(b.id);
-      document.getElementById('newBookTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('formatsHeading').textContent = 'Formats and prices: ' + b.title;
+      document.getElementById('bookFormatsPanel').style.display = mayDo('prices') ? 'block' : 'none';
+      document.getElementById('bookMediaPanel').style.display = mayDo('books') ? 'block' : 'none';
+      if(mayDo('prices')) renderBookFormatsList(b);
+      if(mayDo('books')) loadBookMediaList(b.id);
+      document.getElementById(mayDo('books') ? 'newBookTitle' : 'formatsHeading').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }));
     tbody.querySelectorAll('[data-delete-book]').forEach(el => el.addEventListener('click', async () => {
       const b = bookRow(el.dataset.deleteBook);
@@ -9474,7 +9521,8 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
     const coverFile = document.getElementById('newBookCover').files[0];
     const backCoverFile = document.getElementById('newBookBackCover').files[0];
     const galleryFiles = Array.from(document.getElementById('newBookGallery').files).slice(0, 6);
-    if(!title || !(price > 0 || editingBookId) || !description){ alert(editingBookId ? 'Please fill in the title and description.' : 'Please fill in title, price and description.'); submitButton.disabled = false; return; }
+    const mustPrice = !editingBookId && mayDo('prices');
+    if(!title || (mustPrice && !(price > 0)) || !description){ alert(!mustPrice ? 'Please fill in the title and description.' : 'Please fill in title, price and description.'); submitButton.disabled = false; return; }
     if(!currentSession){ alert('Please sign in as the author account first.'); submitButton.disabled = false; return; }
     try {
       let cover_image_url, back_cover_url, gallery_urls;
@@ -9534,11 +9582,11 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
             title, subtitle, description, reader_full_text,
             cover_style: books.length % 2 === 0 ? 'cover-1' : 'cover-2',
             cover_image_url, back_cover_url, gallery_urls, video_urls, ...meta,
-            formats: buildFormatRows(price)
+            formats: mustPrice ? buildFormatRows(price) : []
           })
         });
         if(!res.ok) throw new Error(await whyNot(res));
-        showAdminToast('Book published successfully.');
+        showAdminToast(mustPrice ? 'Book published successfully.' : 'Book saved. It can be bought once someone sets its price.');
       }
       resetBookForm();
       await refreshBooks();
@@ -13204,21 +13252,107 @@ Export the audio as MP3 at 64 kbps (speech sounds the same), or split it into pa
   }
   document.getElementById('nlCsv').addEventListener('click', () => toCsv('newsletter.csv', [['Email', 'Name', 'Confirmed'], ...nlRows.filter(s => s.confirmed_at && !s.unsubscribed_at).map(s => [s.email, s.full_name, s.confirmed_at])]));
 
-  // ---------- Dashboard: team, activity, backup ----------
-  async function loadTeam(){
-    let d; try { d = await staffApi('/staff'); note('tmNote'); } catch(err){ note('tmNote', plain(err)); return; }
-    const role = { editor: 'Editor', events: 'Events', communications: 'Communications' };
-    document.getElementById('tmList').replaceChildren(...d.team.map(p => el('div', { class: 'adm-row', 'data-no-i18n': true }, el('div', { class: 'ar-main' }, el('strong', { text: p.full_name || p.email }), el('small', { text: p.email })), el('span', { class: 'pill live', text: p.is_author ? 'Founder and Director' : role[p.staff_role] }),
-      p.is_author ? null : btn('Remove access', async () => { if(!confirm(`Remove ${p.email} from the team? Their reader account stays.`)) return; try { await staffApi('/staff', 'PUT', { email: p.email, role: null }); loadTeam(); } catch(err){ note('tmNote', plain(err)); } }))));
-    document.getElementById('tmActivity').replaceChildren(...(d.activity.length ? d.activity.map(a => el('div', { class: 'adm-row', 'data-no-i18n': true }, el('div', { class: 'ar-main', text: a.action }), el('small', { text: `${a.email || ''}, ${new Date(a.created_at).toLocaleString()}` }))) : [el('p', { class: 'an-empty', text: 'Changes made in the dashboard are listed here.' })]));
+  // ---------- Dashboard: team and roles ----------
+  let teamData = { team: [], roles: [], permissions: {} }, roleKey = null, memberEmail = null;
+  const roleOf = (key) => teamData.roles.find(r => r.key === key);
+  const permWords = (list) => list.map(p => teamData.permissions[p]?.[0]).filter(Boolean).join(', ');
+  // A list of boxes to tick: [value, name, explanation]
+  const ticks = (box, items, chosen) => document.getElementById(box).replaceChildren(...items.map(([value, name, about]) => { const i = el('input', { type: 'checkbox', value }); i.checked = chosen.includes(value); return el('label', { class: 'tick', 'data-no-i18n': true }, i, el('span', {}, el('strong', { text: name }), el('small', { text: about }))); }));
+  const ticked = (box) => [...document.querySelectorAll(`#${box} input:checked`)].map(i => i.value);
+  // What was done, in words: the API notes changes as "POST /api/events/".
+  function activityWords(a){
+    const m = /^(POST|PUT|PATCH|DELETE) \/api\/([a-z]+)(.*)$/.exec(a);
+    if(!m) return a;
+    const rest = m[3];
+    const special = { 'contact/reply': 'Answered a message', 'orders/sent': 'Marked an order as sent', 'newsletter/send': 'Sent an article to the newsletter', 'books/formats': 'Changed prices or stock', 'events/registrations': 'Changed a registration', 'dev/errors': 'Cleared the error log', 'audiobook/upload-url': 'Uploaded narration' };
+    const hit = Object.keys(special).find(k => { const [area, word] = k.split('/'); return area === m[2] && rest.split('/').includes(word); });
+    if(hit) return special[hit];
+    const what = { books: 'a book', essays: 'an article', posts: 'an item in Programmes and press', events: 'an event', gallery: 'a gallery item', audiobook: 'an audio chapter', comments: 'a reader comment', contact: 'a message', media: 'press coverage', settings: 'the site settings', shipping: 'a postage rate', narration: 'a narration' }[m[2]];
+    return what ? `${{ POST: 'Added', DELETE: 'Removed' }[m[1]] || 'Changed'} ${what}` : a;
   }
+
+  async function loadTeam(){
+    let d; try { d = await staffApi('/staff'); } catch(err){ note('tmNote', plain(err)); return; }
+    teamData = d;
+    const row = (p) => {
+      const mine = p.is_author ? ['Founder and Director'] : [p.is_developer && 'Developer', ...(p.staff_roles || []).map(k => roleOf(k)?.name)].filter(Boolean);
+      const may = [...new Set((p.staff_roles || []).flatMap(k => roleOf(k)?.permissions || []))];
+      const last = d.activity.find(a => a.email && a.email === p.email);
+      return el('div', { class: 'adm-row', 'data-no-i18n': true },
+        el('div', { class: 'ar-main' }, el('strong', { text: p.full_name || p.email }), el('small', { text: [p.email, last && `last change ${localDate(last.created_at)}`].filter(Boolean).join(', ') }), p.is_author ? null : el('small', { text: permWords(may) || 'Website health' })),
+        el('div', { class: 'pills' }, ...mine.map(n => el('span', { class: 'pill live', text: n }))),
+        p.is_author ? null : el('div', { class: 'row-btns' }, btn(p.staff_roles?.length ? 'Change roles' : 'Give a role', () => openMember(p)), p.staff_roles?.length ? btn('Remove access', async (e) => {
+          if(!confirm(`Remove ${p.full_name || p.email} from the team? Their reader account stays.`)) return;
+          e.target.disabled = true;
+          try { await staffApi('/staff', 'PUT', { email: p.email, roles: [] }); showAdminToast('Access removed.'); closeMember(); } catch(err){ note('tmNote', plain(err)); }
+          loadTeam();
+        }) : null));
+    };
+    document.getElementById('tmList').replaceChildren(...d.team.sort((a, b) => b.is_author - a.is_author || String(a.full_name || a.email).localeCompare(b.full_name || b.email)).map(row));
+    document.getElementById('rlList').replaceChildren(...d.roles.map(r => {
+      const held = d.team.filter(p => (p.staff_roles || []).includes(r.key)).length;
+      return el('div', { class: 'adm-row', 'data-no-i18n': true },
+        el('div', { class: 'ar-main' }, el('strong', { text: r.name }), r.description ? el('small', { text: r.description }) : null, el('small', { text: 'May use: ' + permWords(r.permissions) })),
+        el('span', { class: 'pill' + (held ? ' live' : ''), text: held === 1 ? '1 person' : `${held} people` }),
+        el('div', { class: 'row-btns' }, btn('Edit', () => openRole(r)), btn('Delete', async (e) => {
+          if(!confirm(`Delete the role "${r.name}"?`)) return;
+          e.target.disabled = true; note('rlNote');
+          try { await staffApi('/staff/roles/' + encodeURIComponent(r.key), 'DELETE'); showAdminToast('Role deleted.'); if(roleKey === r.key) closeRole(); loadTeam(); } catch(err){ note('rlNote', plain(err)); e.target.disabled = false; }
+        })));
+    }));
+    document.getElementById('tmActivity').replaceChildren(...(d.activity.length ? d.activity.map(a => el('div', { class: 'adm-row', 'data-no-i18n': true }, el('div', { class: 'ar-main', text: activityWords(a.action) }), el('small', { text: `${a.email || ''}, ${new Date(a.created_at).toLocaleString()}` }))) : [el('p', { class: 'an-empty', text: 'Changes made in the dashboard are listed here.' })]));
+  }
+
+  // One form for a new person and for changing somebody's roles.
+  function openMember(p = null){
+    note('tmNote'); memberEmail = p?.email || null;
+    document.getElementById('tmFormHead').textContent = p ? 'Roles of ' + (p.full_name || p.email) : 'Add a person';
+    const email = document.getElementById('tmEmail'); email.value = p?.email || ''; email.readOnly = Boolean(p);
+    ticks('tmRoles', teamData.roles.map(r => [r.key, r.name, r.description || permWords(r.permissions)]), p?.staff_roles || []);
+    sumMember(); document.getElementById('tmForm').hidden = false; document.getElementById('tmSave').disabled = false;
+    document.getElementById('tmForm').scrollIntoView({ block: 'nearest' }); (p ? document.querySelector('#tmRoles input') : email)?.focus({ preventScroll: true });
+  }
+  const closeMember = () => { document.getElementById('tmForm').hidden = true; memberEmail = null; };
+  const sumMember = () => { const may = [...new Set(ticked('tmRoles').flatMap(k => roleOf(k)?.permissions || []))]; document.getElementById('tmSum').textContent = may.length ? 'Together they allow: ' + permWords(may) + '.' : 'Tick one or more roles.'; };
+  document.getElementById('tmRoles').addEventListener('change', sumMember);
+  document.getElementById('tmNew').addEventListener('click', () => openMember());
+  document.getElementById('tmCancel').addEventListener('click', closeMember);
   document.getElementById('tmForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    try { await staffApi('/staff', 'PUT', { email: val('tmEmail'), role: val('tmRole') }); document.getElementById('tmEmail').value = ''; showAdminToast('Access given.'); loadTeam(); } catch(err){ note('tmNote', plain(err)); }
+    e.preventDefault(); note('tmNote');
+    const email = val('tmEmail').toLowerCase(), roles = ticked('tmRoles'), save = document.getElementById('tmSave');
+    if(!email || !roles.length){ note('tmNote', email ? 'Tick at least one role. To take all access away, use Remove access.' : 'Enter their email address.'); return; }
+    // Typed as new but already in the team: show the roles they have, so none is lost by accident.
+    const known = !memberEmail && teamData.team.find(p => p.email?.toLowerCase() === email && p.staff_roles?.length);
+    if(known){ openMember(known); note('tmNote', 'This person is already in the team. Their roles are ticked below; change them and save.'); return; }
+    save.disabled = true;
+    try {
+      const tell = document.getElementById('tmTell').checked, r = await staffApi('/staff', 'PUT', { email, roles, tell });
+      closeMember(); showAdminToast(!tell ? 'Saved.' : r.emailed ? 'Saved, and the email is on its way.' : 'Saved, but the email could not be sent. Please tell them yourself.'); loadTeam();
+    } catch(err){ note('tmNote', plain(err)); save.disabled = false; }
+  });
+
+  function openRole(r = null){
+    note('rlNote'); roleKey = r?.key || null;
+    document.getElementById('rlFormHead').textContent = r ? 'Change the role ' + r.name : 'Create a role';
+    document.getElementById('rlName').value = r?.name || ''; document.getElementById('rlDesc').value = r?.description || '';
+    ticks('rlPerms', Object.entries(teamData.permissions).map(([p, [name, about]]) => [p, name, about]), r?.permissions || []);
+    document.getElementById('rlForm').hidden = false; document.getElementById('rlSave').disabled = false;
+    document.getElementById('rlForm').scrollIntoView({ block: 'nearest' }); document.getElementById('rlName').focus({ preventScroll: true });
+  }
+  const closeRole = () => { document.getElementById('rlForm').hidden = true; roleKey = null; };
+  document.getElementById('rlNew').addEventListener('click', () => openRole());
+  document.getElementById('rlCancel').addEventListener('click', closeRole);
+  document.getElementById('rlForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); note('rlNote');
+    const save = document.getElementById('rlSave'); save.disabled = true;
+    try {
+      await staffApi('/staff/roles' + (roleKey ? '/' + encodeURIComponent(roleKey) : ''), roleKey ? 'PUT' : 'POST', { name: val('rlName'), description: val('rlDesc'), permissions: ticked('rlPerms') });
+      closeRole(); showAdminToast('Role saved.'); loadTeam();
+    } catch(err){ note('rlNote', plain(err)); save.disabled = false; }
   });
   document.getElementById('tmBackup').addEventListener('click', async (e) => {
     e.target.disabled = true;
-    try { download(`canwetalkvoice-backup-${todayISO()}.json`, new Blob([JSON.stringify(await staffApi('/staff/backup'), null, 1)], { type: 'application/json' })); note('tmNote'); } catch(err){ note('tmNote', plain(err)); }
+    try { download(`canwetalkvoice-backup-${todayISO()}.json`, new Blob([JSON.stringify(await staffApi('/staff/backup'), null, 1)], { type: 'application/json' })); note('bkNote'); } catch(err){ note('bkNote', plain(err)); }
     e.target.disabled = false;
   });
 

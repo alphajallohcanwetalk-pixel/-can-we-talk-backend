@@ -89,6 +89,7 @@ Applied in order, by hand, in the Supabase SQL editor.
 | `015` to `017` | yes (Oct) | Contact messages, gallery fields, languages |
 | `018_foundation.sql` | yes (30 Dec) | Events and registrations, posts, team roles, scheduled essays |
 | `019_audit_hardening.sql`, `020_staff_activity_update.sql` | yes (30 Dec) | Storage: staff can only add files; sold chapters cannot be deleted; no negative prices; a newsletter goes out once |
+| `021`, `022_team_roles.sql` | yes (31 Dec) | Event seats cannot be oversold; team roles with permissions (docs/TEAM_ROLES.md) |
 
 ---
 

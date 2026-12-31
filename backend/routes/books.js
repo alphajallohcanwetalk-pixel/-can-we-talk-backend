@@ -45,7 +45,7 @@ router.get('/', async (req, res) => {
 });
 
 // GET /api/books/manage: every book, those taken off sale too, for the dashboard.
-router.get('/manage', requireAuth, can('books'), async (req, res) => {
+router.get('/manage', requireAuth, can('books', 'prices'), async (req, res) => {
   const { data, error } = await selectBooks((cols) => supabaseAdmin.from('books').select(cols).order('created_at', { ascending: false }));
   if (error) return res.status(500).json({ error: error.message });
   res.json(data);
@@ -92,7 +92,8 @@ router.post('/', requireAuth, can('books'), async (req, res) => {
   // the submitted object would let an unexpected key through to the insert.
   // Anything without a usable name and price is skipped rather than failing
   // the whole book.
-  const formatRows = (Array.isArray(formats) ? formats : [])
+  // Prices only from someone who may set them; without them the book waits for a price.
+  const formatRows = (Array.isArray(formats) && req.permissions.includes('prices') ? formats : [])
     .map((f, index) => ({
       book_id: book.id,
       format_name: typeof f?.format_name === 'string' ? stripDashes(f.format_name.trim()).replace(/[<>]/g, '') : '',
@@ -150,6 +151,7 @@ function normalizeBookMeta(fields) {
 
 router.put('/:id', requireAuth, can('books'), async (req, res) => {
   const { price } = req.body;
+  if (price !== undefined && !req.permissions.includes('prices')) return res.status(403).json({ error: 'Your account cannot change prices' });
   // Only the known columns are forwarded. Spreading the body let an unexpected
   // key through to the update and failed the whole request on a typo.
   const bookFields = {};
@@ -203,7 +205,7 @@ router.put('/:id', requireAuth, can('books'), async (req, res) => {
 });
 
 // POST /api/books/:id/formats: add a new format (e.g. Hardcover) to a book
-router.post('/:id/formats', requireAuth, can('books'), async (req, res) => {
+router.post('/:id/formats', requireAuth, can('prices'), async (req, res) => {
   const format_name = typeof req.body?.format_name === 'string' ? stripDashes(req.body.format_name.trim()).replace(/[<>]/g, '').slice(0, 60) : '';
   const price_cents = req.body?.price_cents;
   if (!format_name || !isPrice(price_cents)) return res.status(400).json({ error: 'Give the format a name and a price.' });
@@ -218,7 +220,7 @@ router.post('/:id/formats', requireAuth, can('books'), async (req, res) => {
 });
 
 // PUT /api/books/formats/:formatId: edit a format's name/price/availability
-router.put('/formats/:formatId', requireAuth, can('books'), async (req, res) => {
+router.put('/formats/:formatId', requireAuth, can('prices'), async (req, res) => {
   const { format_name, price_cents, is_offered, stock_count } = req.body;
   if ((price_cents !== undefined && !isPrice(price_cents)) || (format_name !== undefined && (typeof format_name !== 'string' || !format_name.trim()))) {
     return res.status(400).json({ error: 'Give the format a name and a price.' });
@@ -237,7 +239,7 @@ router.put('/formats/:formatId', requireAuth, can('books'), async (req, res) => 
 });
 
 // DELETE /api/books/formats/:formatId
-router.delete('/formats/:formatId', requireAuth, can('books'), async (req, res) => {
+router.delete('/formats/:formatId', requireAuth, can('prices'), async (req, res) => {
   const { error } = await supabaseAdmin.from('book_formats').delete().eq('id', req.params.formatId);
   if (error) {
     // Past orders reference this exact format, can't delete without breaking their

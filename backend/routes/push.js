@@ -1,6 +1,6 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 import { pushPublicKey, notifyEveryone } from '../lib/push.js';
 import { isSafeHttpUrl } from '../lib/validate.js';
 import { optionalUser } from '../lib/entitlements.js';
@@ -46,14 +46,14 @@ router.post('/unsubscribe', async (req, res) => {
 });
 
 // GET /api/push/stats: Author Dashboard: how many devices will hear about a new release.
-router.get('/stats', requireAuth, requireAuthor, async (req, res) => {
+router.get('/stats', requireAuth, can('site'), async (req, res) => {
   const { count, error } = await supabaseAdmin.from('push_subscriptions').select('id', { count: 'exact', head: true });
   if (error) return res.json({ devices: 0, configured: Boolean(pushPublicKey()) });
   res.json({ devices: count || 0, configured: Boolean(pushPublicKey()) });
 });
 
 // POST /api/push/test: Author Dashboard: send a test notification to every device.
-router.post('/test', requireAuth, requireAuthor, async (req, res) => {
+router.post('/test', requireAuth, can('director'), async (req, res) => {
   const result = await notifyEveryone({ title: 'Can We Talk?', body: 'Notifications are working.', url: '/' });
   res.json(result);
 });

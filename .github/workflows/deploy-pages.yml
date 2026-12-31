@@ -65,6 +65,8 @@ jobs:
           # Play reviewer always reaches them.
           cp frontend/privacy.html dist/privacy.html
           cp frontend/account-deletion.html dist/account-deletion.html
+          # Proof for Google Search Console that the site is ours. Must stay online.
+          cp frontend/google98d562deea58fa3f.html dist/
           # Digital Asset Links, which lets the Android app drop the address bar.
           mkdir -p dist/.well-known
           cp frontend/.well-known/assetlinks.json dist/.well-known/assetlinks.json

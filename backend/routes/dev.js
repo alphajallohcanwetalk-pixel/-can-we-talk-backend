@@ -1,18 +1,18 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { requireAuth, requireDeveloper } from '../middleware/auth.js';
+import { requireAuth, requireOwner, can } from '../middleware/auth.js';
 import { logAppError } from '../lib/errorLog.js';
 import authSettingsRoutes from './authSettings.js';
 
 const router = express.Router();
 
-// Everything below is developer only. These endpoints report configuration
-// state and error stacks, so they are gated twice: a valid session, then the
-// is_developer flag on the profile.
-router.use(requireAuth, requireDeveloper);
+// These endpoints report configuration state and error stacks, so they are gated twice: a valid session,
+// then the 'technical' permission (the developer always has it).
+router.use(requireAuth);
 
-// Sign in and email settings (Supabase Auth), developer only like everything here.
-router.use('/auth-settings', authSettingsRoutes);
+// Sign in and email settings (Supabase Auth): the Director and the developer, never a role.
+router.use('/auth-settings', requireOwner, authSettingsRoutes);
+router.use(can('technical'));
 
 // GET /api/dev/errors?level=&limit=&since=
 router.get('/errors', async (req, res) => {

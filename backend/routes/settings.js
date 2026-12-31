@@ -1,6 +1,6 @@
 import express from 'express';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { requireAuth, requireAuthor } from '../middleware/auth.js';
+import { requireAuth, can } from '../middleware/auth.js';
 import { normalizeOptionalUrl, stripDashes } from '../lib/validate.js';
 
 const router = express.Router();
@@ -14,8 +14,10 @@ router.get('/', async (req, res) => {
   res.json(data);
 });
 
-// PUT /api/settings: Author Dashboard: update social links, bio, photo
-router.put('/', requireAuth, requireAuthor, async (req, res) => {
+// PUT /api/settings: social links ('social'), bio and photo ('site')
+router.put('/', requireAuth, can('site', 'social'), async (req, res) => {
+  const need = Object.keys(req.body || {}).map((k) => (['author_bio', 'author_photo_url'].includes(k) ? 'site' : 'social'));
+  if (need.some((p) => !req.permissions.includes(p))) return res.status(403).json({ error: 'Your account does not have access to this part of the dashboard' });
   const updates = {};
   for (const field of URL_FIELDS) {
     const result = normalizeOptionalUrl(req.body[field]);

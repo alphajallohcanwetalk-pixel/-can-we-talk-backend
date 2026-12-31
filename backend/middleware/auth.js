@@ -1,5 +1,5 @@
 import { supabaseAdmin } from '../lib/supabase.js';
-import { permissionsFor } from '../lib/staff.js';
+import { accessOf } from '../lib/staff.js';
 
 // Reads the Authenticator Assurance Level out of the access token.
 // aal1 = password only. aal2 = a second factor was also presented.
@@ -63,16 +63,15 @@ export async function requireAuthor(req, res, next) {
   next();
 }
 
-// Use after requireAuth: lets through the Director and any team member whose role includes the
-// permission (lib/staff.js). Every successful change is noted in staff_activity with who made it.
-export function can(permission) {
+// Use after requireAuth: lets through whoever has one of the permissions (lib/staff.js), the Director included.
+// Every successful change is noted in staff_activity with who made it.
+export function can(...permissions) {
   return async (req, res, next) => {
-    let { data: profile, error } = await supabaseAdmin.from('profiles').select('is_author,staff_role').eq('id', req.user.id).single();
-    // staff_role arrives with migration 018. Until then only the Director gets in.
-    if (error) ({ data: profile } = await supabaseAdmin.from('profiles').select('is_author').eq('id', req.user.id).single());
-    if (!permissionsFor(profile).includes(permission)) return res.status(403).json({ error: 'Your account does not have access to this part of the dashboard' });
+    const access = await accessOf(req.user.id);
+    if (!permissions.some((p) => access.permissions.includes(p))) return res.status(403).json({ error: 'Your account does not have access to this part of the dashboard' });
     if (!(await enforceSecondFactor(req, res))) return;
     req.staff = true;
+    req.permissions = access.permissions;
     if (req.method !== 'GET') {
       const action = `${req.method} ${req.baseUrl}${req.path}`.slice(0, 200);
       res.on('finish', () => {
@@ -84,18 +83,11 @@ export function can(permission) {
   };
 }
 
-// Use after requireAuth. Gates the /api/dev diagnostics, which expose error
-// stacks and configuration state and so must never be reachable by a reader.
-// The flag lives on the profile row, so access is revoked with one UPDATE and
-// no credential is ever written into the application.
-export async function requireDeveloper(req, res, next) {
-  const { data: profile } = await supabaseAdmin
-    .from('profiles')
-    .select('is_developer')
-    .eq('id', req.user.id)
-    .single();
-
-  if (!profile?.is_developer) return res.status(403).json({ error: 'Developer access only' });
+// Use after requireAuth. How people sign in (routes/authSettings.js) is for the Director and the developer
+// only, never for a role: whoever controls it could let themselves in as anyone.
+export async function requireOwner(req, res, next) {
+  const { profile } = await accessOf(req.user.id);
+  if (!profile?.is_author && !profile?.is_developer) return res.status(403).json({ error: 'Only the Director and the developer can change how people sign in' });
   if (!(await enforceSecondFactor(req, res))) return;
   req.staff = true;
   next();
